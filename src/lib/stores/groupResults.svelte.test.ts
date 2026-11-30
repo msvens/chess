@@ -248,8 +248,10 @@ describe('player labels', () => {
 	it('names a walkover and a bye rather than showing an id', () => {
 		const s = state();
 		// Negative ids are the SDK's sentinels for these.
-		expect(s.getPlayerName(-1)).toBeTruthy();
-		expect(s.getPlayerName(-1)).not.toMatch(/-1/);
+		expect(s.getPlayerName(-1)).toBe('W.O');
+		expect(s.getPlayerName(-200)).toBe('W.O');
+		// -100 is a bye (frirond): no opponent was paired, not one who didn't come.
+		expect(s.getPlayerName(-100)).toBe('Frirond');
 	});
 
 	it('falls back to a translated placeholder for an unknown player', () => {
