@@ -27,7 +27,12 @@
 	import type { TableColumn, TableDensity } from '$lib/components/ui/Table/tableTypes';
 	import PlayerInfo from '$lib/components/player/PlayerInfo.svelte';
 	import EloRatingChart from '$lib/components/player/EloRatingChart/EloRatingChart.svelte';
-	import { formatPlayerName, formatRatingWithType, type PlayerInfoDto } from '$lib/api';
+	import {
+		formatPlayerName,
+		formatRatingWithType,
+		getOpponentKind,
+		type PlayerInfoDto
+	} from '$lib/api';
 	import { formatResultCode, formatScore, getResultLabels } from '$lib/results/formatResult';
 	import { playerMatchLookups, playerMatches, type PlayerMatch } from '$lib/results/playerMatches';
 	import {
@@ -171,16 +176,18 @@
 		return opponentName(row);
 	}
 
+	/** A real opponent sat across the board: not a bye or a walkover. */
+	const hasOpponent = (row: PlayerMatch) => getOpponentKind(row.opponentId) === 'paired';
+
 	/**
 	 * The opponent's name.
 	 *
-	 * Preserved from the Next app, hardcoded English and all: an unresolved
-	 * opponent reads `Player 408550`, and a bye or walkover reads `Player -100`
-	 * and links to a route that resolves to nothing. `results.getPlayerName`
-	 * would give the translated label and skip the link — msvens knows and wants
-	 * parity with the live site for now, so do NOT switch this over.
+	 * A bye (`-100`, frirond) or a walkover (`-1`, `-200`) has no player behind
+	 * its id, so it reads as the SDK classifies it: "Frirond" or "W.O". An
+	 * unresolved real opponent still reads `Player 408550`, as the Next app did.
 	 */
 	function opponentName(row: PlayerMatch): string {
+		if (!hasOpponent(row)) return results.getPlayerName(row.opponentId);
 		const record = results.getPlayerByDate(row.opponentId, row.roundDate);
 		if (!record) return `Player ${row.opponentId}`;
 		return formatPlayerName(record.firstName, record.lastName, record.elo?.title);
@@ -317,11 +324,14 @@
 	{#if row.color === side}
 		{nameOf(row, side)}
 	{:else}
-		<!-- Linked unconditionally, including for a bye or walkover id, exactly as
-		     the live site does. See `opponentName`. -->
-		<Link href="/results/{tournamentId}/{groupId}/{row.opponentId}" color="gray">
+		<!-- A bye or walkover has no player page to link to. -->
+		{#if hasOpponent(row)}
+			<Link href="/results/{tournamentId}/{groupId}/{row.opponentId}" color="gray">
+				{opponentName(row)}
+			</Link>
+		{:else}
 			{opponentName(row)}
-		</Link>
+		{/if}
 	{/if}
 {/snippet}
 
