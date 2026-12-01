@@ -6,12 +6,18 @@
 	 * The numbered column headers link to each tournament, the names to each
 	 * player, the Total column is pinned right, and a heavier rule marks each
 	 * finals cut-off, where Stockholms Schackförbund puts them.
+	 *
+	 * Between name and club sits either birth year, as the official table has,
+	 * or the player's current rapid Elo, read from the player cache the page
+	 * fills; Elo is blank until it arrives, and for the unrated.
 	 */
 	import Link from '$lib/components/ui/Link.svelte';
 	import Table from '$lib/components/ui/Table/Table.svelte';
+	import { playerCache } from '$lib/stores/playerCache.svelte';
 	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
 	import type { JgpStandingRow, JgpTable } from '$lib/api/sthlm';
 	import type { JgpTournament } from '$lib/stores/jgpStandings.svelte';
+	import type { JgpInfoColumn } from './juniorPrefs';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 
@@ -19,9 +25,10 @@
 		table: JgpTable;
 		/** The season's tournaments, in column order. */
 		tournaments: JgpTournament[];
+		infoColumn?: JgpInfoColumn;
 	}
 
-	let { table, tournaments }: JgpStandingsTableProps = $props();
+	let { table, tournaments, infoColumn = 'elo' }: JgpStandingsTableProps = $props();
 
 	let t = $derived(getTranslation(language.current).pages.junior);
 
@@ -50,13 +57,23 @@
 			cellClassName: 'tabular-nums'
 		},
 		{ id: 'name', header: t.table.name, cell: nameCell, align: 'left', noWrap: true },
-		{
-			id: 'born',
-			header: t.table.born,
-			accessor: (row) => row.birthYear,
-			align: 'left',
-			cellClassName: 'tabular-nums'
-		},
+		infoColumn === 'elo'
+			? {
+					id: 'elo',
+					header: t.table.elo,
+					accessor: (row) => playerCache.get(row.memberId)?.elo?.rapidRating || '',
+					align: 'right',
+					noWrap: true,
+					headerClassName: 'tabular-nums',
+					cellClassName: 'tabular-nums'
+				}
+			: {
+					id: 'born',
+					header: t.table.born,
+					accessor: (row) => row.birthYear,
+					align: 'left',
+					cellClassName: 'tabular-nums'
+				},
 		{ id: 'club', header: t.table.club, accessor: (row) => row.club, align: 'left' },
 		...tournaments.map((tournament): TableColumn<JgpStandingRow> => ({
 			id: columnId(tournament),

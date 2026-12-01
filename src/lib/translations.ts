@@ -773,9 +773,19 @@ export interface Translations {
 			/** Precedes the date the official standings were last updated. */
 			lastUpdated: string;
 			tournamentsHeading: string;
+			/** Explains the Elo column's short heading. */
+			eloNote: string;
+			/** Names the Elo / birth-year switch for screen readers. */
+			infoColumn: string;
+			/** The switch's options: plain, since the column heading and note say which Elo. */
+			infoOptions: {
+				elo: string;
+				born: string;
+			};
 			table: {
 				pos: string;
 				name: string;
+				elo: string;
 				born: string;
 				club: string;
 				total: string;
@@ -1618,9 +1628,13 @@ const translations: Record<Language, Translations> = {
 				noData: 'No standings available for this season.',
 				lastUpdated: 'Updated',
 				tournamentsHeading: 'Tournaments',
+				eloNote: 'We show Rapid Elo, since most JGP tournaments are rapid.',
+				infoColumn: 'Show Elo or birth year',
+				infoOptions: { elo: 'Elo', born: 'Born' },
 				table: {
 					pos: '#',
 					name: 'Name',
+					elo: 'Elo R',
 					born: 'Born',
 					club: 'Club',
 					total: 'Total'
@@ -2462,9 +2476,13 @@ const translations: Record<Language, Translations> = {
 				noData: 'Ingen ställning tillgänglig för den här säsongen.',
 				lastUpdated: 'Uppdaterad',
 				tournamentsHeading: 'Tävlingar',
+				eloNote: 'Vi visar Snabb Elo eftersom de flesta JGP-tävlingar spelas i snabbschack.',
+				infoColumn: 'Visa Elo eller födelseår',
+				infoOptions: { elo: 'Elo', born: 'Född' },
 				table: {
 					pos: '#',
 					name: 'Namn',
+					elo: 'Elo S',
 					born: 'Född',
 					club: 'Klubb',
 					total: 'Totalt'
