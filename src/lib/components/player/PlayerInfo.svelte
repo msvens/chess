@@ -90,8 +90,6 @@
 				<span class="font-medium text-gray-900 dark:text-gray-200">
 					<a
 						href="https://resultat.schack.se/ViewPlayerRatingDiagram?memberid={player.id}"
-						target="_blank"
-						rel="noopener noreferrer"
 						class="text-blue-600 hover:underline dark:text-blue-400"
 					>
 						{player.id}
@@ -105,8 +103,6 @@
 					{#if player.fideid}
 						<a
 							href="https://ratings.fide.com/profile/{player.fideid}"
-							target="_blank"
-							rel="noopener noreferrer"
 							class="text-blue-600 hover:underline dark:text-blue-400"
 						>
 							{player.fideid}

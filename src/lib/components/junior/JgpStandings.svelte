@@ -70,7 +70,7 @@
 
 {#snippet subtitle()}
 	{t.subtitle} ·
-	<Link href={OFFICIAL_JGP_URL} external>{t.officialPageLink}</Link>
+	<Link href={OFFICIAL_JGP_URL}>{t.officialPageLink}</Link>
 {/snippet}
 
 <div class="mb-4 flex gap-4 border-b border-gray-200 dark:border-gray-700">

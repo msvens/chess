@@ -75,12 +75,7 @@
 	<aside class="mx-auto w-full max-w-md space-y-8 lg:mx-0 lg:w-72 lg:flex-shrink-0">
 		<div>
 			<h3 class={partnerHeadingClass}>{t.partners.collaborationLabel}</h3>
-			<a
-				href="https://schack.se/"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="block {partnerLinkClass}"
-			>
+			<a href="https://schack.se/" class="block {partnerLinkClass}">
 				<img
 					src={schackSeLogo}
 					alt="Sveriges Schackförbund"
@@ -93,12 +88,7 @@
 
 		<div>
 			<h3 class={partnerHeadingClass}>{t.partners.usingLabel}</h3>
-			<a
-				href="https://www.fide.com/"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-block {partnerLinkClass}"
-			>
+			<a href="https://www.fide.com/" class="inline-block {partnerLinkClass}">
 				<img src="/partners/fide.svg" alt="FIDE" width="124" height="87" class="h-auto w-32" />
 			</a>
 		</div>

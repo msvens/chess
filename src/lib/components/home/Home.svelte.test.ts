@@ -49,12 +49,11 @@ describe('Home', () => {
 		expect(logo).toHaveAttribute('src', '/partners/schack-se-light.png');
 	});
 
-	it('opens the partner sites in a new tab', () => {
+	it('opens the partner sites in the same tab, so Back returns here', () => {
 		render(Home);
-		expect(screen.getByRole('link', { name: 'FIDE' })).toHaveAttribute('target', '_blank');
-		expect(screen.getByRole('link', { name: 'Sveriges Schackförbund' })).toHaveAttribute(
-			'rel',
-			'noopener noreferrer'
+		expect(screen.getByRole('link', { name: 'FIDE' })).not.toHaveAttribute('target');
+		expect(screen.getByRole('link', { name: 'Sveriges Schackförbund' })).not.toHaveAttribute(
+			'target'
 		);
 	});
 

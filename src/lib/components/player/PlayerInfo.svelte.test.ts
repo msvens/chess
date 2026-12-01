@@ -22,7 +22,7 @@ describe('PlayerInfo', () => {
 			'href',
 			'https://resultat.schack.se/ViewPlayerRatingDiagram?memberid=642062'
 		);
-		expect(link).toHaveAttribute('target', '_blank');
+		expect(link).not.toHaveAttribute('target');
 	});
 
 	it('links the FIDE Id to the FIDE profile', () => {
