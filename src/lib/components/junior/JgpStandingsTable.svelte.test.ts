@@ -1,8 +1,16 @@
 import { render, screen, within } from '@testing-library/svelte';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { JgpStandingRow, JgpTable } from '$lib/api/sthlm';
 import type { JgpTournament } from '$lib/stores/jgpStandings.svelte';
 import JgpStandingsTable from './JgpStandingsTable.svelte';
+
+/** Rapid ratings by member id; the page fills the real cache, the table only reads it. */
+const rapid = new Map<number, number>();
+vi.mock('$lib/stores/playerCache.svelte', () => ({
+	playerCache: {
+		get: (id: number) => (rapid.has(id) ? { elo: { rapidRating: rapid.get(id) } } : undefined)
+	}
+}));
 
 const tournament = (id: number, name: string): JgpTournament => ({ id, name, date: '2026-03-07' });
 
@@ -31,6 +39,8 @@ const setup = (rows: JgpStandingRow[], separators: number[] = []) =>
 const headerCells = () => within(screen.getAllByRole('rowgroup')[0]).getAllByRole('columnheader');
 
 describe('JgpStandingsTable', () => {
+	beforeEach(() => rapid.clear());
+
 	it('numbers the tournament columns and links each to its results', () => {
 		setup([row()]);
 		const first = screen.getByRole('link', { name: '1' });
@@ -46,7 +56,7 @@ describe('JgpStandingsTable', () => {
 		expect(headerCells().map((cell) => cell.textContent?.trim())).toEqual([
 			'#',
 			'Namn',
-			'Född',
+			'Elo S',
 			'Klubb',
 			'1',
 			'2',
@@ -73,9 +83,33 @@ describe('JgpStandingsTable', () => {
 		// A 0 is a game in the wrong class without dispensation — not the same as absent.
 		setup([row({ points: { 6540: 0 }, total: 0 })]);
 		const cells = within(screen.getAllByRole('rowgroup')[1]).getAllByRole('cell');
-		// pos, name, born, club, t1, t2, total
+		// pos, name, elo, club, t1, t2, total
 		expect(cells[4]).toHaveTextContent(/^$/);
 		expect(cells[5]).toHaveTextContent('0');
+	});
+
+	it('shows each player’s rapid Elo, and nothing for the unrated or not yet loaded', () => {
+		rapid.set(1, 1432);
+		rapid.set(2, 0);
+		setup([
+			row({ memberId: 1 }),
+			row({ memberId: 2, placement: 2 }),
+			row({ memberId: 3, placement: 3 })
+		]);
+		const eloCells = within(screen.getAllByRole('rowgroup')[1])
+			.getAllByRole('row')
+			.map((tr) => within(tr).getAllByRole('cell')[2].textContent?.trim());
+		expect(eloCells).toEqual(['1432', '', '']);
+	});
+
+	it('shows birth year instead when asked', () => {
+		render(JgpStandingsTable, {
+			props: { table: table([row()]), tournaments, infoColumn: 'born' }
+		});
+		expect(headerCells()[2]).toHaveTextContent('Född');
+		expect(within(screen.getAllByRole('rowgroup')[1]).getAllByRole('cell')[2]).toHaveTextContent(
+			'2013'
+		);
 	});
 
 	it('rules off after each finals cut-off the standings give, and nowhere else', () => {
