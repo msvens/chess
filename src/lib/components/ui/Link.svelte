@@ -6,6 +6,9 @@
 	 * SvelteKit needs no Link wrapper for routing — a plain <a> is client-side
 	 * navigated. This exists purely for the variants.
 	 *
+	 * External links open in the same tab like any other, so Back returns here;
+	 * a new tab stays the reader's choice (cmd- or middle-click).
+	 *
 	 * Classes are written out in full rather than composed from fragments, because
 	 * Tailwind's scanner only sees literal strings.
 	 */
@@ -28,8 +31,6 @@
 		 */
 		ariaLabel?: string;
 		onclick?: (event: MouseEvent) => void;
-		/** Opens in a new tab, with the rel that makes that safe. */
-		external?: boolean;
 	}
 
 	let {
@@ -40,8 +41,7 @@
 		class: cls = '',
 		title,
 		ariaLabel,
-		onclick,
-		external = false
+		onclick
 	}: LinkProps = $props();
 
 	const colorClasses: Record<Color, string> = {
@@ -61,14 +61,6 @@
 	);
 </script>
 
-<a
-	{href}
-	class={combined}
-	{title}
-	aria-label={ariaLabel}
-	{onclick}
-	target={external ? '_blank' : undefined}
-	rel={external ? 'noopener noreferrer' : undefined}
->
+<a {href} class={combined} {title} aria-label={ariaLabel} {onclick}>
 	{@render children()}
 </a>

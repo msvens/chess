@@ -63,12 +63,7 @@
 				<InfoField label={org.street} value={club.street || '-'} />
 				<InfoField label={org.website}>
 					{#if club.url}
-						<a
-							href={club.url}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-600 hover:underline dark:text-blue-400"
-						>
+						<a href={club.url} class="text-blue-600 hover:underline dark:text-blue-400">
 							{club.url}
 						</a>
 					{:else}

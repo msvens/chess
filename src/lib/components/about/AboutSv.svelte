@@ -62,7 +62,7 @@
 		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Vem står bakom?</h2>
 		<p>
 			msvens schack byggs och underhålls av Martin Svensson. Du hittar mig på
-			<Link href="https://linkedin.com/in/msvens" external>LinkedIn</Link>.
+			<Link href="https://linkedin.com/in/msvens">LinkedIn</Link>.
 		</p>
 	</div>
 
@@ -71,35 +71,35 @@
 		<p class="mb-3">Sidan är öppen källkod, liksom biblioteket den bygger på:</p>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
-				<Link href="https://github.com/msvens/chess" external>msvens/chess</Link> — den här webbplatsen
+				<Link href="https://github.com/msvens/chess">msvens/chess</Link> — den här webbplatsen
 			</li>
 			<li>
-				<Link href="https://github.com/msvens/schack-se-sdk" external>msvens/schack-se-sdk</Link> — ett
-				TypeScript-SDK för Svenska Schackförbundets API, som även gör beräkningarna: resultat, ställningar,
-				Elo-förändringar och prestationsrating
+				<Link href="https://github.com/msvens/schack-se-sdk">msvens/schack-se-sdk</Link> — ett TypeScript-SDK
+				för Svenska Schackförbundets API, som även gör beräkningarna: resultat, ställningar, Elo-förändringar
+				och prestationsrating
 			</li>
 		</ul>
 
 		<p class="mt-4 mb-3">Webbplatsen är byggd med:</p>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
-				<Link href="https://svelte.dev/docs/kit" external>SvelteKit</Link>, som en statisk sida som
-				körs i webbläsaren
+				<Link href="https://svelte.dev/docs/kit">SvelteKit</Link>, som en statisk sida som körs i
+				webbläsaren
 			</li>
-			<li><Link href="https://svelte.dev" external>Svelte 5</Link></li>
-			<li><Link href="https://www.typescriptlang.org" external>TypeScript</Link></li>
-			<li><Link href="https://tailwindcss.com" external>Tailwind CSS v4</Link></li>
-			<li><Link href="https://heroicons.com" external>Heroicons</Link></li>
+			<li><Link href="https://svelte.dev">Svelte 5</Link></li>
+			<li><Link href="https://www.typescriptlang.org">TypeScript</Link></li>
+			<li><Link href="https://tailwindcss.com">Tailwind CSS v4</Link></li>
+			<li><Link href="https://heroicons.com">Heroicons</Link></li>
 			<li>
-				<Link href="https://leafletjs.com" external>Leaflet</Link> — kartorna över klubbar och turneringar
+				<Link href="https://leafletjs.com">Leaflet</Link> — kartorna över klubbar och turneringar
 			</li>
-			<li><Link href="https://vitest.dev" external>Vitest</Link> — testerna</li>
+			<li><Link href="https://vitest.dev">Vitest</Link> — testerna</li>
 		</ul>
 
 		<p class="mt-4">
 			Data kommer från Svenska Schackförbundets API på schack.se, och FIDE-ratingen från FIDE:s
 			officiella ratinglistor via
-			<Link href="https://github.com/msvens/mfide" external>mfide</Link>.
+			<Link href="https://github.com/msvens/mfide">mfide</Link>.
 		</p>
 	</div>
 
@@ -107,19 +107,17 @@
 		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Andra projekt</h2>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
-				<Link href="https://www.mellowtech.org" external>Mellowtech Photos</Link> — min fotoblogg
+				<Link href="https://www.mellowtech.org">Mellowtech Photos</Link> — min fotoblogg
 			</li>
 			<li>
-				<Link href="https://resume.msvens.com" external>CV</Link> — mitt fullständiga CV
+				<Link href="https://resume.msvens.com">CV</Link> — mitt fullständiga CV
 			</li>
 			<li>
-				<Link href="https://www.rockaden.com" external>SK Rockaden</Link> — en ny design av Stockholmsklubbens
+				<Link href="https://www.rockaden.com">SK Rockaden</Link> — en ny design av Stockholmsklubbens
 				webbplats: ett WordPress-blocktema med mörkt läge och svensk/engelsk växling (<Link
-					href="https://github.com/msvens/rockaden-wp"
-					external>rockaden-wp</Link
+					href="https://github.com/msvens/rockaden-wp">rockaden-wp</Link
 				>), och ett klubbtillägg för träningar, turneringar, kalendern och Svenska Schackförbundets
-				medlemssystem (<Link href="https://github.com/msvens/chess-wp-plugin" external
-					>chess-wp-plugin</Link
+				medlemssystem (<Link href="https://github.com/msvens/chess-wp-plugin">chess-wp-plugin</Link
 				>)
 			</li>
 		</ul>
@@ -129,26 +127,23 @@
 		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Länkar & Tack</h2>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
-				<Link href="https://schack.se/" external>schack.se</Link> — Svenska Schackförbundets officiella
-				webbplats
+				<Link href="https://schack.se/">schack.se</Link> — Svenska Schackförbundets officiella webbplats
 			</li>
 			<li>
-				<Link href="https://resultat.schack.se/" external>resultat.schack.se</Link> — den officiella resultatportalen
+				<Link href="https://resultat.schack.se/">resultat.schack.se</Link> — den officiella resultatportalen
 			</li>
 			<li>
-				<Link href="https://www.stockholmsschack.se/" external>stockholmsschack.se</Link> — Stockholms
-				Schackförbund
+				<Link href="https://www.stockholmsschack.se/">stockholmsschack.se</Link> — Stockholms Schackförbund
 			</li>
 			<li>
-				<Link href="https://claude.ai/code" external>Claude Code</Link> — gjorde byggandet av detta lite
-				enklare :)
+				<Link href="https://claude.ai/code">Claude Code</Link> — gjorde byggandet av detta lite enklare
+				:)
 			</li>
 		</ul>
 	</div>
 
 	<p class="pt-4">
-		Ett stort tack till <Link href="https://www.adesigner.se" external>Anna Nilsson</Link> för den vackra
-		logotypen.
+		Ett stort tack till <Link href="https://www.adesigner.se">Anna Nilsson</Link> för den vackra logotypen.
 	</p>
 
 	<p class="pt-4">

@@ -45,12 +45,7 @@
 				{#if district.city}<span>{district.city}</span>{/if}
 				{#if district.email}<span>{district.email}</span>{/if}
 				{#if district.url}
-					<a
-						href={district.url}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="text-blue-600 hover:underline dark:text-blue-400"
-					>
+					<a href={district.url} class="text-blue-600 hover:underline dark:text-blue-400">
 						{district.url}
 					</a>
 				{/if}

@@ -29,8 +29,6 @@
 		{prefix}
 		<a
 			href={url}
-			target="_blank"
-			rel="noopener noreferrer"
 			class="text-blue-700 underline hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
 		>
 			{linkLabel}
