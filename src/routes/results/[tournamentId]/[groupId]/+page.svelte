@@ -49,7 +49,6 @@
 	import { findClassForGroup, firstGroupOf, flattenClasses } from '$lib/results/classTree';
 	import { formatTeamId } from '$lib/results/teamId';
 	import { teamNameOrId } from '$lib/results/teamNames';
-	import { hasGroupEnded } from '$lib/results/groupDates';
 	import { formatIndividualRowResult, getResultLabels } from '$lib/results/formatResult';
 	import { isEloGroup } from '$lib/results/tournamentElo';
 	import {
@@ -144,15 +143,18 @@
 	// both. Status alone is not enough: a group can be past its start date with
 	// nothing published yet — which is a start list, not a standing — while one
 	// that has ended without results is neither, and keeps its message.
+	//
+	// "Ended" is the SDK's `finished`, not a date check of our own: SSF accepts a
+	// group whose end precedes its start (7552/19828 ends on 12-04, starts 12-29),
+	// and only the SDK knows to look past such an end date.
 	let hasRows = $derived(
 		isTeam ? results.teamResults.length > 0 : results.individualResults.length > 0
 	);
 	let placementsExist = $derived(
 		isTeam ? hasStandings(results.teamResults) : hasStandings(results.individualResults)
 	);
-	let groupEnded = $derived(hasGroupEnded(results.groupEndDate, new Date()));
 	/** Show the entry list, seeded by rating, rather than a placement table. */
-	let showSeedList = $derived(isNotStarted || (hasRows && !placementsExist && !groupEnded));
+	let showSeedList = $derived(isNotStarted || (hasRows && !placementsExist && !isFinished));
 
 	// --- Class and group selectors ---
 
@@ -346,7 +348,7 @@
 	let missingResultsMessage = $derived.by(() => {
 		if (isNotStarted || results.loading || results.error || !results.groupStartDate) return null;
 		if (placementsExist || showSeedList) return null;
-		return groupEnded ? 'ended' : 'pending';
+		return isFinished ? 'ended' : 'pending';
 	});
 
 	// --- Side effects the store deliberately does not own ---
