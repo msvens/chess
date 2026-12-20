@@ -119,7 +119,14 @@
 	let sortedRounds = $derived(roundNumbers(roundRows));
 
 	let activeRound = $derived(
-		resolveActiveRound(selectedRound, sortedRounds, currentRound(roundRows))
+		resolveActiveRound(
+			selectedRound,
+			sortedRounds,
+			currentRound(roundRows, {
+				groupStart: results.groupStartDate,
+				groupEnd: results.groupEndDate
+			})
+		)
 	);
 
 	let status = $derived(
@@ -907,6 +914,8 @@
 									fetchPlayersByDate={(requests) => results.fetchPlayersByDate(requests)}
 									{tournamentId}
 									{groupId}
+									groupStart={results.groupStartDate}
+									groupEnd={results.groupEndDate}
 								/>
 							{/if}
 						{:else if !isNotStarted}

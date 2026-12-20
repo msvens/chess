@@ -195,20 +195,20 @@ const allsvenskan = (playedEarly = false, round2Done = false) => [
 
 describe('currentRound', () => {
 	it('keeps a round with a postponed match while it is the nearest', () => {
-		expect(currentRound(allsvenskan(), on('2026-10-30'))).toBe(1);
+		expect(currentRound(allsvenskan(), { now: on('2026-10-30') })).toBe(1);
 	});
 
 	it('is not dragged ahead by a match played early', () => {
-		expect(currentRound(allsvenskan(true), on('2026-11-14'))).toBe(2);
+		expect(currentRound(allsvenskan(true), { now: on('2026-11-14') })).toBe(2);
 	});
 
 	it('moves on to the next round by date once one is done', () => {
-		expect(currentRound(allsvenskan(true, true), on('2026-11-16'))).toBe(3);
+		expect(currentRound(allsvenskan(true, true), { now: on('2026-11-16') })).toBe(3);
 	});
 
 	it('dates a round by most of its matches, not by a postponed one', () => {
 		// The round-1 match postponed to Dec 5 does not make round 1 the nearer one.
-		expect(currentRound(allsvenskan(true, true), on('2026-12-05'))).toBe(3);
+		expect(currentRound(allsvenskan(true, true), { now: on('2026-12-05') })).toBe(3);
 	});
 
 	it('keeps a played round up while its results are still coming in', () => {
@@ -218,8 +218,8 @@ describe('currentRound', () => {
 			...round(2, '2026-10-26', 3, 1),
 			...round(3, '2026-11-23', 3, 0)
 		];
-		expect(currentRound(rows, on('2026-10-28'))).toBe(2);
-		expect(currentRound(rows, on('2026-11-20'))).toBe(3);
+		expect(currentRound(rows, { now: on('2026-10-28') })).toBe(2);
+		expect(currentRound(rows, { now: on('2026-11-20') })).toBe(3);
 	});
 
 	it('takes the lower round when several are played on one day', () => {
@@ -228,22 +228,51 @@ describe('currentRound', () => {
 			...round(2, '2026-10-24', 4, 1),
 			...round(3, '2026-10-24', 4, 0)
 		];
-		expect(currentRound(rows, on('2026-10-24'))).toBe(2);
+		expect(currentRound(rows, { now: on('2026-10-24') })).toBe(2);
 	});
 
 	it('shows the next round of a Swiss once it is paired', () => {
 		const rows = [...round(1, '2026-10-24', 4, 4), ...round(2, '2026-10-25', 4, 0)];
-		expect(currentRound(rows, on('2026-10-24'))).toBe(2);
+		expect(currentRound(rows, { now: on('2026-10-24') })).toBe(2);
 	});
 
 	it('stays on the last round of a finished event', () => {
 		const rows = [...round(1, '2026-10-24', 4, 4), ...round(2, '2026-10-25', 4, 4)];
-		expect(currentRound(rows, on('2026-12-01'))).toBe(2);
+		expect(currentRound(rows, { now: on('2026-12-01') })).toBe(2);
 	});
 
 	it('takes the first pending round when there are no dates to go by', () => {
 		const rows = [...round(1, '', 4, 4), ...round(2, '', 4, 1), ...round(3, '', 4, 0)];
-		expect(currentRound(rows, on('2026-10-24'))).toBe(2);
+		expect(currentRound(rows, { now: on('2026-10-24') })).toBe(2);
+	});
+
+	it('ignores round dates outside the group’s own days', () => {
+		// 7535/19801: a nine-round all-play-all on Dec 20, its rounds left dated Dec 5–13.
+		const days = ['05', '06', '07', '08', '09', '10', '11', '12', '13'];
+		const rows = days.flatMap((day, i) => round(i + 1, `2026-12-${day}`, 5, 0));
+		const window = { groupStart: '2026-12-20', groupEnd: '2026-12-20' };
+
+		expect(currentRound(rows, { now: on('2026-12-20') })).toBe(9);
+		expect(currentRound(rows, { now: on('2026-12-20'), ...window })).toBe(1);
+
+		const roundOneDone = [...round(1, '2026-12-05', 5, 5), ...rows.slice(5)];
+		expect(currentRound(roundOneDone, { now: on('2026-12-20'), ...window })).toBe(2);
+	});
+
+	it('still goes by date when the dates fall within the group’s days', () => {
+		const window = { groupStart: '2026-10-01', groupEnd: '2027-04-30' };
+		expect(currentRound(allsvenskan(true, true), { now: on('2026-11-16'), ...window })).toBe(3);
+	});
+
+	it('does not bound by an end date that precedes the start', () => {
+		// 7552/19828: starts Dec 29, its end entered as Dec 4.
+		const rows = [
+			...round(1, '2026-12-29', 5, 5),
+			...round(2, '2027-01-01', 5, 0),
+			...round(3, '2027-01-04', 5, 0)
+		];
+		const window = { groupStart: '2026-12-29', groupEnd: '2026-12-04' };
+		expect(currentRound(rows, { now: on('2027-01-04'), ...window })).toBe(3);
 	});
 
 	it('is null with no rounds at all', () => {
