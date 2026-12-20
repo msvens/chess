@@ -123,6 +123,21 @@ function roundDay(games: readonly TournamentRoundResultDto[]): number | null {
 	return best;
 }
 
+/** The calendar day of an API date, or null when there is none to read. */
+function dayOf(dateStr: string | null | undefined): number | null {
+	const timestamp = parseDateToTimestamp(dateStr ?? undefined);
+	return Number.isNaN(timestamp) ? null : calendarDay(timestamp);
+}
+
+export interface CurrentRoundOptions {
+	/** Reference time; defaults to now. */
+	now?: number;
+	/** The group's first day, `yyyy-mm-dd`. */
+	groupStart?: string | null;
+	/** The group's last day, `yyyy-mm-dd`. */
+	groupEnd?: string | null;
+}
+
 /**
  * The round being played, or the next one: what someone checking on an event
  * wants to see.
@@ -141,10 +156,15 @@ function roundDay(games: readonly TournamentRoundResultDto[]): number | null {
  * Pending is read from `finalized` rather than from a 0–0 score, which a double
  * forfeit also gives. Without dates to go by, the first round with a pending
  * game.
+ *
+ * A round dated outside the group's own start–end counts as undated: organisers
+ * leave default round dates in place (7535/19801, played on Dec 20, has its nine
+ * rounds dated Dec 5–13), and the nearest of those would be the last round. An
+ * end before the start is itself a typo (7552/19828) and is not used as a bound.
  */
 export function currentRound(
 	rows: readonly TournamentRoundResultDto[],
-	now: number = Date.now()
+	{ now = Date.now(), groupStart, groupEnd }: CurrentRoundOptions = {}
 ): number | null {
 	const byRound = groupByRound(rows);
 	const rounds = [...byRound.keys()].sort((a, b) => a - b);
@@ -152,11 +172,17 @@ export function currentRound(
 	if (pending.length === 0) return rounds[rounds.length - 1] ?? null;
 
 	const today = calendarDay(now);
+	const first = dayOf(groupStart);
+	let last = dayOf(groupEnd);
+	if (first != null && last != null && last < first) last = null;
+	const inWindow = (day: number) =>
+		(first == null || day >= first) && (last == null || day <= last);
+
 	let nearest: number | null = null;
 	let nearestDistance = Infinity;
 	for (const round of pending) {
 		const day = roundDay(byRound.get(round) ?? []);
-		if (day == null) continue;
+		if (day == null || !inWindow(day)) continue;
 		const distance = Math.abs(day - today);
 		if (distance < nearestDistance) {
 			nearest = round;

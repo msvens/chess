@@ -46,6 +46,9 @@
 		fetchPlayersByDate: (requests: { playerId: number; date: number }[]) => Promise<void>;
 		tournamentId: number;
 		groupId: number;
+		/** The group's first and last day, so round dates outside them are not trusted. */
+		groupStart?: string | null;
+		groupEnd?: string | null;
 	}
 
 	let {
@@ -55,7 +58,9 @@
 		getPlayerEloForRound,
 		fetchPlayersByDate,
 		tournamentId,
-		groupId
+		groupId,
+		groupStart,
+		groupEnd
 	}: TeamRoundResultsProps = $props();
 
 	/**
@@ -74,7 +79,11 @@
 	let matchesByRound = $derived(groupMatchesByRound(roundResults));
 	let sortedRounds = $derived([...matchesByRound.keys()].sort((a, b) => a - b));
 	let activeRound = $derived(
-		resolveActiveRound(selectedRound, sortedRounds, currentRound(roundResults))
+		resolveActiveRound(
+			selectedRound,
+			sortedRounds,
+			currentRound(roundResults, { groupStart, groupEnd })
+		)
 	);
 	let matches = $derived(activeRound == null ? [] : (matchesByRound.get(activeRound) ?? []));
 
