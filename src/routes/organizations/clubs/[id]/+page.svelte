@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import TextDisplay from '$lib/components/ui/TextDisplay.svelte';
 	import InfoField from '$lib/components/organizations/InfoField.svelte';
 	import ClubRatingSection from '$lib/components/organizations/ClubRatingSection.svelte';
@@ -52,7 +52,7 @@
 				{#if parentDistrict}
 					<div class="mt-1 text-sm text-gray-600 dark:text-gray-400">
 						{org.clubs.district}:
-						<Link href={`/organizations/districts/${parentDistrict.id}`} color="blue">
+						<Link href={`/organizations/districts/${parentDistrict.id}`} color="link">
 							{parentDistrict.name}
 						</Link>
 					</div>
@@ -63,9 +63,7 @@
 				<InfoField label={org.street} value={club.street || '-'} />
 				<InfoField label={org.website}>
 					{#if club.url}
-						<a href={club.url} class="text-blue-600 hover:underline dark:text-blue-400">
-							{club.url}
-						</a>
+						<Link href={club.url}>{club.url}</Link>
 					{:else}
 						-
 					{/if}

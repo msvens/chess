@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@msvens/mellow-ui/theme.css';
 
 /*
  * Geist, self-hosted. The Next app pulled these through next/font/google, which
@@ -17,12 +18,16 @@
 	--color-dark-bg: #121212;
 }
 
-/* Class-based dark mode: the pre-paint script in app.html and the theme store
-   both toggle `.dark` on <html>. */
-@variant dark (.dark &);
+/* Class-based dark mode comes from mellow-ui's theme.css: the pre-paint script in
+   app.html and the theme store toggle `.dark` on <html>. */
+
+:root {
+	/* Keeps the shadow chess has always had on dropdown buttons. */
+	--ui-dropdown-shadow: var(--shadow-lg);
+}
 
 body {
-	@apply bg-white text-gray-900 antialiased dark:bg-dark-bg dark:text-gray-200;
+	@apply bg-surface text-fg antialiased;
 	font-family: var(--font-geist-sans);
 }
 

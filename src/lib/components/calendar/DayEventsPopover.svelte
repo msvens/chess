@@ -11,7 +11,7 @@
 	 * Each tournament lists the groups playing that day, as links to their
 	 * results — the same groups `/today` shows.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import { clickOutside } from '$lib/attachments/clickOutside';
 	import { escapeKey } from '$lib/attachments/escapeKey';
 	import type { PlayedEntry } from '$lib/utils/playedDays';

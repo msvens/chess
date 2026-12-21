@@ -42,7 +42,7 @@
 <div class="flex flex-col gap-6 {c.row}">
 	{#if sidebar}
 		<nav class="w-56 shrink-0 {c.column}">
-			<div class={sticky ? 'sticky top-24' : ''}>{@render sidebar()}</div>
+			<div class={sticky ? 'sticky top-20' : ''}>{@render sidebar()}</div>
 		</nav>
 	{/if}
 	<div class="min-w-0 flex-1">

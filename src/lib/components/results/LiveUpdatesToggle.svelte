@@ -3,6 +3,7 @@
 	 * Poll-for-updates switch, a manual refresh, and when the data last changed.
 	 * Ports `components/results/LiveUpdatesToggle.tsx`.
 	 */
+	import { IconButton } from '@msvens/mellow-ui';
 	import { ArrowPath, Icon } from 'svelte-hero-icons';
 	import { localeOf } from '$lib/i18n';
 	import { language } from '$lib/stores/language.svelte';
@@ -34,15 +35,10 @@
 </script>
 
 <div class="flex items-center gap-3 text-sm">
-	<button
-		onclick={onManualRefresh}
-		disabled={isRefreshing}
-		class="rounded-md p-1.5 text-gray-500 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-800"
-		title={t.refresh}
-		aria-label={t.refresh}
-	>
-		<Icon src={ArrowPath} class="h-4 w-4 {isRefreshing ? 'animate-spin' : ''}" aria-hidden="true" />
-	</button>
+	<!-- The icon goes in as content, not `icon`, so it can spin while refreshing. -->
+	<IconButton title={t.refresh} onclick={onManualRefresh} disabled={isRefreshing} size="small">
+		<Icon src={ArrowPath} class="size-5 {isRefreshing ? 'animate-spin' : ''}" aria-hidden="true" />
+	</IconButton>
 
 	<label class="flex cursor-pointer items-center gap-2 select-none">
 		<span

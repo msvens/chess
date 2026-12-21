@@ -9,6 +9,7 @@
 	 * here, so it stays until the profile route can validate for itself.
 	 */
 	import { goto } from '$app/navigation';
+	import { Link } from '@msvens/mellow-ui';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
 	import TextFieldWithButton from '$lib/components/ui/TextFieldWithButton.svelte';
@@ -136,13 +137,9 @@
 			<div class="space-y-1">
 				{#each recentPlayers as player (player.id)}
 					<div>
-						<button
-							type="button"
-							onclick={() => goto(`/players/${player.id}`)}
-							class="text-sm text-blue-600 hover:underline dark:text-blue-400"
-						>
+						<Link href="/players/{player.id}" class="text-sm">
 							{player.name}{player.club ? `, ${player.club}` : ''}
-						</button>
+						</Link>
 					</div>
 				{/each}
 			</div>

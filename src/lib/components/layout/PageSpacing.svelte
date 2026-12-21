@@ -1,12 +1,11 @@
 <script lang="ts">
 	/**
-	 * Clears the fixed navbar and adds breathing room below it.
+	 * Breathing room between the navbar and the page.
 	 *
-	 * The navbar is `fixed`, so it is out of flow and content would otherwise start
-	 * underneath it — hence a spacer rather than padding on a wrapper. Values are the
-	 * Next app's: 96px = 56px navbar + 40px, and 'no_spacing' = the navbar alone.
+	 * The navbar is sticky (in flow), so this is only the gap: 32px, which keeps the
+	 * distance pages had below the old fixed bar. 'no_spacing' is none at all.
 	 *
-	 * `height` also accepts any CSS length, which a couple of pages rely on.
+	 * `height` also accepts any CSS length.
 	 */
 	interface PageSpacingProps {
 		height?: 'default' | 'no_spacing' | (string & {});
@@ -15,9 +14,7 @@
 
 	let { height = 'default', class: cls = '' }: PageSpacingProps = $props();
 
-	let resolved = $derived(
-		height === 'default' ? '96px' : height === 'no_spacing' ? '56px' : height
-	);
+	let resolved = $derived(height === 'default' ? '32px' : height === 'no_spacing' ? '0px' : height);
 </script>
 
 <div style="height: {resolved}" class={cls}></div>

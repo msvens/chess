@@ -1,12 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { preventFieldZoom } from '@msvens/mellow-ui';
 	import './layout.css';
 	import { language, initLanguage } from '$lib/stores/language.svelte';
-	import { theme, initTheme } from '$lib/stores/theme.svelte';
+	import { theme } from '$lib/stores/theme.svelte';
 	import { setOrganizationsState } from '$lib/stores/organizations.svelte';
 	import { brand, centerItems, iconActions, rightItems } from '$lib/components/layout/nav';
 	import Navbar from '$lib/components/layout/Navbar.svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
+	import { getTranslation } from '$lib/translations';
 
 	let { children } = $props();
 
@@ -19,15 +22,11 @@
 	initLanguage();
 
 	onMount(() => {
-		initTheme();
 		organizations.load();
-	});
-
-	// Apply the resolved theme to <html> (Tailwind class-based dark mode). The
-	// pre-paint script in app.html already set this, so this only keeps it in sync
-	// after a toggle.
-	$effect(() => {
-		document.documentElement.classList.toggle('dark', theme.current === 'dark');
+		// iOS zooms into fields under 16px and stays zoomed; this stops that on iOS only.
+		preventFieldZoom();
+		// Syncs with the choice app.html already applied, and keeps <html>'s `.dark` in step.
+		return theme.init();
 	});
 
 	// The Next app hardcoded lang="en" while defaulting to Swedish.
@@ -55,7 +54,14 @@
 	<link rel="icon" type="image/png" href="/favicon-{theme.current}.png" />
 </svelte:head>
 
-<Navbar {brand} display="text" centerItems={center} rightItems={right} {actions} />
+<Navbar
+	{brand}
+	currentPath={page.url.pathname}
+	centerItems={center}
+	rightItems={right}
+	{actions}
+	menuLabel={getTranslation(language.current).navbar.menu}
+/>
 
 <main class="min-h-screen">
 	{@render children()}

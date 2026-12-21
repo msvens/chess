@@ -9,7 +9,7 @@
 	 * the map would be missing.
 	 */
 	import { onMount } from 'svelte';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import type { TournamentDto } from '$lib/api';
 	import { resolveTournamentLocation } from '$lib/geo/geocodeLoader';
 	import { cityGeocodes } from '$lib/geo/geocodes.svelte';
@@ -91,7 +91,7 @@
 				<ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
 					{#each resolved.unmapped as tournament (tournament.id)}
 						<li>
-							<Link href="/results/{tournament.id}" color="blue" underline="hover">
+							<Link href="/results/{tournament.id}" color="link" underline="hover">
 								{tournament.name}
 							</Link>
 						</li>

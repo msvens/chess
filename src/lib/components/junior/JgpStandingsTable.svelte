@@ -11,7 +11,7 @@
 	 * or the player's current rapid Elo, read from the player cache the page
 	 * fills; Elo is blank until it arrives, and for the unrated.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import Table from '$lib/components/ui/Table/Table.svelte';
 	import { playerCache } from '$lib/stores/playerCache.svelte';
 	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';

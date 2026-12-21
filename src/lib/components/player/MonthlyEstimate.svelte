@@ -11,7 +11,7 @@
 	 * the chart and counts only when someone opens it. The page re-creates it
 	 * per player (`{#key}`), so nothing here has to reset.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import {
 		estimateMonthlyRatingChange,
 		parseLocalDate,

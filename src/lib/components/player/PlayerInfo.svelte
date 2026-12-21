@@ -7,7 +7,7 @@
 	 * props-only rule applies to `components/ui/`, which this is not. The React
 	 * version threaded a `t` object through as a prop instead.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import { birthYearOf, type PlayerInfoDto } from '$lib/api';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -88,12 +88,9 @@
 			<div class="flex justify-between">
 				<span class="text-gray-600 dark:text-gray-400">SSF Id:</span>
 				<span class="font-medium text-gray-900 dark:text-gray-200">
-					<a
-						href="https://resultat.schack.se/ViewPlayerRatingDiagram?memberid={player.id}"
-						class="text-blue-600 hover:underline dark:text-blue-400"
-					>
+					<Link href="https://resultat.schack.se/ViewPlayerRatingDiagram?memberid={player.id}">
 						{player.id}
-					</a>
+					</Link>
 				</span>
 			</div>
 
@@ -101,12 +98,7 @@
 				<span class="text-gray-600 dark:text-gray-400">FIDE Id:</span>
 				<span class="font-medium text-gray-900 dark:text-gray-200">
 					{#if player.fideid}
-						<a
-							href="https://ratings.fide.com/profile/{player.fideid}"
-							class="text-blue-600 hover:underline dark:text-blue-400"
-						>
-							{player.fideid}
-						</a>
+						<Link href="https://ratings.fide.com/profile/{player.fideid}">{player.fideid}</Link>
 					{:else}
 						-
 					{/if}
@@ -147,7 +139,7 @@
 							<!-- The K is the same word in both languages; the tooltip names it. -->
 							<Link
 								href="/guide/elo/fine-print#k-factors"
-								color="gray"
+								color="muted"
 								title={t.eloRating.kFactor}
 								class="text-xs tabular-nums"
 							>

@@ -7,8 +7,8 @@
 	 * to print it and the action itself.
 	 */
 	import { goto } from '$app/navigation';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Button } from '@msvens/mellow-ui';
+	import { Link } from '@msvens/mellow-ui';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import type { FontMode } from '$lib/print/printStyle';
@@ -78,7 +78,7 @@
 	class="mb-6 space-y-2.5 rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800/40 print:hidden"
 >
 	<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-		<Link href="/results/{tournamentId}/{groupId}" color="gray" class="text-sm">
+		<Link href="/results/{tournamentId}/{groupId}" color="muted" class="text-sm">
 			{print.back}
 		</Link>
 		<span class="text-gray-300 dark:text-gray-600">|</span>

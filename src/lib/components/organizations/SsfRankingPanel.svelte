@@ -12,7 +12,7 @@
 	 * out, which reads as "no such players".
 	 */
 	import { RatingsService, type PlayerInfoDto } from '$lib/api';
-	import Button from '$lib/components/ui/Button.svelte';
+	import { Button } from '@msvens/mellow-ui';
 	import RatingFilters from './RatingFilters.svelte';
 	import RatingTable from './RatingTable.svelte';
 	import { getDefaultRatingFilters, type RatingFiltersValue } from './ratingFilters';

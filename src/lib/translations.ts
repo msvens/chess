@@ -19,6 +19,8 @@ export interface Translations {
 		more: string;
 		darkMode: string;
 		lightMode: string;
+		/** Accessible name of the phone menu's button. */
+		menu: string;
 	};
 	footer: {
 		projectInfo: {
@@ -30,6 +32,8 @@ export interface Translations {
 			contact: string;
 			changelog: string;
 		};
+		/** Accessible name of the footer's links as a group. */
+		label: string;
 		external: {
 			poweredBy: string;
 		};
@@ -922,7 +926,8 @@ const translations: Record<Language, Translations> = {
 			},
 			more: 'More',
 			darkMode: 'Dark Mode',
-			lightMode: 'Light Mode'
+			lightMode: 'Light Mode',
+			menu: 'Menu'
 		},
 		footer: {
 			projectInfo: {
@@ -934,6 +939,7 @@ const translations: Record<Language, Translations> = {
 				contact: 'Contact',
 				changelog: 'Changelog'
 			},
+			label: 'Site links',
 			external: {
 				poweredBy: 'Powered by'
 			}
@@ -1768,7 +1774,8 @@ const translations: Record<Language, Translations> = {
 			},
 			more: 'Mer',
 			darkMode: 'Mörkt Läge',
-			lightMode: 'Ljust Läge'
+			lightMode: 'Ljust Läge',
+			menu: 'Meny'
 		},
 		footer: {
 			projectInfo: {
@@ -1780,6 +1787,7 @@ const translations: Record<Language, Translations> = {
 				contact: 'Kontakt',
 				changelog: 'Ändringslogg'
 			},
+			label: 'Webbplatslänkar',
 			external: {
 				poweredBy: 'Drivs av'
 			}

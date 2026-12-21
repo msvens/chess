@@ -8,7 +8,7 @@
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import IndividualPerformanceTable from '$lib/components/results/IndividualPerformanceTable.svelte';
 	import { IndividualPerformanceState } from '$lib/stores/individualPerformance.svelte';
 	import { language } from '$lib/stores/language.svelte';
@@ -53,7 +53,7 @@
 				{#if list.tournament.city}<span>{list.tournament.city}</span>{/if}
 			</div>
 			<div class="mt-3 text-sm">
-				<Link href="/results/{tournamentId}" color="blue">{ip.backToResults}</Link>
+				<Link href="/results/{tournamentId}" color="link">{ip.backToResults}</Link>
 			</div>
 		</div>
 

@@ -4,7 +4,7 @@
 	the route picks one by the current language.
 -->
 <script lang="ts">
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 </script>
 
 <h1 class="mb-6 text-3xl font-light text-gray-900 dark:text-gray-200">About msvens chess</h1>

@@ -103,17 +103,21 @@ describe('players search page', () => {
 		expect(getPlayerInfo).toHaveBeenCalledWith(7);
 	});
 
-	it('lists recent players, club and all, and links each one', async () => {
+	it('lists recent players, club and all, and links each one', () => {
 		getRecentPlayers.mockReturnValue([
 			{ id: 1, name: 'Magnus Carlsen', club: 'Offerspill' },
 			{ id: 2, name: 'Anna Svensson' }
 		]);
 		render(Page);
-		const user = userEvent.setup();
 
-		expect(screen.getByText('Anna Svensson')).toBeInTheDocument();
-		await user.click(screen.getByRole('button', { name: 'Magnus Carlsen, Offerspill' }));
-		expect(goto).toHaveBeenCalledWith('/players/1');
+		expect(screen.getByRole('link', { name: 'Magnus Carlsen, Offerspill' })).toHaveAttribute(
+			'href',
+			'/players/1'
+		);
+		expect(screen.getByRole('link', { name: 'Anna Svensson' })).toHaveAttribute(
+			'href',
+			'/players/2'
+		);
 	});
 
 	it('hides the recent list entirely when there is none', () => {

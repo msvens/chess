@@ -11,7 +11,7 @@
 	 * Reads translations directly, like every other domain component; the
 	 * props-only rule applies to `components/ui/`, which this is not.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import type { TournamentParticipation } from '$lib/player/participations';
 	import { formatApiDayRange } from '$lib/dateFormat';
 	import { language } from '$lib/stores/language.svelte';
@@ -79,7 +79,7 @@
 				<div class="flex items-start justify-between">
 					<div class="flex flex-1 flex-col gap-0">
 						<h3 class="text-xs font-medium text-gray-900 dark:text-gray-200">
-							<Link href={groupHref(row)} color="inherit">{row.tournament.name}</Link>
+							<Link href={groupHref(row)} color="fg">{row.tournament.name}</Link>
 						</h3>
 						<div class="flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-gray-600 dark:text-gray-400">
 							{#if row.groupLabel}<span>{row.groupLabel}</span>{/if}
@@ -95,7 +95,7 @@
 								{t.registered}
 							</span>
 						{:else}
-							<Link href={scoreHref(row)} color="inherit" class="block">
+							<Link href={scoreHref(row)} color="fg" class="block">
 								<div class="text-xs font-medium text-gray-900 dark:text-gray-200">
 									{t.points}: {row.totalPoints}
 								</div>

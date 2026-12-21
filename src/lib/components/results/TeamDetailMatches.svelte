@@ -14,7 +14,7 @@
 	 * players for its own averages and two components racing for one cache key
 	 * would fetch it twice.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import Table from '$lib/components/ui/Table/Table.svelte';
 	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
 	import { getOpponentKind, normalizeEloLookupDate, type TournamentRoundResultDto } from '$lib/api';
@@ -206,7 +206,7 @@
 
 {#snippet playerName(playerId: number, date: number)}
 	{#if getOpponentKind(playerId) === 'paired'}
-		<Link href="/results/{tournamentId}/{groupId}/{playerId}" color="gray">
+		<Link href="/results/{tournamentId}/{groupId}/{playerId}" color="muted">
 			{getPlayerName(playerId, date)}
 		</Link>
 	{:else}
