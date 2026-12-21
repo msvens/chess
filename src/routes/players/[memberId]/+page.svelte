@@ -21,7 +21,8 @@
 	import { setPlayerProfileState } from '$lib/stores/playerProfile.svelte';
 	import { addRecentPlayer } from '$lib/recentPlayers';
 	import { language } from '$lib/stores/language.svelte';
-	import { getTranslation } from '$lib/translations';
+	import { localeOf } from '$lib/i18n';
+	import { datePickerLabels, getTranslation } from '$lib/translations';
 	import PageHead from '$lib/components/layout/PageHead.svelte';
 
 	const profile = setPlayerProfileState();
@@ -86,7 +87,8 @@
 			</h2>
 			<EloRatingChart
 				{memberId}
-				language={language.current}
+				locale={localeOf(language.current)}
+				datePickerLabels={datePickerLabels(t)}
 				ariaLabel={elo.ratingHistory}
 				labels={{
 					standard: elo.standard,

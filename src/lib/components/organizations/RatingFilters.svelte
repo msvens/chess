@@ -3,7 +3,8 @@
 	 * Rating date / rating type / member type, as three dropdowns.
 	 * Ports `components/organizations/RatingFilters.tsx`.
 	 */
-	import SelectableList from '$lib/components/ui/SelectableList.svelte';
+	import { Select } from '@msvens/mellow-ui';
+	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 	import { PlayerCategory, RatingType } from '$lib/api';
@@ -33,31 +34,28 @@
 </script>
 
 <div class="grid grid-cols-3 gap-2 sm:gap-4">
-	<SelectableList
-		items={dates}
-		selectedId={formatDateLocal(value.ratingDate)}
-		onSelect={(id) => onChange({ ...value, ratingDate: parseDateLocal(String(id)) })}
-		title={labels.dateLabel}
+	<Select
+		options={toSelectOptions(dates)}
+		value={formatDateLocal(value.ratingDate)}
+		onchange={(id) => onChange({ ...value, ratingDate: parseDateLocal(String(id)) })}
+		label={labels.dateLabel}
 		placeholder={t.components.selectableList.selectPlaceholder}
-		variant="dropdown"
-		density="compact"
+		compact
 	/>
-	<SelectableList
-		items={types}
-		selectedId={value.ratingType}
-		onSelect={(id) => onChange({ ...value, ratingType: id as RatingType })}
-		title={labels.ratingTypeLabel}
+	<Select
+		options={toSelectOptions(types)}
+		value={value.ratingType}
+		onchange={(id) => onChange({ ...value, ratingType: id as RatingType })}
+		label={labels.ratingTypeLabel}
 		placeholder={t.components.selectableList.selectPlaceholder}
-		variant="dropdown"
-		density="compact"
+		compact
 	/>
-	<SelectableList
-		items={members}
-		selectedId={value.memberType}
-		onSelect={(id) => onChange({ ...value, memberType: id as PlayerCategory })}
-		title={labels.memberTypeLabel}
+	<Select
+		options={toSelectOptions(members)}
+		value={value.memberType}
+		onchange={(id) => onChange({ ...value, memberType: id as PlayerCategory })}
+		label={labels.memberTypeLabel}
 		placeholder={t.components.selectableList.selectPlaceholder}
-		variant="dropdown"
-		density="compact"
+		compact
 	/>
 </div>

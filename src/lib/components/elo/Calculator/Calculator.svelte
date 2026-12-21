@@ -9,8 +9,7 @@
 	 * makes that hack, and the state it guarded, unnecessary.
 	 */
 	import ChipGroup from '$lib/components/ui/ChipGroup.svelte';
-	import TextField from '$lib/components/ui/TextField.svelte';
-	import Toggle from '$lib/components/ui/Toggle.svelte';
+	import { TextField, Toggle } from '@msvens/mellow-ui';
 	import PlayerInput from './PlayerInput.svelte';
 	import {
 		RATING_DIFFERENCE_CAP,
@@ -181,17 +180,19 @@
 						id="manual-k1"
 						label="K1"
 						value={manualK1}
-						onChange={(value) => (manualK1 = value)}
+						oninput={(event) => (manualK1 = event.currentTarget.value)}
 						type="number"
 						compact
+						class="w-auto"
 					/>
 					<TextField
 						id="manual-k2"
 						label="K2"
 						value={manualK2}
-						onChange={(value) => (manualK2 = value)}
+						oninput={(event) => (manualK2 = event.currentTarget.value)}
 						type="number"
 						compact
+						class="w-auto"
 					/>
 				</div>
 			{/if}
@@ -209,7 +210,7 @@
 		<span class="w-16 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">&nbsp;</span>
 		<Toggle
 			checked={removeCap}
-			onChange={(checked) => (removeCap = checked)}
+			onchange={(event) => (removeCap = event.currentTarget.checked)}
 			label={calc.removeCap}
 		/>
 	</div>

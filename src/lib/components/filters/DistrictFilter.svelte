@@ -3,20 +3,19 @@
 	 * Pick a district, optionally showing how many items each holds.
 	 * Ports `components/DistrictFilter.tsx`.
 	 */
-	import SelectableList from '$lib/components/ui/SelectableList.svelte';
+	import { Select } from '@msvens/mellow-ui';
 	import { getOrganizationsState } from '$lib/stores/organizations.svelte';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 	import { districtItems, toDistrictId, toDistrictListId, type DistrictCount } from './filterItems';
-	import type { ListDensity } from '$lib/components/ui/listItems';
+	import { toSelectOptions } from '$lib/components/ui/listItems';
 
 	interface DistrictFilterProps {
 		/** null is "all"; -1 is the Övriga bucket. */
 		selectedDistrictId: number | null;
 		onSelect: (districtId: number | null) => void;
-		variant?: 'dropdown' | 'vertical';
-		density?: ListDensity;
-		transparent?: boolean;
+		/** Less padding, for rows of filters. */
+		compact?: boolean;
 		showLabel?: boolean;
 		/** Supply to show counts and hide districts with nothing in them. */
 		districtCounts?: DistrictCount[];
@@ -26,9 +25,7 @@
 	let {
 		selectedDistrictId,
 		onSelect,
-		variant = 'dropdown',
-		density,
-		transparent = false,
+		compact = false,
 		showLabel = true,
 		districtCounts,
 		totalCount
@@ -43,14 +40,12 @@
 {#if organizations.loading}
 	<div class="text-sm text-gray-600 dark:text-gray-400">{t.components.districtFilter.loading}</div>
 {:else}
-	<SelectableList
-		{items}
-		selectedId={toDistrictListId(selectedDistrictId)}
-		onSelect={(id) => onSelect(toDistrictId(id))}
-		title={showLabel ? t.components.districtFilter.district : undefined}
+	<Select
+		options={toSelectOptions(items)}
+		value={toDistrictListId(selectedDistrictId)}
+		onchange={(id) => onSelect(toDistrictId(id))}
+		label={showLabel ? t.components.districtFilter.district : undefined}
 		placeholder={t.components.selectableList.selectPlaceholder}
-		{variant}
-		{density}
-		{transparent}
+		{compact}
 	/>
 {/if}

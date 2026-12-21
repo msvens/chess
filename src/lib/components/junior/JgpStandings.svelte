@@ -14,8 +14,8 @@
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import { Link } from '@msvens/mellow-ui';
-	import SelectableList from '$lib/components/ui/SelectableList.svelte';
+	import { Link, Select } from '@msvens/mellow-ui';
+	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import JgpStandingsTable from './JgpStandingsTable.svelte';
 	import JgpTournamentLegend from './JgpTournamentLegend.svelte';
 	import {
@@ -153,16 +153,15 @@
 
 	<div class="mb-2 flex justify-end">
 		<div role="group" aria-label={t.infoColumn} class="w-fit">
-			<SelectableList
-				items={[
+			<Select
+				options={toSelectOptions([
 					{ id: 'elo', label: t.infoOptions.elo },
 					{ id: 'born', label: t.infoOptions.born }
-				]}
-				selectedId={infoColumn}
-				onSelect={selectInfoColumn}
+				])}
+				value={infoColumn}
+				onchange={selectInfoColumn}
 				placeholder={t.infoColumn}
-				variant="dropdown"
-				density="compact"
+				compact
 			/>
 		</div>
 	</div>

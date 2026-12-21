@@ -60,7 +60,7 @@ function setup(byOrgNumber: Record<number, number | null> = {}) {
 /** The district dropdown's trigger: the collapsed button that opens a listbox, not the colour key. */
 const districtTrigger = () =>
 	screen
-		.getAllByRole('button', { expanded: false })
+		.getAllByRole('combobox', { expanded: false })
 		.find((button) => button.getAttribute('aria-haspopup') === 'listbox')!;
 
 beforeEach(() => getTournamentsToday.mockReset());
@@ -135,7 +135,7 @@ describe('the today page', () => {
 		getTournamentsToday.mockResolvedValue({ status: 200, data: [] });
 		setup();
 		expect(await screen.findByText('Inga turneringar hittades för idag.')).toBeInTheDocument();
-		expect(screen.queryByRole('button', { expanded: false })).toBeNull();
+		expect(screen.queryByRole('combobox', { expanded: false })).toBeNull();
 	});
 
 	it('shows the groups the SDK says are playing today', async () => {

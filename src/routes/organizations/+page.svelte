@@ -7,8 +7,7 @@
 	import { goto } from '$app/navigation';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import SearchableSelectableList from '$lib/components/ui/SearchableSelectableList.svelte';
-	import Toggle from '$lib/components/ui/Toggle.svelte';
+	import { Select, Toggle } from '@msvens/mellow-ui';
 	import SsfRankingPanel from '$lib/components/organizations/SsfRankingPanel.svelte';
 	import ClubMapView from '$lib/components/organizations/ClubMapView.svelte';
 	import {
@@ -19,8 +18,8 @@
 	} from '$lib/components/organizations/organizationsPrefs';
 	import { getOrganizationsState } from '$lib/stores/organizations.svelte';
 	import { language } from '$lib/stores/language.svelte';
-	import { getTranslation } from '$lib/translations';
-	import type { SelectableListItem } from '$lib/components/ui/listItems';
+	import { getTranslation, selectLabels } from '$lib/translations';
+	import { toSelectOptions, type SelectableListItem } from '$lib/components/ui/listItems';
 	import PageHead from '$lib/components/layout/PageHead.svelte';
 	import { compareNames } from '$lib/utils/nameOrder';
 
@@ -36,7 +35,6 @@
 
 	let t = $derived(getTranslation(language.current));
 	let org = $derived(t.pages.organizations);
-	let list = $derived(t.components.selectableList);
 
 	let clubs = $derived(
 		organizations
@@ -83,7 +81,7 @@
 		<div class="mb-4">
 			<Toggle
 				checked={includeSchoolClubs}
-				onChange={(v) => (includeSchoolClubs = v)}
+				onchange={(event) => (includeSchoolClubs = event.currentTarget.checked)}
 				label={org.includeSchoolClubs}
 			/>
 		</div>
@@ -94,14 +92,12 @@
 	{:else if activeTab === 'clubs'}
 		<div class="space-y-4">
 			<div class="max-w-md">
-				<SearchableSelectableList
-					items={clubItems}
-					selectedId={null}
-					onSelect={(id) => goto(`/organizations/clubs/${id}`)}
+				<Select
+					options={toSelectOptions(clubItems)}
+					onchange={(id) => goto(`/organizations/clubs/${id}`)}
 					placeholder={org.clubs.searchPlaceholder}
-					filterPlaceholder={list.filterPlaceholder}
-					noResultsLabel={list.noResults}
-					resultCountTemplate={list.resultCount}
+					search
+					labels={selectLabels(t)}
 				/>
 			</div>
 			<div class="text-sm text-gray-600 dark:text-gray-400">
@@ -113,14 +109,12 @@
 	{:else if activeTab === 'districts'}
 		<div class="space-y-4">
 			<div class="max-w-md">
-				<SearchableSelectableList
-					items={districtItems}
-					selectedId={null}
-					onSelect={(id) => goto(`/organizations/districts/${id}`)}
+				<Select
+					options={toSelectOptions(districtItems)}
+					onchange={(id) => goto(`/organizations/districts/${id}`)}
 					placeholder={org.districts.selectDistrict}
-					filterPlaceholder={list.filterPlaceholder}
-					noResultsLabel={list.noResults}
-					resultCountTemplate={list.resultCount}
+					search
+					labels={selectLabels(t)}
 				/>
 			</div>
 			<div class="text-sm text-gray-600 dark:text-gray-400">

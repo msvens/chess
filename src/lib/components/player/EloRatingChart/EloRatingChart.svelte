@@ -25,7 +25,7 @@
 	 */
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
-	import DatePicker from '$lib/components/ui/DatePicker.svelte';
+	import { DatePicker, type DatePickerLabels } from '@msvens/mellow-ui';
 	import { decimateRatingData, getPlayerRatingHistory, type RatingDataPoint } from '$lib/api';
 	import { monotonePath, type Point } from './curve';
 	import { labelIndices, linearScale, nearestIndex, pointScale, tooltipX, tooltipY } from './scale';
@@ -43,8 +43,10 @@
 		/** Accessible name for the chart as a whole. */
 		ariaLabel: string;
 		showDatePickers?: boolean;
-		/** Locale for the date pickers' month names. */
-		language?: string;
+		/** Locale for the date pickers' month names, e.g. `sv-SE`. */
+		locale?: string;
+		/** Button names inside the date pickers, in the caller's language. */
+		datePickerLabels: DatePickerLabels;
 		/** `YYYY-MM` bounds. Defaults to the last twelve months. */
 		initialPeriod?: { start: string; end: string };
 		/** 0 responsive, -1 unlimited, or a fixed budget. */
@@ -60,7 +62,8 @@
 		emptyLabel,
 		ariaLabel,
 		showDatePickers = true,
-		language,
+		locale,
+		datePickerLabels,
 		initialPeriod,
 		maxDataPoints = 0
 	}: EloRatingChartProps = $props();
@@ -326,18 +329,20 @@
 {#if showDatePickers}
 	<div class="mb-4 flex gap-3">
 		<DatePicker
-			value={startMonth}
-			onChange={(value) => (startMonth = value)}
+			bind:value={startMonth}
 			mode="month"
 			compact
-			{language}
+			{locale}
+			labels={datePickerLabels}
+			class="w-auto"
 		/>
 		<DatePicker
-			value={endMonth}
-			onChange={(value) => (endMonth = value)}
+			bind:value={endMonth}
 			mode="month"
 			compact
-			{language}
+			{locale}
+			labels={datePickerLabels}
+			class="w-auto"
 		/>
 	</div>
 {/if}

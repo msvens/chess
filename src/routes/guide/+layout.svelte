@@ -9,6 +9,8 @@
 	import { page } from '$app/state';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import SidebarLayout from '$lib/components/layout/SidebarLayout.svelte';
+	import { Select } from '@msvens/mellow-ui';
+	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import { GUIDE_SECTIONS, activeGuideSection } from '$lib/components/guide/sections';
 	import { language } from '$lib/stores/language.svelte';
@@ -31,20 +33,13 @@
 <PageLayout maxWidth="5xl">
 	<SidebarLayout sticky>
 		{#snippet sidebar()}
-			<SelectableList
-				variant="vertical"
-				{items}
-				selectedId={activeId}
-				onSelect={select}
-				placeholder={t.pages.guide.navigation.formats}
-			/>
+			<SelectableList {items} selectedId={activeId} onSelect={select} />
 		{/snippet}
 		{#snippet narrow()}
-			<SelectableList
-				variant="dropdown"
-				{items}
-				selectedId={activeId}
-				onSelect={select}
+			<Select
+				options={toSelectOptions(items)}
+				value={activeId}
+				onchange={select}
 				placeholder={t.pages.guide.navigation.formats}
 			/>
 		{/snippet}

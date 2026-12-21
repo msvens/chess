@@ -3,7 +3,7 @@
 	 * Two ratings in, two expected scores out — the formula on the page, live.
 	 * Ports `ExpectedScoreWidget` from `app/elo/calculation/page.tsx`.
 	 */
-	import TextField from '$lib/components/ui/TextField.svelte';
+	import { TextField } from '@msvens/mellow-ui';
 	import { RATING_DIFFERENCE_CAP, calculateExpectedScore } from '$lib/api';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -29,17 +29,19 @@
 			id="expected-player"
 			label={t.yourRating}
 			value={playerRating}
-			onChange={(value) => (playerRating = value)}
+			oninput={(event) => (playerRating = event.currentTarget.value)}
 			type="number"
 			compact
+			class="w-auto"
 		/>
 		<TextField
 			id="expected-opponent"
 			label={t.opponentRating}
 			value={opponentRating}
-			onChange={(value) => (opponentRating = value)}
+			oninput={(event) => (opponentRating = event.currentTarget.value)}
 			type="number"
 			compact
+			class="w-auto"
 		/>
 	</div>
 	{#if valid}

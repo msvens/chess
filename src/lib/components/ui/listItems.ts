@@ -1,17 +1,8 @@
+import type { SelectOption } from '@msvens/mellow-ui';
+
 /**
- * Density and filtering decisions shared by `SelectableList` and
- * `SearchableSelectableList`, as pure functions so they can be tested without
- * rendering.
+ * Items for chess's `SelectableList`, and their mapping to mellow-ui's `Select`.
  */
-export type ListDensity = 'compact' | 'normal' | 'comfortable';
-
-export interface ListDensityThresholds {
-	/** At or below this item count, use comfortable. */
-	comfortable: number;
-	/** At or below this, normal. Above it, compact. */
-	normal: number;
-}
-
 export interface SelectableListItem {
 	id: string | number;
 	label: string;
@@ -45,27 +36,12 @@ export function groupRuns<T extends SelectableListItem>(items: readonly T[]): Li
 	return runs;
 }
 
-export const DEFAULT_LIST_THRESHOLDS: ListDensityThresholds = { comfortable: 10, normal: 20 };
-
-export function resolveListDensity(
-	explicit: ListDensity | undefined,
-	isMobile: boolean,
-	itemCount: number,
-	thresholds: ListDensityThresholds = DEFAULT_LIST_THRESHOLDS
-): ListDensity {
-	if (explicit) return explicit;
-	if (isMobile) return 'compact';
-	if (itemCount <= thresholds.comfortable) return 'comfortable';
-	if (itemCount <= thresholds.normal) return 'normal';
-	return 'compact';
-}
-
-/** Case-insensitive match on label or subtitle. Blank filter means everything. */
-export function filterItems<T extends SelectableListItem>(items: T[], filter: string): T[] {
-	const needle = filter.trim().toLowerCase();
-	if (!needle) return items;
-	return items.filter(
-		(item) =>
-			item.label.toLowerCase().includes(needle) || item.subtitle?.toLowerCase().includes(needle)
-	);
+/**
+ * The same items as options for mellow-ui's `Select`. `tooltip` has no
+ * counterpart there and is dropped.
+ */
+export function toSelectOptions(
+	items: readonly SelectableListItem[]
+): SelectOption<string | number>[] {
+	return items.map(({ id, label, subtitle, group }) => ({ value: id, label, subtitle, group }));
 }

@@ -3,7 +3,8 @@
 	 * The bar above the grid: where you are, how to move, and which view.
 	 * Ports `components/calendar/CalendarNav.tsx`.
 	 */
-	import { Button, IconButton } from '@msvens/mellow-ui';
+	import { Button, IconButton, Select } from '@msvens/mellow-ui';
+	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import {
 		ChevronDoubleLeft,
 		ChevronDoubleRight,
@@ -11,7 +12,6 @@
 		ChevronRight
 	} from 'svelte-hero-icons';
 	import CalendarLegend from './CalendarLegend.svelte';
-	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import type { CalendarDayMode, CalendarViewMode } from './calendarPrefs';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -104,25 +104,21 @@
 		<!-- The same dropdown as the filters above. Each sits in a labelled group:
 		     the trigger's own name is the choice on show, not what it chooses. -->
 		<div role="group" aria-label={cal.viewLabel} class="w-fit">
-			<SelectableList
-				items={viewItems}
-				selectedId={view}
-				onSelect={(id) => onViewChange(id as CalendarViewMode)}
+			<Select
+				options={toSelectOptions(viewItems)}
+				value={view}
+				onchange={(id) => onViewChange(id as CalendarViewMode)}
 				placeholder={cal.viewLabel}
-				variant="dropdown"
-				density="compact"
-				transparent
+				compact
 			/>
 		</div>
 		<div role="group" aria-label={cal.dayModeLabel} class="w-fit">
-			<SelectableList
-				items={dayModeItems}
-				selectedId={dayMode}
-				onSelect={(id) => onDayModeChange(id as CalendarDayMode)}
+			<Select
+				options={toSelectOptions(dayModeItems)}
+				value={dayMode}
+				onchange={(id) => onDayModeChange(id as CalendarDayMode)}
 				placeholder={cal.dayModeLabel}
-				variant="dropdown"
-				density="compact"
-				transparent
+				compact
 			/>
 		</div>
 	</div>

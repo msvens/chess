@@ -83,9 +83,7 @@
 			<DistrictFilter
 				selectedDistrictId={districtId}
 				onSelect={(id) => (districtId = id)}
-				variant="dropdown"
-				density="compact"
-				transparent
+				compact
 				{districtCounts}
 				totalCount={tournaments.length}
 			/>

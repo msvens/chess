@@ -8,6 +8,8 @@
 	import { goto } from '$app/navigation';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import SidebarLayout from '$lib/components/layout/SidebarLayout.svelte';
+	import { Select } from '@msvens/mellow-ui';
+	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -23,20 +25,13 @@
 <PageLayout maxWidth="5xl">
 	<SidebarLayout sticky>
 		{#snippet sidebar()}
-			<SelectableList
-				variant="vertical"
-				{items}
-				selectedId="stockholms-jgp"
-				onSelect={() => goto(STOCKHOLMS_JGP)}
-				placeholder={t.pages.junior.navigation.stockholmsJgp}
-			/>
+			<SelectableList {items} selectedId="stockholms-jgp" onSelect={() => goto(STOCKHOLMS_JGP)} />
 		{/snippet}
 		{#snippet narrow()}
-			<SelectableList
-				variant="dropdown"
-				{items}
-				selectedId="stockholms-jgp"
-				onSelect={() => goto(STOCKHOLMS_JGP)}
+			<Select
+				options={toSelectOptions(items)}
+				value="stockholms-jgp"
+				onchange={() => goto(STOCKHOLMS_JGP)}
 				placeholder={t.pages.junior.navigation.stockholmsJgp}
 			/>
 		{/snippet}

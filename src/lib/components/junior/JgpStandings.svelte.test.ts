@@ -135,7 +135,7 @@ describe('JgpStandings', () => {
 		expect(screen.getByRole('columnheader', { name: 'Elo S' })).toBeInTheDocument();
 
 		const switcher = screen.getByRole('group', { name: 'Visa Elo eller födelseår' });
-		await user.click(within(switcher).getByRole('button'));
+		await user.click(within(switcher).getByRole('combobox'));
 		await user.click(screen.getByRole('option', { name: 'Född' }));
 		expect(screen.getByRole('columnheader', { name: 'Född' })).toBeInTheDocument();
 		expect(screen.getByRole('cell', { name: '2013' })).toBeInTheDocument();

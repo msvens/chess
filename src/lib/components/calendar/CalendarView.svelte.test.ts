@@ -7,7 +7,7 @@ import CalendarView from './CalendarView.svelte';
 
 /** Picks `option` in the nav dropdown labelled `control` ("Vy", "Visa turneringar på"). */
 async function choose(user: ReturnType<typeof userEvent.setup>, control: string, option: string) {
-	await user.click(within(screen.getByRole('group', { name: control })).getByRole('button'));
+	await user.click(within(screen.getByRole('group', { name: control })).getByRole('combobox'));
 	await user.click(screen.getByRole('option', { name: option }));
 }
 
@@ -200,7 +200,7 @@ describe('game days or tournament dates', () => {
 		localStorage.setItem('calendar-day-mode', 'dates');
 		setup([league()]);
 		expect(
-			within(screen.getByRole('group', { name: 'Visa turneringar på' })).getByRole('button')
+			within(screen.getByRole('group', { name: 'Visa turneringar på' })).getByRole('combobox')
 		).toHaveTextContent('Turneringsdatum');
 		expect(dayButton(/evenemang den .*10 mars/)).toBeNull();
 	});

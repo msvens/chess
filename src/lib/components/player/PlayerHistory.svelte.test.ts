@@ -155,9 +155,7 @@ describe('the time-control filter on the tournament tabs', () => {
 		]);
 
 	const choose = async (user: ReturnType<typeof userEvent.setup>, option: string) => {
-		await user.click(
-			screen.getByRole('button', { name: /^Alla|^Normal|^Snabb|^Blixt|^Mixade|^Oratade/ })
-		);
+		await user.click(screen.getByRole('combobox'));
 		await user.click(screen.getByRole('option', { name: option }));
 	};
 
@@ -175,7 +173,7 @@ describe('the time-control filter on the tournament tabs', () => {
 		await choose(user, 'Blixtschack (1)');
 		await user.click(screen.getByRole('button', { name: 'Lag' }));
 
-		expect(screen.getByRole('button', { name: 'Alla (2)' })).toBeInTheDocument();
+		expect(screen.getByRole('combobox')).toHaveTextContent('Alla (2)');
 		expect(screen.getByText('Allsvenskan')).toBeInTheDocument();
 		expect(screen.getByText('Lag-blixt')).toBeInTheDocument();
 	});
@@ -185,7 +183,7 @@ describe('the time-control filter on the tournament tabs', () => {
 		await choose(user, 'Snabbschack (0)');
 
 		expect(screen.getByText('Inga turneringar med den här speltypen.')).toBeInTheDocument();
-		expect(screen.getByRole('button', { name: 'Snabbschack (0)' })).toBeInTheDocument();
+		expect(screen.getByRole('combobox')).toHaveTextContent('Snabbschack (0)');
 	});
 
 	it('is not offered for an empty history', () => {

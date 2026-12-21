@@ -8,7 +8,7 @@
 	 * With no endpoint it shows a placeholder rather than a form that could only
 	 * fail.
 	 */
-	import { Button } from '@msvens/mellow-ui';
+	import { Button, TextField } from '@msvens/mellow-ui';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 
@@ -21,9 +21,6 @@
 	let email = $state('');
 	let message = $state('');
 	let status = $state<Status>('idle');
-
-	const inputClass =
-		'w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 placeholder-gray-400 focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-500';
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
@@ -61,36 +58,25 @@
 	</div>
 {:else}
 	<form onsubmit={submit} class="space-y-6">
-		<div>
-			<label for="email" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-				{t.form.email}
-			</label>
-			<input
-				type="email"
-				id="email"
-				name="email"
-				required
-				bind:value={email}
-				placeholder={t.form.emailPlaceholder}
-				class={inputClass}
-				disabled={status === 'sending'}
-			/>
-		</div>
+		<TextField
+			type="email"
+			name="email"
+			label={t.form.email}
+			required
+			bind:value={email}
+			placeholder={t.form.emailPlaceholder}
+			disabled={status === 'sending'}
+		/>
 
-		<div>
-			<label for="message" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-				{t.form.message}
-			</label>
-			<textarea
-				id="message"
-				name="message"
-				required
-				rows={6}
-				bind:value={message}
-				placeholder={t.form.messagePlaceholder}
-				class="{inputClass} resize-none"
-				disabled={status === 'sending'}></textarea>
-		</div>
+		<TextField
+			name="message"
+			label={t.form.message}
+			required
+			rows={6}
+			bind:value={message}
+			placeholder={t.form.messagePlaceholder}
+			disabled={status === 'sending'}
+		/>
 
 		{#if status === 'error'}
 			<div

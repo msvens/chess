@@ -19,12 +19,11 @@
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import SidebarLayout from '$lib/components/layout/SidebarLayout.svelte';
 	import Badge, { type BadgeColor } from '$lib/components/ui/Badge.svelte';
-	import { Link } from '@msvens/mellow-ui';
+	import { Link, Select, Toggle } from '@msvens/mellow-ui';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import Table from '$lib/components/ui/Table/Table.svelte';
-	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import type { TableColumn, TableDensity } from '$lib/components/ui/Table/tableTypes';
-	import type { SelectableListItem } from '$lib/components/ui/listItems';
+	import { type SelectableListItem, toSelectOptions } from '$lib/components/ui/listItems';
 	import ExternalResultsNotice from '$lib/components/results/ExternalResultsNotice.svelte';
 	import FinalResultsTable from '$lib/components/results/FinalResultsTable.svelte';
 	import GroupQrCode from '$lib/components/results/GroupQrCode.svelte';
@@ -523,21 +522,17 @@
 					items={classItems}
 					selectedId={selectedClass?.classID ?? null}
 					onSelect={selectClass}
-					variant="vertical"
-					showTitle={false}
-					placeholder={t.components.selectableList.selectPlaceholder}
 					class="-mt-2"
 				/>
 			</div>
 		{:else if hasMultipleClasses}
 			<div>
 				{@render sidebarHeading(tr.classes)}
-				<SelectableList
-					items={classItems}
-					selectedId={selectedClass?.classID ?? null}
-					onSelect={selectClass}
-					variant="dropdown"
-					showTitle={false}
+				<Select
+					options={toSelectOptions(classItems)}
+					value={selectedClass?.classID}
+					onchange={selectClass}
+					aria-label={tr.classes}
 					placeholder={t.components.selectableList.selectPlaceholder}
 				/>
 			</div>
@@ -549,9 +544,6 @@
 					items={groupItems}
 					selectedId={groupId}
 					onSelect={(id) => goto(`/results/${tournamentId}/${id}`)}
-					variant="vertical"
-					showTitle={false}
-					placeholder={t.components.selectableList.selectPlaceholder}
 					class="-mt-2"
 				/>
 			</div>
@@ -562,26 +554,22 @@
 {#snippet groupNarrow()}
 	<div class="space-y-2">
 		{#if hasMultipleClasses}
-			<SelectableList
-				items={classItems}
-				selectedId={selectedClass?.classID ?? null}
-				onSelect={selectClass}
-				title={tr.classes}
-				variant="dropdown"
-				density="compact"
-				transparent
+			<Select
+				options={toSelectOptions(classItems)}
+				value={selectedClass?.classID}
+				onchange={selectClass}
+				label={tr.classes}
+				compact
 				placeholder={t.components.selectableList.selectPlaceholder}
 			/>
 		{/if}
 		{#if hasMultipleGroups}
-			<SelectableList
-				items={groupItems}
-				selectedId={groupId}
-				onSelect={(id) => goto(`/results/${tournamentId}/${id}`)}
-				title={tr.groups}
-				variant="dropdown"
-				density="compact"
-				transparent
+			<Select
+				options={toSelectOptions(groupItems)}
+				value={groupId}
+				onchange={(id) => goto(`/results/${tournamentId}/${id}`)}
+				label={tr.groups}
+				compact
 				placeholder={t.components.selectableList.selectPlaceholder}
 			/>
 		{/if}
@@ -758,14 +746,14 @@
 												{#if playbackEligible}
 													<Toggle
 														checked={playback.enabled}
-														onChange={togglePlayback}
+														onchange={(event) => togglePlayback(event.currentTarget.checked)}
 														label={tr.standingsPlayback.toggleLabel}
 													/>
 												{/if}
 												{#if womenFilterEligible}
 													<Toggle
 														checked={womenOnly}
-														onChange={(next) => (womenOnly = next)}
+														onchange={(event) => (womenOnly = event.currentTarget.checked)}
 														label="{tr.womenFilter.toggleLabel} ({womenIndex.count})"
 													/>
 												{/if}
@@ -786,7 +774,7 @@
 											onSelect={(id) => (selectedPrizeId = id)}
 											title={tr.prizeCategories[PRIZE_TYPE_TITLE_KEY[type]]}
 											allLabel={tr.prizeCategories.all}
-											density="compact"
+											compact
 										/>
 									{/each}
 								</div>

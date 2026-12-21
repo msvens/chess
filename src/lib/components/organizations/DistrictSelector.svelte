@@ -3,11 +3,11 @@
 	 * Jump to another district. Ports `components/organizations/DistrictSelector.tsx`.
 	 */
 	import { goto } from '$app/navigation';
-	import SelectableList from '$lib/components/ui/SelectableList.svelte';
+	import { Select } from '@msvens/mellow-ui';
 	import { getOrganizationsState } from '$lib/stores/organizations.svelte';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
-	import type { SelectableListItem } from '$lib/components/ui/listItems';
+	import { type SelectableListItem, toSelectOptions } from '$lib/components/ui/listItems';
 
 	let { selectedDistrictId }: { selectedDistrictId: number | null } = $props();
 
@@ -19,13 +19,11 @@
 	);
 </script>
 
-<SelectableList
-	{items}
-	selectedId={selectedDistrictId}
-	onSelect={(id) => goto(`/organizations/districts/${id}`)}
-	title={t.pages.organizations.districts.selectDistrict}
+<Select
+	options={toSelectOptions(items)}
+	value={selectedDistrictId ?? undefined}
+	onchange={(id) => goto(`/organizations/districts/${id}`)}
+	label={t.pages.organizations.districts.selectDistrict}
 	placeholder={t.components.selectableList.selectPlaceholder}
-	variant="dropdown"
-	density="compact"
-	transparent
+	compact
 />
