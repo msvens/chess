@@ -11,7 +11,7 @@
 	 * every path with the app (a 200), so without this a missing player or a
 	 * mistyped URL would be indexed as a real page.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 

@@ -13,7 +13,7 @@
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import TeamDetailMatches from '$lib/components/results/TeamDetailMatches.svelte';
 	import { getOpponentKind, normalizeEloLookupDate } from '$lib/api';
 	import { parseDateToTimestamp } from '$lib/results/roundGrouping';
@@ -175,7 +175,7 @@
 	{:else if teamInfo}
 		<div class="mb-4">
 			<div class="mb-1 text-sm text-gray-500 dark:text-gray-400">
-				<Link href={standingsUrl} color="inherit" underline="hover">
+				<Link href={standingsUrl} color="fg" underline="hover">
 					{results.tournament?.name ?? ''}
 				</Link>
 			</div>

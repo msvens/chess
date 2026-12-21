@@ -7,7 +7,7 @@
 	 * whole tournament, even across divisions; the name links to their games in
 	 * the group they played most in.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import Table from '$lib/components/ui/Table/Table.svelte';
 	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
 	import {
@@ -71,7 +71,7 @@
 </script>
 
 {#snippet nameCell(row: IndividualPerformanceRow)}
-	<Link href="/results/{tournamentId}/{row.groupIds[0]}/{row.playerId}" color="gray">
+	<Link href="/results/{tournamentId}/{row.groupIds[0]}/{row.playerId}" color="muted">
 		{nameOf(row.playerId)}
 	</Link>
 {/snippet}

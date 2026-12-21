@@ -21,7 +21,7 @@
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import Table from '$lib/components/ui/Table/Table.svelte';
 	import Badge from '$lib/components/ui/Badge.svelte';
 	import type { TableColumn, TableDensity } from '$lib/components/ui/Table/tableTypes';
@@ -326,7 +326,7 @@
 	{:else}
 		<!-- A bye or walkover has no player page to link to. -->
 		{#if hasOpponent(row)}
-			<Link href="/results/{tournamentId}/{groupId}/{row.opponentId}" color="gray">
+			<Link href="/results/{tournamentId}/{groupId}/{row.opponentId}" color="muted">
 				{opponentName(row)}
 			</Link>
 		{:else}
@@ -377,7 +377,7 @@
 		</div>
 	{:else if results.tournament}
 		<div class="mb-6">
-			<Link href={standingsUrl} color="blue">
+			<Link href={standingsUrl} color="link">
 				<span class="text-lg font-medium">{results.tournament.name}</span>
 			</Link>
 			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
@@ -474,7 +474,7 @@
 			</div>
 
 			<div class="mt-4 text-center">
-				<Link href="/players/{memberId}" color="blue" class="text-sm font-medium">
+				<Link href="/players/{memberId}" color="link" class="text-sm font-medium">
 					{pd.viewFullProfile}
 				</Link>
 			</div>

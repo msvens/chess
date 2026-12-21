@@ -11,7 +11,7 @@
 	 * Its `calcPerformance` was also a line-for-line copy of the SDK's
 	 * `calculatePerformanceRating`, ±800 clamps included, and is gone.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import Table from '$lib/components/ui/Table/Table.svelte';
 	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
 	import {

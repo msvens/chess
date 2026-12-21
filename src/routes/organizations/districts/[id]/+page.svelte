@@ -1,5 +1,6 @@
 <script lang="ts">
 	/** District detail: contact info, a district switcher, and its rating list. */
+	import { Link } from '@msvens/mellow-ui';
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
@@ -45,9 +46,7 @@
 				{#if district.city}<span>{district.city}</span>{/if}
 				{#if district.email}<span>{district.email}</span>{/if}
 				{#if district.url}
-					<a href={district.url} class="text-blue-600 hover:underline dark:text-blue-400">
-						{district.url}
-					</a>
+					<Link href={district.url}>{district.url}</Link>
 				{/if}
 			</div>
 		{/if}

@@ -8,6 +8,7 @@
 	 * With no endpoint it shows a placeholder rather than a form that could only
 	 * fail.
 	 */
+	import { Button } from '@msvens/mellow-ui';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 
@@ -99,12 +100,8 @@
 			</div>
 		{/if}
 
-		<button
-			type="submit"
-			disabled={status === 'sending'}
-			class="w-full rounded-lg bg-blue-600 px-6 py-2 font-medium text-white transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400 sm:w-auto"
-		>
+		<Button type="submit" color="primary" disabled={status === 'sending'} class="w-full sm:w-auto">
 			{status === 'sending' ? t.form.sending : t.form.submit}
-		</button>
+		</Button>
 	</form>
 {/if}

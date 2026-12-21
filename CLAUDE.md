@@ -39,10 +39,16 @@ The Next app stays runnable for side-by-side diffing until cutover; its
   `adapter-static` with `fallback: 'index.html'`. Keep data fetching client-side — **no server
   `load`**, no `+page.server.ts` / `+server.ts`; under adapter-static they work in dev and
   vanish in prod.
-- **Styling**: Tailwind CSS v4 (via `@tailwindcss/vite`), stylesheet at `src/routes/layout.css`.
-  Class-based dark mode via `@variant dark (.dark &)`. **No dynamic class strings** — use
-  explicit class maps for computed classes (Tailwind JIT can't see them otherwise).
-  Icons: `svelte-hero-icons`.
+- **Shared UI: `@msvens/mellow-ui`** (pinned to a git tag). Buttons, links, the navbar and footer,
+  fields, dropdowns, tables and the theme store come from it. **Check its `COMPONENTS.md`
+  (`node_modules/@msvens/mellow-ui/COMPONENTS.md`) before creating a UI component.** If one lacks
+  something or is awkward, report it for a mellow-ui release instead of working around it here.
+  Its components take every text as a prop: pass translations, never rely on their English
+  defaults. `src/lib/components/ui/` holds only what mellow-ui doesn't have.
+- **Styling**: Tailwind CSS v4 (via `@tailwindcss/vite`), stylesheet at `src/routes/layout.css`,
+  which imports mellow-ui's `theme.css` (colour tokens such as `bg-surface`, `text-fg`, and the
+  class-based `dark:` variant). **No dynamic class strings** — use explicit class maps for computed
+  classes (Tailwind JIT can't see them otherwise). Icons: `svelte-hero-icons`.
 - Use the `PageLayout` component instead of hand-rolled containers.
 - All UI text goes through `$lib/translations.ts` — no inline `language === 'sv' ? … : …`.
 - Routes in `src/routes/` stay thin; feature components under `src/lib/components/` grouped by

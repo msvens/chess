@@ -13,7 +13,7 @@
 	 */
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import { Button } from '@msvens/mellow-ui';
 	import TextFieldWithButton from '$lib/components/ui/TextFieldWithButton.svelte';
 	import DatePicker from '$lib/components/ui/DatePicker.svelte';
 	import DistrictFilter from '$lib/components/filters/DistrictFilter.svelte';

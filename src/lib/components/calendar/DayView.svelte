@@ -16,7 +16,7 @@
 	 * No ◀ ▶ as in the week grid: a day has no edge to run off, and the dates
 	 * line already says when the tournament runs.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import type { PlayedEntry } from '$lib/utils/playedDays';
 	import { byName } from '$lib/utils/nameOrder';
 	import { groupLabel } from '$lib/components/tournaments/groupLabel';
@@ -112,7 +112,7 @@
 				<div class="min-w-0 flex-1 text-gray-600 dark:text-gray-400">
 					<h3 class="flex items-start gap-1 text-sm font-semibold text-gray-900 dark:text-gray-100">
 						{#if hasReversedDates(tournament)}{@render warning()}{/if}
-						<Link href="/results/{tournament.id}" color="inherit" class="min-w-0">
+						<Link href="/results/{tournament.id}" color="fg" class="min-w-0">
 							{tournament.name}
 						</Link>
 					</h3>

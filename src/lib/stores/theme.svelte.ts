@@ -1,43 +1,13 @@
 /**
- * Light/dark theme. A module singleton (global client state) rather than a context
- * store, so the pre-paint script in `app.html` and the app read the same source.
+ * Light/dark theme, from mellow-ui. A module singleton so the pre-paint script in
+ * `app.html` and the app share one source (localStorage key `theme`).
  *
- * Behaviour is carried over from the Next app deliberately: the visitor's explicit
- * choice in localStorage wins, and the default is DARK. This app does not follow
- * `prefers-color-scheme` — adopting the OS setting would be a product change, not a
- * migration side effect, so it is left alone here.
- *
- * Holds state + actions only (no `$effect`, no timers) so it can be unit-tested by
- * importing it directly. The root layout owns the side effects.
+ * The default is DARK and the OS setting is not followed: an explicit choice in
+ * localStorage wins, otherwise dark. `app.html` must keep the same default.
+ * The root layout calls `theme.init()` on mount.
  */
-import { safeGetItem, safeSetItem } from '$lib/storage';
+import { createTheme } from '@msvens/mellow-ui';
 
-export type Theme = 'light' | 'dark';
+export type { Theme } from '@msvens/mellow-ui';
 
-const KEY = 'theme';
-const DEFAULT: Theme = 'dark';
-
-let current = $state<Theme>(DEFAULT);
-
-export const theme = {
-	/** The theme to apply right now. */
-	get current(): Theme {
-		return current;
-	},
-	set(next: Theme) {
-		current = next;
-		safeSetItem(KEY, next);
-	},
-	toggle() {
-		theme.set(current === 'dark' ? 'light' : 'dark');
-	}
-};
-
-/**
- * Adopt the persisted choice. Call once on mount; `app.html` has already applied the
- * same value to `<html>` before first paint, so this only syncs the store to it.
- */
-export function initTheme(): void {
-	const saved = safeGetItem(KEY);
-	current = saved === 'light' || saved === 'dark' ? saved : DEFAULT;
-}
+export const theme = createTheme({ default: 'dark' });

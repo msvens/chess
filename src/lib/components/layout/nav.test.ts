@@ -1,32 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Moon, Sun } from 'svelte-hero-icons';
-import { brand, centerItems, iconActions, isActiveRoute, moreDropdown, rightItems } from './nav';
-
-describe('isActiveRoute', () => {
-	it('matches the section exactly', () => {
-		expect(isActiveRoute('/results', '/results')).toBe(true);
-	});
-
-	it('matches a path below the section', () => {
-		expect(isActiveRoute('/results/16642/12345', '/results')).toBe(true);
-	});
-
-	// The whole reason for the `+ '/'`: a plain startsWith would light up /results
-	// while sitting on /resultsomething.
-	it('does not match a different section sharing the prefix', () => {
-		expect(isActiveRoute('/resultsomething', '/results')).toBe(false);
-	});
-
-	it('does not match an unrelated path', () => {
-		expect(isActiveRoute('/players', '/results')).toBe(false);
-	});
-
-	it('matches the root only exactly', () => {
-		expect(isActiveRoute('/', '/')).toBe(true);
-		// '/' + '/' is '//', which no real path starts with, so other pages stay inactive.
-		expect(isActiveRoute('/results', '/')).toBe(false);
-	});
-});
+import { brand, centerItems, iconActions, moreDropdown, rightItems } from './nav';
 
 describe('nav structure', () => {
 	it('brands to the root with the stacked wordmark', () => {
@@ -51,28 +25,29 @@ describe('nav structure', () => {
 		);
 	});
 
-	it('gives every item an icon and a stable id', () => {
-		for (const item of centerItems('sv')) {
-			expect(item.icon).toBeTruthy();
-			expect(item.id).toBeTruthy();
-		}
+	it('gives every item an icon', () => {
+		for (const item of centerItems('sv')) expect(item.icon).toBeTruthy();
+	});
+
+	it('keeps only Today in the bar on phones', () => {
+		expect(
+			centerItems('sv')
+				.filter((i) => i.pinned)
+				.map((i) => i.href)
+		).toEqual(['/today']);
 	});
 });
 
 describe('more dropdown', () => {
 	it('holds the two secondary links', () => {
 		// Theme and language moved out to their own buttons beside it.
-		const items = moreDropdown('sv').items;
-		expect(items.map((i) => (i.kind === 'divider' ? 'divider' : i.id))).toEqual([
-			'junior',
-			'guide'
-		]);
+		expect(moreDropdown('sv').items.map((i) => i.href)).toEqual(['/junior', '/guide']);
 	});
 
 	it('is the only right-hand item', () => {
 		const items = rightItems('sv');
 		expect(items).toHaveLength(1);
-		expect(items[0].id).toBe('more');
+		expect(items[0].label).toBe('Mer');
 	});
 });
 

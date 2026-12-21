@@ -19,7 +19,7 @@
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import SidebarLayout from '$lib/components/layout/SidebarLayout.svelte';
 	import Badge, { type BadgeColor } from '$lib/components/ui/Badge.svelte';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import Table from '$lib/components/ui/Table/Table.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
@@ -488,7 +488,7 @@
 
 {#snippet playerLink(playerId: number)}
 	{#if getOpponentKind(playerId) === 'paired'}
-		<Link href="/results/{tournamentId}/{groupId}/{playerId}" color="gray">
+		<Link href="/results/{tournamentId}/{groupId}/{playerId}" color="muted">
 			{results.getPlayerName(playerId)}
 		</Link>
 	{:else}
@@ -623,14 +623,9 @@
 				<!-- A series has nothing here to print or rank. -->
 				{#if !results.isSeries}
 					<div class="mt-3 flex flex-wrap gap-4 text-sm">
-						<a
-							href="/print/{tournamentId}/{groupId}"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-600 hover:underline dark:text-blue-400"
-						>
+						<Link href="/print/{tournamentId}/{groupId}" target="_blank" rel="noopener noreferrer">
 							{tr.print.printThisGroup}
-						</a>
+						</Link>
 						<!-- Not on phones: there, sharing the link beats showing a code. -->
 						<button
 							type="button"
@@ -641,12 +636,9 @@
 							{showQr ? tr.qrCode.hide : tr.qrCode.show}
 						</button>
 						{#if showPerformanceLink}
-							<a
-								href="/results/{tournamentId}/performance"
-								class="text-blue-600 hover:underline dark:text-blue-400"
-							>
+							<Link href="/results/{tournamentId}/performance">
 								{tr.individualPerformance.link}
-							</a>
+							</Link>
 						{/if}
 					</div>
 				{/if}

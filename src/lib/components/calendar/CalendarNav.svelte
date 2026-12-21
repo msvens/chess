@@ -3,6 +3,13 @@
 	 * The bar above the grid: where you are, how to move, and which view.
 	 * Ports `components/calendar/CalendarNav.tsx`.
 	 */
+	import { Button, IconButton } from '@msvens/mellow-ui';
+	import {
+		ChevronDoubleLeft,
+		ChevronDoubleRight,
+		ChevronLeft,
+		ChevronRight
+	} from 'svelte-hero-icons';
 	import CalendarLegend from './CalendarLegend.svelte';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import type { CalendarDayMode, CalendarViewMode } from './calendarPrefs';
@@ -51,52 +58,39 @@
 	let dayModeItems = $derived(
 		(['played', 'dates'] as const).map((id) => ({ id, label: cal.dayModes[id] }))
 	);
-
-	const iconButton =
-		'flex h-8 w-8 items-center justify-center rounded-md border border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800';
 </script>
 
 <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
 	<div class="flex items-center gap-1">
-		<button
-			type="button"
+		<IconButton
+			icon={ChevronDoubleLeft}
+			title={nav.earliest}
 			onclick={onEarliest}
 			disabled={!canGoPrev}
-			title={nav.earliest}
-			aria-label={nav.earliest}
-			class={iconButton}>«</button
-		>
-		<button
-			type="button"
+			size="small"
+		/>
+		<IconButton
+			icon={ChevronLeft}
+			title={nav.prev}
 			onclick={onPrev}
 			disabled={!canGoPrev}
-			title={nav.prev}
-			aria-label={nav.prev}
-			class={iconButton}>‹</button
-		>
-		<button
-			type="button"
-			onclick={onToday}
-			class="rounded-md border border-gray-200 px-2.5 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 md:text-sm dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
-		>
-			{nav.today}
-		</button>
-		<button
-			type="button"
+			size="small"
+		/>
+		<Button variant="outlined" compact onclick={onToday}>{nav.today}</Button>
+		<IconButton
+			icon={ChevronRight}
+			title={nav.next}
 			onclick={onNext}
 			disabled={!canGoNext}
-			title={nav.next}
-			aria-label={nav.next}
-			class={iconButton}>›</button
-		>
-		<button
-			type="button"
+			size="small"
+		/>
+		<IconButton
+			icon={ChevronDoubleRight}
+			title={nav.latest}
 			onclick={onLatest}
 			disabled={!canGoNext}
-			title={nav.latest}
-			aria-label={nav.latest}
-			class={iconButton}>»</button
-		>
+			size="small"
+		/>
 	</div>
 
 	<h2

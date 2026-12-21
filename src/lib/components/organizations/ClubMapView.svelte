@@ -6,7 +6,7 @@
 	 */
 	import { onMount } from 'svelte';
 	import type { ClubDTO } from '$lib/api';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import { resolveClubLocation } from '$lib/geo/geocodeLoader';
 	import { cityGeocodes, clubGeocodes } from '$lib/geo/geocodes.svelte';
 	import { language } from '$lib/stores/language.svelte';
@@ -81,7 +81,7 @@
 				<ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
 					{#each resolved.unmapped as club (club.id)}
 						<li>
-							<Link href={`/organizations/clubs/${club.id}`} color="blue" underline="hover">
+							<Link href={`/organizations/clubs/${club.id}`} color="link" underline="hover">
 								{club.name}
 							</Link>
 						</li>

@@ -4,7 +4,7 @@
 	 * with its date, linking to the results.
 	 * Ports `components/junior/JgpTournamentLegend.tsx`.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import type { JgpTournament } from '$lib/stores/jgpStandings.svelte';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';

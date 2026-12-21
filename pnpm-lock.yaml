@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@msvens/mellow-ui':
+        specifier: github:msvens/mellow-ui#v0.3.0
+        version: https://codeload.github.com/msvens/mellow-ui/tar.gz/380b0c8aea27b6669603fdd994d1f605dcf00208(svelte-hero-icons@5.2.0(svelte@5.56.9(@typescript-eslint/types@8.67.0)))(svelte@5.56.9(@typescript-eslint/types@8.67.0))
       '@msvens/schack-se-sdk':
         specifier: github:msvens/schack-se-sdk#v0.33.1
         version: https://codeload.github.com/msvens/schack-se-sdk/tar.gz/28480295ba0094a9a56f3d9778c8abbbca7e2e11
@@ -429,6 +432,14 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@msvens/mellow-ui@https://codeload.github.com/msvens/mellow-ui/tar.gz/380b0c8aea27b6669603fdd994d1f605dcf00208':
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/msvens/mellow-ui/tar.gz/380b0c8aea27b6669603fdd994d1f605dcf00208}
+    version: 0.3.0
+    engines: {node: '>=24'}
+    peerDependencies:
+      svelte: ^5.56.0
+      svelte-hero-icons: ^5.2.0
 
   '@msvens/schack-se-sdk@https://codeload.github.com/msvens/schack-se-sdk/tar.gz/28480295ba0094a9a56f3d9778c8abbbca7e2e11':
     resolution: {gitHosted: true, integrity: sha512-uvMVu12tdOHMjFIhNA0Z8KClSqGkVmyJQT1PEC6bjnKCtv9VNFl+U0zvv+aShIlSG9BEwyRLibjTweCZbsZjng==, tarball: https://codeload.github.com/msvens/schack-se-sdk/tar.gz/28480295ba0094a9a56f3d9778c8abbbca7e2e11}
@@ -2085,6 +2096,11 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  '@msvens/mellow-ui@https://codeload.github.com/msvens/mellow-ui/tar.gz/380b0c8aea27b6669603fdd994d1f605dcf00208(svelte-hero-icons@5.2.0(svelte@5.56.9(@typescript-eslint/types@8.67.0)))(svelte@5.56.9(@typescript-eslint/types@8.67.0))':
+    dependencies:
+      svelte: 5.56.9(@typescript-eslint/types@8.67.0)
+      svelte-hero-icons: 5.2.0(svelte@5.56.9(@typescript-eslint/types@8.67.0))
 
   '@msvens/schack-se-sdk@https://codeload.github.com/msvens/schack-se-sdk/tar.gz/28480295ba0094a9a56f3d9778c8abbbca7e2e11': {}
 

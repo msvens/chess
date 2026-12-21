@@ -1,21 +1,15 @@
 <script lang="ts">
-	/**
-	 * Site footer: three centred, uppercase links. Ports `components/Footer.tsx`.
-	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	/** Site footer: mellow-ui's `Footer` with the translated links. */
+	import { Footer } from '@msvens/mellow-ui';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 
-	let t = $derived(getTranslation(language.current));
-
-	const linkClass =
-		'mx-2 text-xs font-light uppercase text-gray-600 transition-colors hover:text-gray-900 sm:text-sm dark:text-gray-400 dark:hover:text-white';
+	let t = $derived(getTranslation(language.current).footer);
+	let links = $derived([
+		{ href: '/about', label: t.navigation.about },
+		{ href: '/contact', label: t.navigation.contact },
+		{ href: '/changelog', label: t.navigation.changelog }
+	]);
 </script>
 
-<footer class="w-full">
-	<div class="mx-auto flex max-w-7xl items-center justify-center px-4 py-6">
-		<Link href="/about" class={linkClass}>{t.footer.navigation.about}</Link>
-		<Link href="/contact" class={linkClass}>{t.footer.navigation.contact}</Link>
-		<Link href="/changelog" class={linkClass}>{t.footer.navigation.changelog}</Link>
-	</div>
-</footer>
+<Footer {links} label={t.label} />

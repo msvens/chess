@@ -6,7 +6,8 @@
 	 * A slider as well as arrows because a long Allsvenskan season is eleven rounds
 	 * and clicking through them one at a time is tedious.
 	 */
-	import { ChevronLeft, ChevronRight, Icon } from 'svelte-hero-icons';
+	import { IconButton } from '@msvens/mellow-ui';
+	import { ChevronLeft, ChevronRight } from 'svelte-hero-icons';
 
 	interface RoundStepperProps {
 		/** Available round numbers, ascending. */
@@ -36,10 +37,6 @@
 	let canPrev = $derived(index > 0);
 	let canNext = $derived(index < rounds.length - 1);
 
-	const step = 'rounded-lg p-1.5 transition-colors';
-	const enabled = 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800';
-	const disabled = 'cursor-not-allowed text-gray-300 dark:text-gray-600';
-
 	function move(delta: number) {
 		const next = rounds[index + delta];
 		if (next !== undefined) onChange(next);
@@ -48,15 +45,13 @@
 
 {#if rounds.length > 0}
 	<div class="flex items-center gap-3 {cls}">
-		<button
-			type="button"
-			onclick={() => canPrev && move(-1)}
+		<IconButton
+			icon={ChevronLeft}
+			title={prevLabel}
+			onclick={() => move(-1)}
 			disabled={!canPrev}
-			class="{step} {canPrev ? enabled : disabled}"
-			aria-label={prevLabel}
-		>
-			<Icon src={ChevronLeft} class="h-5 w-5" aria-hidden="true" />
-		</button>
+			size="small"
+		/>
 
 		<span
 			class="text-sm font-medium whitespace-nowrap text-gray-900 tabular-nums dark:text-gray-200"
@@ -76,14 +71,12 @@
 			aria-label={labelPrefix}
 		/>
 
-		<button
-			type="button"
-			onclick={() => canNext && move(1)}
+		<IconButton
+			icon={ChevronRight}
+			title={nextLabel}
+			onclick={() => move(1)}
 			disabled={!canNext}
-			class="{step} {canNext ? enabled : disabled}"
-			aria-label={nextLabel}
-		>
-			<Icon src={ChevronRight} class="h-5 w-5" aria-hidden="true" />
-		</button>
+			size="small"
+		/>
 	</div>
 {/if}

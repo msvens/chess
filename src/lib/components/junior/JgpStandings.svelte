@@ -14,7 +14,7 @@
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import JgpStandingsTable from './JgpStandingsTable.svelte';
 	import JgpTournamentLegend from './JgpTournamentLegend.svelte';

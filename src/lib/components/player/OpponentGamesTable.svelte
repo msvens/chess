@@ -7,7 +7,7 @@
 	 * head-to-head tab beside this one instead of navigating away. The player's
 	 * own name is plain text, on whichever side they had.
 	 */
-	import Link from '$lib/components/ui/Link.svelte';
+	import { Link } from '@msvens/mellow-ui';
 	import Table from '$lib/components/ui/Table/Table.svelte';
 	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
 	import type { GameDisplay } from '$lib/api';

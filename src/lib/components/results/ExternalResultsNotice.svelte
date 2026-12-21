@@ -8,6 +8,7 @@
 	 * event has no team-standings endpoint at all, and a loose-team event's rows
 	 * come back without club names. The copy differs; the shape does not.
 	 */
+	import { Link } from '@msvens/mellow-ui';
 	interface ExternalResultsNoticeProps {
 		prefix: string;
 		linkLabel: string;
@@ -27,11 +28,6 @@
 >
 	<p class="text-sm text-gray-700 dark:text-gray-300">
 		{prefix}
-		<a
-			href={url}
-			class="text-blue-700 underline hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
-		>
-			{linkLabel}
-		</a>{spacedSuffix}
+		<Link href={url} underline="always">{linkLabel}</Link>{spacedSuffix}
 	</p>
 </div>
