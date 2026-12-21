@@ -49,7 +49,7 @@
 	import { language } from '$lib/stores/language.svelte';
 	import { formatApiDayRange } from '$lib/dateFormat';
 	import { localeOf } from '$lib/i18n';
-	import { getTranslation } from '$lib/translations';
+	import { datePickerLabels, getTranslation } from '$lib/translations';
 	import PageHead from '$lib/components/layout/PageHead.svelte';
 
 	const results = getGroupResultsState();
@@ -459,7 +459,8 @@
 				</h2>
 				<EloRatingChart
 					{memberId}
-					language={language.current}
+					locale={localeOf(language.current)}
+					datePickerLabels={datePickerLabels(t)}
 					ariaLabel={elo.ratingHistory}
 					labels={{
 						standard: elo.standard,

@@ -11,7 +11,8 @@
 	 * The Opponents tab, which filters games, keeps the default five; the
 	 * tournament tabs pass all six.
 	 */
-	import SelectableList from '$lib/components/ui/SelectableList.svelte';
+	import { Select } from '@msvens/mellow-ui';
+	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 
@@ -43,11 +44,10 @@
 	let items = $derived(options.map((id) => ({ id, label: `${t[id]} (${counts[id] ?? 0})` })));
 </script>
 
-<SelectableList
-	{items}
-	selectedId={selected}
-	onSelect={(id) => onSelect(id as TimeControl)}
-	title={t.label}
+<Select
+	options={toSelectOptions(items)}
+	value={selected}
+	onchange={(id) => onSelect(id as TimeControl)}
+	label={t.label}
 	placeholder={t.label}
-	variant="dropdown"
 />

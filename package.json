@@ -32,7 +32,7 @@
 		"prebuild": "pnpm generate:changelog && pnpm generate:sitemap"
 	},
 	"dependencies": {
-		"@msvens/mellow-ui": "github:msvens/mellow-ui#v0.3.0",
+		"@msvens/mellow-ui": "github:msvens/mellow-ui#v0.4.0",
 		"@msvens/schack-se-sdk": "github:msvens/schack-se-sdk#v0.33.1",
 		"leaflet": "^1.9.4",
 		"leaflet.markercluster": "^1.5.3",

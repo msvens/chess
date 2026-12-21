@@ -65,7 +65,7 @@
 	{currentPath}
 	items={centerItems}
 	endItems={rightItems}
-	actions={actionButtons}
+	leadingActions={actionButtons}
 	{menuLabel}
 	dense
 />

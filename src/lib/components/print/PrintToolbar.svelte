@@ -7,10 +7,8 @@
 	 * to print it and the action itself.
 	 */
 	import { goto } from '$app/navigation';
-	import { Button } from '@msvens/mellow-ui';
-	import { Link } from '@msvens/mellow-ui';
-	import SelectableList from '$lib/components/ui/SelectableList.svelte';
-	import Toggle from '$lib/components/ui/Toggle.svelte';
+	import { Button, Link, Select, Toggle } from '@msvens/mellow-ui';
+	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import type { FontMode } from '$lib/print/printStyle';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -85,48 +83,46 @@
 
 		{#if !allGroups && classOptions.length > 1}
 			<div class="w-fit max-w-[16rem] min-w-[9rem]">
-				<SelectableList
-					items={classOptions.map((c) => ({ id: c.id, label: c.label }))}
-					selectedId={currentClassId}
-					onSelect={selectClass}
-					variant="dropdown"
+				<Select
+					options={toSelectOptions(classOptions.map((c) => ({ id: c.id, label: c.label })))}
+					value={currentClassId ?? undefined}
+					onchange={selectClass}
 					placeholder={print.printThisGroup}
-					density="compact"
-					transparent
+					compact
 				/>
 			</div>
 		{/if}
 
 		{#if !allGroups && groupOptions.length > 1}
 			<div class="w-fit max-w-[16rem] min-w-[9rem]">
-				<SelectableList
-					items={groupOptions}
-					selectedId={groupId}
-					onSelect={(id) => goto(`/print/${tournamentId}/${id}`)}
-					variant="dropdown"
+				<Select
+					options={toSelectOptions(groupOptions)}
+					value={groupId}
+					onchange={(id) => goto(`/print/${tournamentId}/${id}`)}
 					placeholder={print.printThisGroup}
-					density="compact"
-					transparent
+					compact
 				/>
 			</div>
 		{/if}
 
 		{#if rounds.length > 1}
 			<div class="w-28">
-				<SelectableList
-					items={roundItems}
-					selectedId={selectedRound}
-					onSelect={(id) => onRoundChange(Number(id))}
-					variant="dropdown"
+				<Select
+					options={toSelectOptions(roundItems)}
+					value={selectedRound}
+					onchange={(id) => onRoundChange(Number(id))}
 					placeholder={rb.round}
-					density="compact"
-					transparent
+					compact
 				/>
 			</div>
 		{/if}
 
 		{#if multipleGroups}
-			<Toggle checked={allGroups} onChange={onAllGroupsChange} label={print.allGroups} />
+			<Toggle
+				checked={allGroups}
+				onchange={(event) => onAllGroupsChange(event.currentTarget.checked)}
+				label={print.allGroups}
+			/>
 		{/if}
 	</div>
 
@@ -155,8 +151,16 @@
 				</button>
 			{/each}
 		</div>
-		<Toggle checked={auto} onChange={onAutoChange} label={print.autoFit} />
-		<Toggle checked={qrSheet} onChange={onQrSheetChange} label={print.qrSheet} />
+		<Toggle
+			checked={auto}
+			onchange={(event) => onAutoChange(event.currentTarget.checked)}
+			label={print.autoFit}
+		/>
+		<Toggle
+			checked={qrSheet}
+			onchange={(event) => onQrSheetChange(event.currentTarget.checked)}
+			label={print.qrSheet}
+		/>
 
 		<Button
 			variant="contained"

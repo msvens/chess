@@ -45,7 +45,7 @@ function setup(over: Record<string, unknown> = {}) {
 }
 
 /** The dropdown triggers, in toolbar order: class, group, round. */
-const triggers = () => screen.getAllByRole('button', { expanded: false });
+const triggers = () => screen.getAllByRole('combobox', { expanded: false });
 
 describe('PrintToolbar', () => {
 	beforeEach(() => goto.mockReset());
@@ -89,7 +89,7 @@ describe('PrintToolbar', () => {
 
 	it('offers the all-groups toggle only when there is more than one group', () => {
 		const { onAllGroupsChange } = setup();
-		expect(screen.getByRole('checkbox', { name: 'Alla grupper' })).toBeInTheDocument();
+		expect(screen.getByRole('switch', { name: 'Alla grupper' })).toBeInTheDocument();
 		expect(onAllGroupsChange).not.toHaveBeenCalled();
 
 		render(PrintToolbar, {
@@ -112,7 +112,7 @@ describe('PrintToolbar', () => {
 				tournamentId: 5835
 			}
 		});
-		expect(screen.getAllByRole('checkbox', { name: 'Alla grupper' })).toHaveLength(1);
+		expect(screen.getAllByRole('switch', { name: 'Alla grupper' })).toHaveLength(1);
 	});
 
 	it('marks the chosen font size and reports a change', async () => {
@@ -126,13 +126,13 @@ describe('PrintToolbar', () => {
 
 	it('reports the auto-fit toggle', async () => {
 		const { onAutoChange, user } = setup();
-		await user.click(screen.getByRole('checkbox', { name: 'Autoanpassa' }));
+		await user.click(screen.getByRole('switch', { name: 'Autoanpassa' }));
 		expect(onAutoChange).toHaveBeenCalledWith(false);
 	});
 
 	it('reports the QR page toggle, off to begin with', async () => {
 		const { onQrSheetChange, user } = setup();
-		const toggle = screen.getByRole('checkbox', { name: 'QR-sida' });
+		const toggle = screen.getByRole('switch', { name: 'QR-sida' });
 		expect(toggle).not.toBeChecked();
 		await user.click(toggle);
 		expect(onQrSheetChange).toHaveBeenCalledWith(true);

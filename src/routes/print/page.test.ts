@@ -150,12 +150,12 @@ describe('/print/[tournamentId]/[groupId]', () => {
 		renderPage();
 		await screen.findByRole('heading', { level: 2, name: 'Rond 3' });
 
-		const roundTrigger = screen.getAllByRole('button', { expanded: false }).at(-1)!;
+		const roundTrigger = screen.getAllByRole('combobox', { expanded: false }).at(-1)!;
 		await user.click(roundTrigger);
 		await user.click(screen.getByRole('option', { name: 'Rond 1' }));
 		expect(screen.getByRole('heading', { level: 2, name: 'Rond 1' })).toBeInTheDocument();
 
-		await user.click(screen.getByRole('checkbox', { name: 'Alla grupper' }));
+		await user.click(screen.getByRole('switch', { name: 'Alla grupper' }));
 		await vi.waitFor(() => expect(loadPrintData).toHaveBeenCalledWith(5835, undefined));
 		expect(screen.getByRole('heading', { level: 2, name: 'Rond 1' })).toBeInTheDocument();
 	});
@@ -166,7 +166,7 @@ describe('/print/[tournamentId]/[groupId]', () => {
 		await screen.findByRole('heading', { level: 2, name: 'Rond 3' });
 
 		loadPrintData.mockResolvedValue(printData([7, 8]));
-		await user.click(screen.getByRole('checkbox', { name: 'Alla grupper' }));
+		await user.click(screen.getByRole('switch', { name: 'Alla grupper' }));
 
 		expect(await screen.findByRole('heading', { level: 2, name: 'Rond 8' })).toBeInTheDocument();
 	});

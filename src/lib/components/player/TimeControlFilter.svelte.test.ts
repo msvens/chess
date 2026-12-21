@@ -15,12 +15,12 @@ function setup(selected: TimeControl = 'all', over: Partial<TimeControlCounts> =
 }
 
 const open = (user: ReturnType<typeof userEvent.setup>) =>
-	user.click(screen.getByRole('button', { expanded: false }));
+	user.click(screen.getByRole('combobox', { expanded: false }));
 
 describe('the time-control filter', () => {
 	it('shows what is selected, with its count', () => {
 		setup();
-		expect(screen.getByRole('button', { expanded: false })).toHaveTextContent('Alla (230)');
+		expect(screen.getByRole('combobox', { expanded: false })).toHaveTextContent('Alla (230)');
 	});
 
 	it('offers the five controls, in the domain order rather than by count', async () => {

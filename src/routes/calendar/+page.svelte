@@ -142,9 +142,7 @@
 		<DistrictFilter
 			selectedDistrictId={districtId}
 			onSelect={(id) => (districtId = id)}
-			variant="dropdown"
-			density="compact"
-			transparent
+			compact
 			{districtCounts}
 			totalCount={listed.length}
 		/>
@@ -152,22 +150,19 @@
 			selected={category}
 			onSelect={(value) => (category = value)}
 			counts={categoryCounts}
-			density="compact"
-			transparent
+			compact
 		/>
 		<TournamentTypeFilter
 			selected={type}
 			onSelect={(value) => (type = value)}
 			counts={typeCounts}
-			density="compact"
-			transparent
+			compact
 		/>
 		<TournamentStateFilter
 			selected={tournamentState}
 			onSelect={(value) => (tournamentState = value)}
 			counts={stateCounts}
-			density="compact"
-			transparent
+			compact
 		/>
 	</div>
 

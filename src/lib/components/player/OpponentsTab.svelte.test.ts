@@ -87,7 +87,7 @@ describe('the states with nothing to show', () => {
 describe('the time-control counts', () => {
 	it('counts each group under its own rating type', async () => {
 		const { user } = setup(twoGroups);
-		await user.click(screen.getByRole('button', { expanded: false }));
+		await user.click(screen.getByRole('combobox', { expanded: false }));
 
 		expect(screen.getAllByRole('option').map((o) => o.textContent?.trim())).toEqual([
 			'Alla (2)',
@@ -103,7 +103,7 @@ describe('the time-control counts', () => {
 		expect(screen.getByText('Rilton Cup')).toBeInTheDocument();
 		expect(screen.getByText('Blixt-KM')).toBeInTheDocument();
 
-		await user.click(screen.getByRole('button', { expanded: false }));
+		await user.click(screen.getByRole('combobox', { expanded: false }));
 		await user.click(screen.getByRole('option', { name: 'Blixtschack (1)' }));
 
 		expect(screen.getByText('Blixt-KM')).toBeInTheDocument();

@@ -74,7 +74,8 @@ function setup(
 }
 
 /** The four filters, in the order they appear. */
-const filterTrigger = (index: number) => screen.getAllByRole('button', { expanded: false })[index];
+const filterTrigger = (index: number) =>
+	screen.getAllByRole('combobox', { expanded: false })[index];
 
 const listTab = () => screen.getByRole('button', { name: 'Lista' });
 

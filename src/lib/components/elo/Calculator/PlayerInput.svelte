@@ -9,8 +9,7 @@
 	 * same `selectedRating`, so switching type never has to refetch or re-sync.
 	 */
 	import ChipGroup from '$lib/components/ui/ChipGroup.svelte';
-	import TextField from '$lib/components/ui/TextField.svelte';
-	import TextFieldWithButton from '$lib/components/ui/TextFieldWithButton.svelte';
+	import { Button, Select, TextField } from '@msvens/mellow-ui';
 	import PlayerSearchInput from '$lib/components/player/PlayerSearchInput.svelte';
 	import FidePlayerSearchInput from '$lib/components/player/FidePlayerSearchInput.svelte';
 	import { PlayerService, fideService, type MfideTopEntry } from '$lib/api';
@@ -176,11 +175,10 @@
 		<TextField
 			label={calc.rating}
 			value={selection.manualRating}
-			onChange={(value) => onChange({ manualRating: value, lookedUp: null })}
+			oninput={(event) => onChange({ manualRating: event.currentTarget.value, lookedUp: null })}
 			type="number"
 			placeholder={calc.enterRating}
 			compact
-			fullWidth
 		/>
 	{:else if inputMode === 'ssfSearch'}
 		<div class="space-y-2">
@@ -196,32 +194,50 @@
 		</div>
 	{:else if inputMode === 'ssfId'}
 		<div class="space-y-2">
-			<TextFieldWithButton
+			<TextField
 				label={calc.ssfId}
 				value={memberIdInput}
-				onChange={(value) => (memberIdInput = value)}
-				onSubmit={lookupSsfId}
-				buttonLabel={searching ? calc.lookingUp : calc.search}
-				buttonDisabled={searching || !memberIdInput.trim()}
+				oninput={(event) => (memberIdInput = event.currentTarget.value)}
+				onkeydown={(event) => event.key === 'Enter' && lookupSsfId()}
 				placeholder={calc.enterSsfId}
 				type="number"
 				compact
-			/>
+			>
+				{#snippet action()}
+					<Button
+						variant="outlined"
+						compact
+						onclick={lookupSsfId}
+						disabled={searching || !memberIdInput.trim()}
+					>
+						{searching ? calc.lookingUp : calc.search}
+					</Button>
+				{/snippet}
+			</TextField>
 			{@render ratingLine()}
 		</div>
 	{:else if inputMode === 'fideId'}
 		<div class="space-y-2">
-			<TextFieldWithButton
+			<TextField
 				label={calc.fideId}
 				value={fideIdInput}
-				onChange={(value) => (fideIdInput = value)}
-				onSubmit={lookupFideId}
-				buttonLabel={searching ? calc.lookingUp : calc.search}
-				buttonDisabled={searching || !fideIdInput.trim()}
+				oninput={(event) => (fideIdInput = event.currentTarget.value)}
+				onkeydown={(event) => event.key === 'Enter' && lookupFideId()}
 				placeholder={calc.enterFideId}
 				type="number"
 				compact
-			/>
+			>
+				{#snippet action()}
+					<Button
+						variant="outlined"
+						compact
+						onclick={lookupFideId}
+						disabled={searching || !fideIdInput.trim()}
+					>
+						{searching ? calc.lookingUp : calc.search}
+					</Button>
+				{/snippet}
+			</TextField>
 			{@render ratingLine()}
 		</div>
 	{:else if inputMode === 'fideSearch'}
@@ -246,19 +262,20 @@
 			{#if topPlayersLoading}
 				<p class="text-sm text-gray-500 dark:text-gray-400">{calc.loadingTopPlayers}</p>
 			{:else}
-				<select
-					bind:value={topPlayerId}
-					onchange={chooseTopPlayer}
+				<Select
+					options={topPlayers.map((player) => ({
+						value: String(player.fideId),
+						label: `${formatFidePlayerName(player)} — ${player[eloType]?.rating}`
+					}))}
+					value={topPlayerId || undefined}
+					onchange={(id) => {
+						topPlayerId = id;
+						chooseTopPlayer();
+					}}
 					aria-label={calc.topPlayers}
-					class="w-full rounded border border-gray-300 bg-transparent px-3 py-1.5 text-xs text-gray-900 hover:border-gray-900 focus:border-blue-500 focus:outline-none md:text-sm dark:border-gray-600 dark:text-gray-200 dark:hover:border-white"
-				>
-					<option value="">{calc.selectTopPlayer}</option>
-					{#each topPlayers as player (player.fideId)}
-						<option value={String(player.fideId)}>
-							{formatFidePlayerName(player)} — {player[eloType]?.rating}
-						</option>
-					{/each}
-				</select>
+					placeholder={calc.selectTopPlayer}
+					compact
+				/>
 			{/if}
 			{@render ratingLine()}
 		</div>

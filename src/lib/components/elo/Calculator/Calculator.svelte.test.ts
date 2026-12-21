@@ -164,7 +164,7 @@ describe('Calculator', () => {
 		expect(expected()).toContain('92%');
 		expect(screen.queryByText(/Utan gräns/)).toBeNull();
 
-		await user.click(screen.getByRole('checkbox', { name: 'Ta bort 400-poängsgräns' }));
+		await user.click(screen.getByRole('switch', { name: 'Ta bort 400-poängsgräns' }));
 		expect(expected()).toContain('100%');
 		expect(
 			screen.getByText('Utan gräns — ratingskillnad 1000 (normalt begränsad till 400)')
@@ -174,7 +174,7 @@ describe('Calculator', () => {
 	it('does not mention the cap when it would not have applied', async () => {
 		const user = setup();
 		await enterRatings(user, '1500', '1600');
-		await user.click(screen.getByRole('checkbox', { name: 'Ta bort 400-poängsgräns' }));
+		await user.click(screen.getByRole('switch', { name: 'Ta bort 400-poängsgräns' }));
 		expect(screen.queryByText(/Utan gräns/)).toBeNull();
 	});
 

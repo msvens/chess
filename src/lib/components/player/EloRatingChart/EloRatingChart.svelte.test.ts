@@ -1,3 +1,4 @@
+import { datePickerLabels, getTranslation } from '$lib/translations';
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RatingDataPoint } from '$lib/api';
@@ -30,6 +31,7 @@ function draw(over: Partial<Record<string, unknown>> = {}) {
 			errorLabel: 'Fel',
 			emptyLabel: 'Ingen historik',
 			ariaLabel: 'Ratinghistorik',
+			datePickerLabels: datePickerLabels(getTranslation('sv')),
 			...over
 		}
 	});

@@ -1,3 +1,4 @@
+import type { DatePickerLabels, SelectLabels } from '@msvens/mellow-ui';
 import type { Language } from '$lib/i18n';
 
 export interface Translations {
@@ -105,6 +106,14 @@ export interface Translations {
 		actions: {
 			search: string;
 			clear: string;
+		};
+		/** Texts of the date and month pickers. */
+		datePicker: {
+			placeholder: string;
+			previousMonth: string;
+			nextMonth: string;
+			previousYear: string;
+			nextYear: string;
 		};
 		filters: {
 			all: string;
@@ -1011,6 +1020,13 @@ const translations: Record<Language, Translations> = {
 				search: 'Search',
 				clear: 'Clear'
 			},
+			datePicker: {
+				placeholder: 'Choose a date',
+				previousMonth: 'Previous month',
+				nextMonth: 'Next month',
+				previousYear: 'Previous year',
+				nextYear: 'Next year'
+			},
 			filters: {
 				all: 'All'
 			},
@@ -1859,6 +1875,13 @@ const translations: Record<Language, Translations> = {
 				search: 'Sök',
 				clear: 'Rensa'
 			},
+			datePicker: {
+				placeholder: 'Välj datum',
+				previousMonth: 'Föregående månad',
+				nextMonth: 'Nästa månad',
+				previousYear: 'Föregående år',
+				nextYear: 'Nästa år'
+			},
 			filters: {
 				all: 'Alla'
 			},
@@ -2610,4 +2633,21 @@ const translations: Record<Language, Translations> = {
 
 export function getTranslation(language: Language): Translations {
 	return translations[language];
+}
+
+/** The button names inside mellow-ui's `DatePicker`. */
+export function datePickerLabels(t: Translations): DatePickerLabels {
+	const { previousMonth, nextMonth, previousYear, nextYear } = t.common.datePicker;
+	return { previousMonth, nextMonth, previousYear, nextYear, clear: t.common.actions.clear };
+}
+
+/** The texts inside a searchable mellow-ui `Select`. */
+export function selectLabels(t: Translations): SelectLabels {
+	const list = t.components.selectableList;
+	return {
+		search: list.filterPlaceholder,
+		noResults: list.noResults,
+		count: (shown, total) =>
+			list.resultCount.replace('{shown}', String(shown)).replace('{total}', String(total))
+	};
 }

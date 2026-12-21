@@ -180,7 +180,8 @@ describe('PlayerInput', () => {
 		await user.click(modeTab('Toppspelare'));
 		expect(loadTopList).toHaveBeenCalledWith('open', 'standard');
 
-		await user.selectOptions(await screen.findByRole('combobox'), '1503014');
+		await user.click(await screen.findByRole('combobox', { name: 'Toppspelare' }));
+		await user.click(screen.getByRole('option', { name: /Carlsen/ }));
 		expect(onChange).toHaveBeenLastCalledWith({ manualRating: '', lookedUp: carlsenLookedUp });
 		expect(fideGetPlayer).not.toHaveBeenCalled();
 	});
@@ -189,8 +190,9 @@ describe('PlayerInput', () => {
 		const { user } = setup({}, { eloType: 'blitz' });
 		await user.click(modeTab('Toppspelare'));
 		expect(loadTopList).toHaveBeenCalledWith('open', 'blitz');
+		await user.click(await screen.findByRole('combobox', { name: 'Toppspelare' }));
 		expect(
-			await screen.findByRole('option', { name: 'GM Carlsen, Magnus (NOR) — 2880' })
+			screen.getByRole('option', { name: 'GM Carlsen, Magnus (NOR) — 2880' })
 		).toBeInTheDocument();
 	});
 

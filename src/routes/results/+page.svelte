@@ -13,9 +13,7 @@
 	 */
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import { Button } from '@msvens/mellow-ui';
-	import TextFieldWithButton from '$lib/components/ui/TextFieldWithButton.svelte';
-	import DatePicker from '$lib/components/ui/DatePicker.svelte';
+	import { Button, DatePicker, TextField } from '@msvens/mellow-ui';
 	import DistrictFilter from '$lib/components/filters/DistrictFilter.svelte';
 	import TournamentCategoryFilter from '$lib/components/filters/TournamentCategoryFilter.svelte';
 	import TournamentTypeFilter from '$lib/components/filters/TournamentTypeFilter.svelte';
@@ -40,7 +38,8 @@
 		type TournamentCategory
 	} from '$lib/utils/tournamentFilters';
 	import { language } from '$lib/stores/language.svelte';
-	import { getTranslation } from '$lib/translations';
+	import { localeOf } from '$lib/i18n';
+	import { datePickerLabels, getTranslation } from '$lib/translations';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import PageHead from '$lib/components/layout/PageHead.svelte';
@@ -173,30 +172,28 @@
 		<div class="flex items-end gap-3">
 			<div class="min-w-0 flex-1">
 				<DatePicker
-					value={startDate}
-					onChange={(v) => (startDate = v)}
-					fullWidth
+					bind:value={startDate}
 					compact
-					language={language.current}
+					locale={localeOf(language.current)}
+					labels={datePickerLabels(t)}
+					placeholder={t.common.datePicker.placeholder}
 				/>
 			</div>
 			<div class="min-w-0 flex-1">
 				<DatePicker
-					value={endDate}
-					onChange={(v) => (endDate = v)}
-					fullWidth
+					bind:value={endDate}
 					compact
-					language={language.current}
+					locale={localeOf(language.current)}
+					labels={datePickerLabels(t)}
+					placeholder={t.common.datePicker.placeholder}
 				/>
 			</div>
 			<div class="min-w-0 flex-1">
 				<DistrictFilter
 					selectedDistrictId={districtId}
 					onSelect={(id) => (districtId = id)}
-					variant="dropdown"
-					density="compact"
+					compact
 					showLabel={false}
-					transparent
 				/>
 			</div>
 			<Button onclick={searchByDate} variant="outlined" disabled={loading} compact>
@@ -205,14 +202,18 @@
 		</div>
 
 		<div>
-			<TextFieldWithButton
+			<TextField
 				value={searchText}
-				onChange={(v) => (searchText = v)}
-				onSubmit={searchByText}
-				buttonLabel={t.common.actions.search}
-				buttonDisabled={loading}
+				oninput={(event) => (searchText = event.currentTarget.value)}
+				onkeydown={(event) => event.key === 'Enter' && searchByText()}
 				placeholder={t.pages.results.filters.textSearch.placeholder}
-			/>
+			>
+				{#snippet action()}
+					<Button variant="outlined" compact onclick={searchByText} disabled={loading}>
+						{t.common.actions.search}
+					</Button>
+				{/snippet}
+			</TextField>
 			{#if searchTruncated}
 				<p class="mt-1 text-sm text-amber-700 dark:text-amber-400">
 					{messages.searchTruncated}
@@ -221,17 +222,19 @@
 		</div>
 
 		<div>
-			<TextFieldWithButton
+			<TextField
 				value={groupText}
-				onChange={(v) => (groupText = v)}
-				onSubmit={openGroup}
-				buttonLabel={t.pages.results.filters.groupLookup.openButton}
-				buttonDisabled={groupLoading}
+				oninput={(event) => (groupText = event.currentTarget.value)}
+				onkeydown={(event) => event.key === 'Enter' && openGroup()}
 				placeholder={t.pages.results.filters.groupLookup.placeholder}
-			/>
-			{#if groupError}
-				<p class="mt-1 text-sm text-red-600 dark:text-red-400">{groupError}</p>
-			{/if}
+				error={groupError || undefined}
+			>
+				{#snippet action()}
+					<Button variant="outlined" compact onclick={openGroup} disabled={groupLoading}>
+						{t.pages.results.filters.groupLookup.openButton}
+					</Button>
+				{/snippet}
+			</TextField>
 		</div>
 	</div>
 
@@ -242,22 +245,19 @@
 			selected={category}
 			onSelect={(v) => (category = v)}
 			counts={categoryCounts}
-			density="compact"
-			transparent
+			compact
 		/>
 		<TournamentTypeFilter
 			selected={type}
 			onSelect={(v) => (type = v)}
 			counts={typeCounts}
-			density="compact"
-			transparent
+			compact
 		/>
 		<TournamentStateFilter
 			selected={tournamentState}
 			onSelect={(v) => (tournamentState = v)}
 			counts={stateCounts}
-			density="compact"
-			transparent
+			compact
 		/>
 	</div>
 

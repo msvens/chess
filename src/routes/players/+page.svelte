@@ -9,10 +9,9 @@
 	 * here, so it stays until the profile route can validate for itself.
 	 */
 	import { goto } from '$app/navigation';
-	import { Link } from '@msvens/mellow-ui';
+	import { Button, Link, TextField } from '@msvens/mellow-ui';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import TextFieldWithButton from '$lib/components/ui/TextFieldWithButton.svelte';
 	import PlayerSearchInput from '$lib/components/player/PlayerSearchInput.svelte';
 	import { getRecentPlayers } from '$lib/recentPlayers';
 	import { PlayerService } from '$lib/api';
@@ -90,43 +89,53 @@
 			fullWidth
 		/>
 
-		<div>
-			<TextFieldWithButton
-				label={t.pages.players.search.byMemberId}
-				value={memberId}
-				onChange={(value) => {
-					memberId = value;
-					memberIdError = '';
-				}}
-				onSubmit={searchMemberId}
-				buttonLabel={memberIdLoading ? '...' : t.common.actions.search}
-				buttonDisabled={memberIdLoading || !memberId.trim()}
-				placeholder={t.pages.players.search.memberIdPlaceholder}
-				type="number"
-			/>
-			{#if memberIdError}
-				<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{memberIdError}</p>
-			{/if}
-		</div>
+		<TextField
+			label={t.pages.players.search.byMemberId}
+			value={memberId}
+			oninput={(event) => {
+				memberId = event.currentTarget.value;
+				memberIdError = '';
+			}}
+			onkeydown={(event) => event.key === 'Enter' && searchMemberId()}
+			placeholder={t.pages.players.search.memberIdPlaceholder}
+			type="number"
+			error={memberIdError || undefined}
+		>
+			{#snippet action()}
+				<Button
+					variant="outlined"
+					compact
+					onclick={searchMemberId}
+					disabled={memberIdLoading || !memberId.trim()}
+				>
+					{memberIdLoading ? '...' : t.common.actions.search}
+				</Button>
+			{/snippet}
+		</TextField>
 
-		<div>
-			<TextFieldWithButton
-				label={t.pages.players.search.byFideId}
-				value={fideId}
-				onChange={(value) => {
-					fideId = value;
-					fideIdError = '';
-				}}
-				onSubmit={searchFideId}
-				buttonLabel={fideIdLoading ? '...' : t.common.actions.search}
-				buttonDisabled={fideIdLoading || !fideId.trim()}
-				placeholder={t.pages.players.search.fideIdPlaceholder}
-				type="number"
-			/>
-			{#if fideIdError}
-				<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{fideIdError}</p>
-			{/if}
-		</div>
+		<TextField
+			label={t.pages.players.search.byFideId}
+			value={fideId}
+			oninput={(event) => {
+				fideId = event.currentTarget.value;
+				fideIdError = '';
+			}}
+			onkeydown={(event) => event.key === 'Enter' && searchFideId()}
+			placeholder={t.pages.players.search.fideIdPlaceholder}
+			type="number"
+			error={fideIdError || undefined}
+		>
+			{#snippet action()}
+				<Button
+					variant="outlined"
+					compact
+					onclick={searchFideId}
+					disabled={fideIdLoading || !fideId.trim()}
+				>
+					{fideIdLoading ? '...' : t.common.actions.search}
+				</Button>
+			{/snippet}
+		</TextField>
 	</div>
 
 	{#if recentPlayers.length > 0}
