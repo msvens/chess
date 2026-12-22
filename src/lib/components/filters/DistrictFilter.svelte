@@ -47,5 +47,6 @@
 		label={showLabel ? t.components.districtFilter.district : undefined}
 		placeholder={t.components.selectableList.selectPlaceholder}
 		{compact}
+		class="w-auto"
 	/>
 {/if}

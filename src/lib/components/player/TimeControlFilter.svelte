@@ -50,4 +50,5 @@
 	onchange={(id) => onSelect(id as TimeControl)}
 	label={t.label}
 	placeholder={t.label}
+	class="w-auto"
 />

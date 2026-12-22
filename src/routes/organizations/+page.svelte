@@ -98,6 +98,7 @@
 					placeholder={org.clubs.searchPlaceholder}
 					search
 					labels={selectLabels(t)}
+					class="w-auto"
 				/>
 			</div>
 			<div class="text-sm text-gray-600 dark:text-gray-400">
@@ -115,6 +116,7 @@
 					placeholder={org.districts.selectDistrict}
 					search
 					labels={selectLabels(t)}
+					class="w-auto"
 				/>
 			</div>
 			<div class="text-sm text-gray-600 dark:text-gray-400">

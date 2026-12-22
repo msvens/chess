@@ -89,6 +89,7 @@
 					onchange={selectClass}
 					placeholder={print.printThisGroup}
 					compact
+					class="w-auto"
 				/>
 			</div>
 		{/if}
@@ -101,6 +102,7 @@
 					onchange={(id) => goto(`/print/${tournamentId}/${id}`)}
 					placeholder={print.printThisGroup}
 					compact
+					class="w-auto"
 				/>
 			</div>
 		{/if}
@@ -113,6 +115,7 @@
 					onchange={(id) => onRoundChange(Number(id))}
 					placeholder={rb.round}
 					compact
+					class="w-auto"
 				/>
 			</div>
 		{/if}

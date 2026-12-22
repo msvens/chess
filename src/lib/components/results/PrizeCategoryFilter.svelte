@@ -52,5 +52,6 @@
 		{title}
 		placeholder={allLabel}
 		{compact}
+		class="w-auto"
 	/>
 {/if}

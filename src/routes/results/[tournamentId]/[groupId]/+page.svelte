@@ -534,6 +534,7 @@
 					onchange={selectClass}
 					aria-label={tr.classes}
 					placeholder={t.components.selectableList.selectPlaceholder}
+					class="w-auto"
 				/>
 			</div>
 		{/if}
@@ -561,6 +562,7 @@
 				label={tr.classes}
 				compact
 				placeholder={t.components.selectableList.selectPlaceholder}
+				class="w-auto"
 			/>
 		{/if}
 		{#if hasMultipleGroups}
@@ -571,6 +573,7 @@
 				label={tr.groups}
 				compact
 				placeholder={t.components.selectableList.selectPlaceholder}
+				class="w-auto"
 			/>
 		{/if}
 	</div>

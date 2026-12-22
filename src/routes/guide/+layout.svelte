@@ -41,6 +41,7 @@
 				value={activeId}
 				onchange={select}
 				placeholder={t.pages.guide.navigation.formats}
+				class="w-auto"
 			/>
 		{/snippet}
 		{@render children()}

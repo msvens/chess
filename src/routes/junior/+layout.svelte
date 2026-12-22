@@ -33,6 +33,7 @@
 				value="stockholms-jgp"
 				onchange={() => goto(STOCKHOLMS_JGP)}
 				placeholder={t.pages.junior.navigation.stockholmsJgp}
+				class="w-auto"
 			/>
 		{/snippet}
 		{@render children()}

@@ -41,6 +41,7 @@
 		label={labels.dateLabel}
 		placeholder={t.components.selectableList.selectPlaceholder}
 		compact
+		class="w-auto"
 	/>
 	<Select
 		options={toSelectOptions(types)}
@@ -49,6 +50,7 @@
 		label={labels.ratingTypeLabel}
 		placeholder={t.components.selectableList.selectPlaceholder}
 		compact
+		class="w-auto"
 	/>
 	<Select
 		options={toSelectOptions(members)}
@@ -57,5 +59,6 @@
 		label={labels.memberTypeLabel}
 		placeholder={t.components.selectableList.selectPlaceholder}
 		compact
+		class="w-auto"
 	/>
 </div>
