@@ -14,9 +14,8 @@
 	 * players for its own averages and two components racing for one cache key
 	 * would fetch it twice.
 	 */
-	import { Link } from '@msvens/mellow-ui';
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
+	import { Link, Table } from '@msvens/mellow-ui';
+	import type { TableColumn } from '@msvens/mellow-ui';
 	import { getOpponentKind, normalizeEloLookupDate, type TournamentRoundResultDto } from '$lib/api';
 	import { formatBoardResult, getResultLabels } from '$lib/results/formatResult';
 	import { formatMatchDate, parseDateToTimestamp } from '$lib/results/roundGrouping';
@@ -156,7 +155,7 @@
 			{
 				id: 'selectedPlayer',
 				header: card.teamName,
-				headerClassName: 'max-w-[10ch] sm:max-w-none truncate',
+				headerClass: 'max-w-[10ch] sm:max-w-none truncate',
 				cell: ourPlayerCell,
 				width: '28%'
 			},
@@ -171,7 +170,7 @@
 			{
 				id: 'opponentPlayer',
 				header: card.opponentName,
-				headerClassName: 'max-w-[10ch] sm:max-w-none truncate',
+				headerClass: 'max-w-[10ch] sm:max-w-none truncate',
 				cell: theirPlayerCell,
 				width: '28%'
 			},
@@ -251,9 +250,9 @@
 						data={card.boards}
 						columns={boardColumns(card)}
 						getRowKey={(game) => game.boardNumber}
-						emptyMessage={tr.roundByRound.noResults}
-						loadingMessage={tr.loading}
+						empty={tr.roundByRound.noResults}
 						density="compact"
+						phoneDensity="micro"
 					/>
 				</div>
 			</div>

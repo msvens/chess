@@ -1,14 +1,11 @@
 <script lang="ts">
+	import { Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
 	/**
 	 * Final standings for an individual tournament.
 	 * Ports `components/results/FinalResultsTable.tsx`.
 	 */
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type {
-		TableColumn,
-		DensityThresholds,
-		TableDensity
-	} from '$lib/components/ui/Table/tableTypes';
+	import type { TableColumn, TableDensity, TablePhoneDensity } from '@msvens/mellow-ui';
 	import {
 		formatPlayerName,
 		formatRatingWithType,
@@ -28,8 +25,8 @@
 		error?: string;
 		onRowClick?: (result: TournamentEndResultDto) => void;
 		density?: TableDensity;
-		mobileDensity?: TableDensity;
-		densityThresholds?: DensityThresholds;
+		/** Phones: 10px unless told otherwise. */
+		phoneDensity?: TablePhoneDensity;
 		/** Off in a group that isn't Elo-rated, where a rating means nothing. */
 		showRating?: boolean;
 		/**
@@ -49,8 +46,7 @@
 		error,
 		onRowClick,
 		density,
-		mobileDensity,
-		densityThresholds,
+		phoneDensity = 'micro',
 		showRating = true,
 		subsetRank
 	}: FinalResultsTableProps = $props();
@@ -84,7 +80,7 @@
 			header: labels.name,
 			// On a phone, long names wrap (balanced over two lines) to leave room for
 			// the club. A rem cap, not ch, so it holds whatever the table's text size.
-			cellClassName: 'max-w-[6.5rem] sm:max-w-none text-balance',
+			cellClass: 'max-w-[6.5rem] sm:max-w-none text-balance',
 			accessor: (row) =>
 				row.playerInfo
 					? formatPlayerName(
@@ -102,7 +98,7 @@
 			accessor: (row) => row.playerInfo?.club || '-',
 			// Club names are long and the least important column on a phone; cut them
 			// with an ellipsis rather than let them push the score columns off-screen.
-			cellClassName: 'max-w-[5.5rem] sm:max-w-none truncate sm:whitespace-normal',
+			cellClass: 'max-w-[5.5rem] sm:max-w-none truncate sm:whitespace-normal',
 			sortValue: (row) => row.playerInfo?.club || '',
 			compare: (a, b) => compareNames(a.playerInfo?.club || '', b.playerInfo?.club || '')
 		},
@@ -127,8 +123,8 @@
 			align: 'center',
 			noWrap: true,
 			// Games played is derivable from won/draw/lost, so it is the first to go.
-			headerClassName: 'hidden sm:table-cell',
-			cellClassName: 'hidden sm:table-cell'
+			headerClass: 'hidden sm:table-cell',
+			cellClass: 'hidden sm:table-cell'
 		},
 		{
 			id: 'won',
@@ -178,16 +174,18 @@
 	);
 </script>
 
-<Table
-	data={results}
-	{columns}
-	{loading}
-	{error}
-	emptyMessage={labels.noResults}
-	loadingMessage={labels.loadingResults}
-	{onRowClick}
-	getRowKey={(row, index) => idOf(row) ?? index}
-	{density}
-	{mobileDensity}
-	{densityThresholds}
-/>
+{#if loading}
+	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{labels.loadingResults}</p>
+{:else if error}
+	<p class="p-6 text-center text-red-600 dark:text-red-400">{error}</p>
+{:else}
+	<Table
+		data={results}
+		{columns}
+		empty={labels.noResults}
+		{onRowClick}
+		getRowKey={(row) => idOf(row) ?? `row-${results.indexOf(row)}`}
+		density={density ?? densityForRows(results.length)}
+		{phoneDensity}
+	/>
+{/if}

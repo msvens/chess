@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
 	/**
 	 * Final standings for a team tournament.
 	 * Ports `components/results/TeamFinalResultsTable.tsx`.
@@ -7,12 +9,7 @@
 	 * the reverse of the individual table — hence the column order ending
 	 * "…, pp, mp" rather than "…, points, qp".
 	 */
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type {
-		TableColumn,
-		DensityThresholds,
-		TableDensity
-	} from '$lib/components/ui/Table/tableTypes';
+	import type { TableColumn, TableDensity } from '@msvens/mellow-ui';
 	import { isUnplaced, type TeamTournamentEndResultDto } from '$lib/api';
 	import { teamNameOrId } from '$lib/results/teamNames';
 	import { language } from '$lib/stores/language.svelte';
@@ -25,7 +22,6 @@
 		error?: string;
 		onRowClick?: (result: TeamTournamentEndResultDto) => void;
 		density?: TableDensity;
-		densityThresholds?: DensityThresholds;
 	}
 
 	let {
@@ -33,8 +29,7 @@
 		loading = false,
 		error,
 		onRowClick,
-		density,
-		densityThresholds
+		density
 	}: TeamFinalResultsTableProps = $props();
 
 	let labels = $derived(
@@ -121,15 +116,18 @@
 	]);
 </script>
 
-<Table
-	data={results}
-	{columns}
-	{loading}
-	{error}
-	emptyMessage={labels.noResults}
-	loadingMessage={labels.loadingResults}
-	{onRowClick}
-	getRowKey={(row) => `${row.contenderId}-${row.teamNumber}`}
-	{density}
-	{densityThresholds}
-/>
+{#if loading}
+	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{labels.loadingResults}</p>
+{:else if error}
+	<p class="p-6 text-center text-red-600 dark:text-red-400">{error}</p>
+{:else}
+	<Table
+		data={results}
+		{columns}
+		empty={labels.noResults}
+		{onRowClick}
+		getRowKey={(row) => `${row.contenderId}-${row.teamNumber}`}
+		density={density ?? densityForRows(results.length)}
+		phoneDensity="micro"
+	/>
+{/if}

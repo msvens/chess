@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
 	/**
 	 * Team standings as they stood after a given round.
 	 * Ports `components/results/TeamRoundStandingsTable.tsx`.
@@ -8,12 +10,7 @@
 	 * from the boards — so unlike the individual snapshot table there is no
 	 * estimation badge.
 	 */
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type {
-		TableColumn,
-		DensityThresholds,
-		TableDensity
-	} from '$lib/components/ui/Table/tableTypes';
+	import type { TableColumn, TableDensity } from '@msvens/mellow-ui';
 	import type { RoundStandingRow } from '$lib/api';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -29,16 +26,9 @@
 		formatTeamName: (contenderId: number, teamNumber: number) => string;
 		onRowClick?: (row: RoundStandingRow) => void;
 		density?: TableDensity;
-		densityThresholds?: DensityThresholds;
 	}
 
-	let {
-		rows,
-		formatTeamName,
-		onRowClick,
-		density,
-		densityThresholds
-	}: TeamRoundStandingsTableProps = $props();
+	let { rows, formatTeamName, onRowClick, density }: TeamRoundStandingsTableProps = $props();
 
 	let labels = $derived(
 		getTranslation(language.current).pages.tournamentResults.teamFinalResultsTable
@@ -109,10 +99,9 @@
 <Table
 	data={rows}
 	{columns}
-	emptyMessage={labels.noResults}
-	loadingMessage={labels.loadingResults}
+	empty={labels.noResults}
 	{onRowClick}
 	getRowKey={(row) => `${row.contenderId}-${row.teamNumber}`}
-	{density}
-	{densityThresholds}
+	density={density ?? densityForRows(rows.length)}
+	phoneDensity="micro"
 />

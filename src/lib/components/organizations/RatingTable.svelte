@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Table } from '@msvens/mellow-ui';
 	/**
 	 * A rating list: players ranked by the selected rating type.
 	 * Ports `components/RatingTable.tsx`.
@@ -7,8 +8,7 @@
 	 * which service call fills `players`.
 	 */
 	import { goto } from '$app/navigation';
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
+	import type { TableColumn, TablePageLabels } from '@msvens/mellow-ui';
 	import { RatingType, type PlayerInfoDto } from '$lib/api';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -25,6 +25,16 @@
 
 	let t = $derived(getTranslation(language.current));
 	let labels = $derived(t.pages.organizations.ratingList);
+	let pageLabels = $derived.by((): TablePageLabels => {
+		const { showing, of, players, pages, previous, next } = t.pages.organizations.pagination;
+		return {
+			pages,
+			previous,
+			next,
+			// Reads as before: "Visar 1-50 av 3334 spelare".
+			range: (first, last, total) => `${showing} ${first}-${last} ${of} ${total} ${players}`
+		};
+	});
 
 	interface RankedPlayer extends PlayerInfoDto {
 		rank: number;
@@ -71,21 +81,20 @@
 	]);
 </script>
 
-<Table
-	data={ranked}
-	{columns}
-	{loading}
-	{error}
-	emptyMessage={labels.noPlayers}
-	loadingMessage={labels.loading}
-	onRowClick={(player) => player.id && goto(`/players/${player.id}`)}
-	getRowKey={(player, index) => player.id ?? index}
-	pagination={{
-		pageSize: 50,
-		labels: {
-			showing: t.pages.organizations.pagination.showing,
-			of: t.pages.organizations.pagination.of,
-			itemName: t.pages.organizations.pagination.players
-		}
-	}}
-/>
+{#if loading}
+	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{labels.loading}</p>
+{:else if error}
+	<p class="p-6 text-center text-red-600 dark:text-red-400">{error}</p>
+{:else}
+	<Table
+		data={ranked}
+		{columns}
+		empty={labels.noPlayers}
+		onRowClick={(player) => player.id && goto(`/players/${player.id}`)}
+		getRowKey={(player) => player.id ?? `row-${ranked.indexOf(player)}`}
+		pageSize={50}
+		{pageLabels}
+		density="compact"
+		phoneDensity="micro"
+	/>
+{/if}

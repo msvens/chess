@@ -11,9 +11,9 @@
 	 * Its `calcPerformance` was also a line-for-line copy of the SDK's
 	 * `calculatePerformanceRating`, ±800 clamps included, and is gone.
 	 */
-	import { Link } from '@msvens/mellow-ui';
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
+	import { Link, Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
+	import type { TableColumn } from '@msvens/mellow-ui';
 	import {
 		formatRatingWithType,
 		gamesToDisplayFormat,
@@ -173,7 +173,7 @@
 			accessor: 'result',
 			align: 'center',
 			noWrap: true,
-			cellClassName: 'font-mono'
+			cellClass: 'font-mono'
 		},
 		{ id: 'eloChange', header: elo.eloChange, cell: changeCell, align: 'center', noWrap: true }
 	] satisfies TableColumn<GameDisplay>[]);
@@ -244,12 +244,12 @@
 		<Table
 			data={displayGames}
 			{columns}
-			emptyMessage={pd.noMatchesFound}
-			loadingMessage={pd.loadingMatches}
+			empty={pd.noMatchesFound}
 			getRowKey={(game) => game.gameId}
 			hover
 			striped={false}
-			border
+			density={densityForRows(displayGames.length)}
+			phoneDensity="micro"
 		/>
 
 		{#if summary && summary.playedCount > 0}

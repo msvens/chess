@@ -7,9 +7,9 @@
 	 * head-to-head tab beside this one instead of navigating away. The player's
 	 * own name is plain text, on whichever side they had.
 	 */
-	import { Link } from '@msvens/mellow-ui';
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
+	import { Link, Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
+	import type { TableColumn } from '@msvens/mellow-ui';
 	import type { GameDisplay } from '$lib/api';
 	import { getPlayerProfileState } from '$lib/stores/playerProfile.svelte';
 	import { language } from '$lib/stores/language.svelte';
@@ -43,7 +43,7 @@
 			accessor: 'result',
 			align: 'center',
 			noWrap: true,
-			cellClassName: 'font-mono'
+			cellClass: 'font-mono'
 		},
 		{ id: 'tournament', header: ot.table.tournament, cell: tournamentCell, align: 'left' }
 	] satisfies TableColumn<GameDisplay>[]);
@@ -77,14 +77,17 @@
 	</Link>
 {/snippet}
 
-<Table
-	data={games}
-	{columns}
-	{loading}
-	emptyMessage={ot.noOpponents}
-	loadingMessage={ot.loading}
-	getRowKey={(game) => game.gameId}
-	hover
-	striped={false}
-	border
-/>
+{#if loading}
+	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{ot.loading}</p>
+{:else}
+	<Table
+		data={games}
+		{columns}
+		empty={ot.noOpponents}
+		getRowKey={(game) => game.gameId}
+		hover
+		striped={false}
+		density={densityForRows(games.length)}
+		phoneDensity="micro"
+	/>
+{/if}

@@ -5,9 +5,9 @@
 	 * Two columns need markup — the name is a link, and "last updated" hides its
 	 * time below `lg` — so they use `cell` snippets. The rest are plain accessors.
 	 */
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import { Link } from '@msvens/mellow-ui';
-	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
+	import { Link, Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
+	import type { TableColumn } from '@msvens/mellow-ui';
 	import type { TournamentDto } from '$lib/api';
 	import { getOrganizationsState } from '$lib/stores/organizations.svelte';
 	import { language } from '$lib/stores/language.svelte';
@@ -64,9 +64,8 @@
 						header: labels.lastUpdated,
 						cell: updatedCell,
 						sortValue: (row: TournamentRow) => `${row.lastUpdatedDate} ${row.lastUpdatedTime}`,
-						// The whole column goes below md — it is the least important one.
-						headerClassName: 'hidden md:table-cell',
-						cellClassName: 'hidden md:table-cell'
+						// The least important column, so phones go without it.
+						hideOnPhone: true
 					}
 				]
 			: [])
@@ -93,13 +92,14 @@
 	<div class="py-8 text-center text-gray-500 dark:text-gray-400">{labels.noTournaments}</div>
 {:else}
 	<!-- The branches above already cover loading and empty, so Table's own
-	     messages never render here; it still asks for them, and passing the same
-	     labels keeps the two paths from drifting apart. -->
+	     message never renders here; it still asks for one, and passing the same
+	     label keeps the two paths from drifting apart. -->
 	<Table
 		data={rows}
 		{columns}
-		border={false}
-		emptyMessage={labels.noTournaments}
-		loadingMessage={loadingMessage ?? labels.loading}
+		getRowKey={(row) => row.tournamentId}
+		empty={labels.noTournaments}
+		density={densityForRows(rows.length)}
+		phoneDensity="micro"
 	/>
 {/if}

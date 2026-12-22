@@ -19,10 +19,10 @@
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import SidebarLayout from '$lib/components/layout/SidebarLayout.svelte';
 	import Badge, { type BadgeColor } from '$lib/components/ui/Badge.svelte';
-	import { Link, Select, Toggle } from '@msvens/mellow-ui';
+	import { Link, Select, Table, Toggle } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type { TableColumn, TableDensity } from '$lib/components/ui/Table/tableTypes';
+	import type { TableColumn, TablePhoneDensity } from '@msvens/mellow-ui';
 	import { type SelectableListItem, toSelectOptions } from '$lib/components/ui/listItems';
 	import ExternalResultsNotice from '$lib/components/results/ExternalResultsNotice.svelte';
 	import FinalResultsTable from '$lib/components/results/FinalResultsTable.svelte';
@@ -407,7 +407,7 @@
 	 * phone most of its width. The space goes to the larger mobile text instead.
 	 */
 	let eloGroup = $derived(!results.group || isEloGroup(results.group));
-	let unratedDensity = $derived<TableDensity | undefined>(eloGroup ? undefined : 'dense');
+	let phoneDensity = $derived<TablePhoneDensity>(eloGroup ? 'micro' : 'compact');
 
 	// On a phone the table is laid out `fixed` (see `mobileLayout`): the small
 	// columns get these widths and White and Black split the rest evenly. The
@@ -418,13 +418,13 @@
 			header: tr.roundByRound.table,
 			accessor: (row) => row.board || '-',
 			noWrap: true,
-			headerClassName: 'w-[3.2em] md:w-auto'
+			headerClass: 'w-[3.2em] md:w-auto'
 		},
 		{
 			id: 'white',
 			header: tr.roundByRound.white,
 			cell: playerCell,
-			cellClassName: 'max-md:text-balance'
+			cellClass: 'max-md:text-balance'
 		},
 		{
 			id: 'whiteElo',
@@ -432,13 +432,13 @@
 			accessor: (row) => eloAt(row, row.homeId),
 			align: 'center',
 			noWrap: true,
-			headerClassName: 'w-[4em] md:w-auto'
+			headerClass: 'w-[4em] md:w-auto'
 		},
 		{
 			id: 'black',
 			header: tr.roundByRound.black,
 			cell: opponentCell,
-			cellClassName: 'max-md:text-balance'
+			cellClass: 'max-md:text-balance'
 		},
 		{
 			id: 'blackElo',
@@ -446,15 +446,15 @@
 			accessor: (row) => eloAt(row, row.awayId),
 			align: 'center',
 			noWrap: true,
-			headerClassName: 'w-[4em] md:w-auto'
+			headerClass: 'w-[4em] md:w-auto'
 		},
 		{
 			id: 'result',
 			header: tr.roundByRound.result,
 			accessor: (row) => formatIndividualRowResult(row, resultLabels),
 			align: 'center',
-			headerClassName: 'w-[4.8em] md:w-auto',
-			cellClassName: 'md:whitespace-nowrap'
+			headerClass: 'w-[4.8em] md:w-auto',
+			cellClass: 'md:whitespace-nowrap'
 			// The Next app set `cellStyle: { fontWeight: 'medium' }` here, which is
 			// not a valid CSS font-weight and never applied. Left unstyled so this
 			// matches what the live site actually renders.
@@ -837,7 +837,7 @@
 											playerMap={results.playerMap}
 											rankingAlgorithm={results.rankingAlgorithm}
 											showRating={eloGroup}
-											mobileDensity={unratedDensity}
+											{phoneDensity}
 											onRowClick={(row) =>
 												goto(`/results/${tournamentId}/${groupId}/${row.contenderId}`)}
 											subsetRank={displayedSnapshotRank}
@@ -866,7 +866,7 @@
 										results={results.individualResults}
 										rankingAlgorithm={results.rankingAlgorithm}
 										showRating={eloGroup}
-										mobileDensity={unratedDensity}
+										{phoneDensity}
 										onRowClick={(row) =>
 											row.playerInfo?.id &&
 											goto(`/results/${tournamentId}/${groupId}/${row.playerInfo.id}`)}
@@ -876,7 +876,7 @@
 										results={displayedResults}
 										rankingAlgorithm={results.rankingAlgorithm}
 										showRating={eloGroup}
-										mobileDensity={unratedDensity}
+										{phoneDensity}
 										onRowClick={(row) =>
 											row.playerInfo?.id &&
 											goto(`/results/${tournamentId}/${groupId}/${row.playerInfo.id}`)}
@@ -938,13 +938,14 @@
 										<Table
 											data={roundRowsShown}
 											columns={roundColumns}
-											mobileLayout="fixed"
-											mobileDensity={unratedDensity}
-											getRowKey={(row, index) => `${row.homeId}-${row.awayId}-${index}`}
-											emptyMessage={filteredRoundRows
+											phoneLayout="fixed"
+											density={densityForRows(roundRowsShown.length)}
+											{phoneDensity}
+											getRowKey={(row) =>
+												`${row.homeId}-${row.awayId}-${roundRowsShown.indexOf(row)}`}
+											empty={filteredRoundRows
 												? tr.roundByRound.noFilteredResults
 												: tr.roundByRound.noResults}
-											loadingMessage={tr.loading}
 										/>
 									</div>
 								{/if}

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
 	/**
 	 * Standings as they stood after a given round.
 	 * Ports `components/results/RoundStandingsTable.tsx`.
@@ -7,12 +9,7 @@
 	 * exact, while `qualityPoints` are the SDK's indicative tie-break estimate —
 	 * hence the `≈` on that header and the caveat the page renders.
 	 */
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type {
-		TableColumn,
-		DensityThresholds,
-		TableDensity
-	} from '$lib/components/ui/Table/tableTypes';
+	import type { TableColumn, TableDensity, TablePhoneDensity } from '@msvens/mellow-ui';
 	import {
 		formatPlayerName,
 		formatRatingWithType,
@@ -33,8 +30,8 @@
 		rankingAlgorithm?: number | null;
 		onRowClick?: (row: RoundStandingRow) => void;
 		density?: TableDensity;
-		mobileDensity?: TableDensity;
-		densityThresholds?: DensityThresholds;
+		/** Phones: 10px unless told otherwise. */
+		phoneDensity?: TablePhoneDensity;
 		/** Off in a group that isn't Elo-rated, where a rating means nothing. */
 		showRating?: boolean;
 		/**
@@ -51,8 +48,7 @@
 		rankingAlgorithm,
 		onRowClick,
 		density,
-		mobileDensity,
-		densityThresholds,
+		phoneDensity = 'micro',
 		showRating = true,
 		subsetRank
 	}: RoundStandingsTableProps = $props();
@@ -85,7 +81,7 @@
 			header: labels.name,
 			// On a phone, long names wrap (balanced over two lines) to leave room for
 			// the club. A rem cap, not ch, so it holds whatever the table's text size.
-			cellClassName: 'max-w-[6.5rem] sm:max-w-none text-balance',
+			cellClass: 'max-w-[6.5rem] sm:max-w-none text-balance',
 			accessor: (row) => {
 				const player = playerOf(row);
 				return player
@@ -99,7 +95,7 @@
 			id: 'club',
 			header: labels.club,
 			accessor: (row) => playerOf(row)?.club || '-',
-			cellClassName: 'max-w-[5.5rem] sm:max-w-none truncate sm:whitespace-normal',
+			cellClass: 'max-w-[5.5rem] sm:max-w-none truncate sm:whitespace-normal',
 			sortValue: (row) => playerOf(row)?.club || '',
 			compare: (a, b) => compareNames(playerOf(a)?.club || '', playerOf(b)?.club || '')
 		},
@@ -119,8 +115,8 @@
 			accessor: (row) => row.gamesPlayed || '-',
 			align: 'center',
 			noWrap: true,
-			headerClassName: 'hidden sm:table-cell',
-			cellClassName: 'hidden sm:table-cell'
+			headerClass: 'hidden sm:table-cell',
+			cellClass: 'hidden sm:table-cell'
 		},
 		{ id: 'won', header: labels.won, accessor: (row) => row.wins, align: 'center', noWrap: true },
 		{
@@ -166,11 +162,9 @@
 <Table
 	data={rows}
 	{columns}
-	emptyMessage={labels.noResults}
-	loadingMessage={labels.loadingResults}
+	empty={labels.noResults}
 	{onRowClick}
-	getRowKey={(row, index) => row.contenderId ?? index}
-	{density}
-	{mobileDensity}
-	{densityThresholds}
+	getRowKey={(row) => row.contenderId ?? `row-${rows.indexOf(row)}`}
+	density={density ?? densityForRows(rows.length)}
+	{phoneDensity}
 />

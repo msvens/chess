@@ -21,10 +21,10 @@
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
-	import { Link } from '@msvens/mellow-ui';
-	import Table from '$lib/components/ui/Table/Table.svelte';
+	import { Link, Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
 	import Badge from '$lib/components/ui/Badge.svelte';
-	import type { TableColumn, TableDensity } from '$lib/components/ui/Table/tableTypes';
+	import type { TableColumn, TablePhoneDensity } from '@msvens/mellow-ui';
 	import PlayerInfo from '$lib/components/player/PlayerInfo.svelte';
 	import EloRatingChart from '$lib/components/player/EloRatingChart/EloRatingChart.svelte';
 	import {
@@ -140,7 +140,7 @@
 	 * the group has loaded.
 	 */
 	let eloGroup = $derived(!results.group || isEloGroup(results.group));
-	let unratedDensity = $derived<TableDensity | undefined>(eloGroup ? undefined : 'dense');
+	let phoneDensity = $derived<TablePhoneDensity>(eloGroup ? 'micro' : 'compact');
 
 	/**
 	 * As in head-to-head: a performance from one rated game, marked with how few
@@ -241,13 +241,13 @@
 			header: tr.roundByRound.round,
 			accessor: (row) => row.round,
 			noWrap: true,
-			headerClassName: 'w-[3.2em] md:w-auto'
+			headerClass: 'w-[3.2em] md:w-auto'
 		},
 		{
 			id: 'white',
 			header: tr.roundByRound.white,
 			cell: whiteCell,
-			cellClassName: 'max-md:text-balance'
+			cellClass: 'max-md:text-balance'
 		},
 		{
 			id: 'whiteElo',
@@ -255,13 +255,13 @@
 			accessor: (row) => eloOf(row, 'white'),
 			align: 'center',
 			noWrap: true,
-			headerClassName: 'w-[4em] md:w-auto'
+			headerClass: 'w-[4em] md:w-auto'
 		},
 		{
 			id: 'black',
 			header: tr.roundByRound.black,
 			cell: blackCell,
-			cellClassName: 'max-md:text-balance'
+			cellClass: 'max-md:text-balance'
 		},
 		{
 			id: 'blackElo',
@@ -269,15 +269,15 @@
 			accessor: (row) => eloOf(row, 'black'),
 			align: 'center',
 			noWrap: true,
-			headerClassName: 'w-[4em] md:w-auto'
+			headerClass: 'w-[4em] md:w-auto'
 		},
 		{
 			id: 'result',
 			header: tr.roundByRound.result,
 			accessor: resultOf,
 			align: 'center',
-			headerClassName: 'w-[4.8em] md:w-auto',
-			cellClassName: 'md:whitespace-nowrap'
+			headerClass: 'w-[4.8em] md:w-auto',
+			cellClass: 'md:whitespace-nowrap'
 			// The Next app set `cellStyle: { fontWeight: 'medium' }` here, which is
 			// not a valid CSS font-weight and never applied. Left unstyled so this
 			// matches what the live site actually renders.
@@ -288,7 +288,7 @@
 			accessor: changeOf,
 			align: 'center',
 			noWrap: true,
-			headerClassName: 'w-[4em] md:w-auto'
+			headerClass: 'w-[4em] md:w-auto'
 		}
 	]);
 	const ELO_COLUMNS = new Set(['whiteElo', 'blackElo', 'eloChange']);
@@ -401,11 +401,11 @@
 				<Table
 					data={matches}
 					{columns}
-					mobileLayout="fixed"
-					mobileDensity={unratedDensity}
+					phoneLayout="fixed"
+					density={densityForRows(matches.length)}
+					{phoneDensity}
 					getRowKey={(row) => `${row.round}-${row.opponentId}`}
-					emptyMessage={pd.noMatchesFound}
-					loadingMessage={pd.loadingMatches}
+					empty={pd.noMatchesFound}
 				/>
 
 				{#if matches.length > 0}

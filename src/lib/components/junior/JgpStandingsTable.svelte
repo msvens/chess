@@ -11,10 +11,9 @@
 	 * or the player's current rapid Elo, read from the player cache the page
 	 * fills; Elo is blank until it arrives, and for the unrated.
 	 */
-	import { Link } from '@msvens/mellow-ui';
-	import Table from '$lib/components/ui/Table/Table.svelte';
+	import { Link, Table } from '@msvens/mellow-ui';
 	import { playerCache } from '$lib/stores/playerCache.svelte';
-	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
+	import type { TableColumn } from '@msvens/mellow-ui';
 	import type { JgpStandingRow, JgpTable } from '$lib/api/sthlm';
 	import type { JgpTournament } from '$lib/stores/jgpStandings.svelte';
 	import type { JgpInfoColumn } from './juniorPrefs';
@@ -54,7 +53,7 @@
 			header: t.table.pos,
 			accessor: (row) => row.placement,
 			align: 'left',
-			cellClassName: 'tabular-nums'
+			cellClass: 'tabular-nums'
 		},
 		{ id: 'name', header: t.table.name, cell: nameCell, align: 'left', noWrap: true },
 		infoColumn === 'elo'
@@ -64,15 +63,15 @@
 					accessor: (row) => playerCache.get(row.memberId)?.elo?.rapidRating || '',
 					align: 'right',
 					noWrap: true,
-					headerClassName: 'tabular-nums',
-					cellClassName: 'tabular-nums'
+					headerClass: 'tabular-nums',
+					cellClass: 'tabular-nums'
 				}
 			: {
 					id: 'born',
 					header: t.table.born,
 					accessor: (row) => row.birthYear,
 					align: 'left',
-					cellClassName: 'tabular-nums'
+					cellClass: 'tabular-nums'
 				},
 		{ id: 'club', header: t.table.club, accessor: (row) => row.club, align: 'left' },
 		...tournaments.map((tournament): TableColumn<JgpStandingRow> => ({
@@ -80,8 +79,8 @@
 			headerSnippet: tournamentHeader,
 			accessor: (row) => score(row.points[tournament.id]),
 			align: 'right',
-			headerClassName: 'tabular-nums',
-			cellClassName: 'tabular-nums'
+			headerClass: 'tabular-nums',
+			cellClass: 'tabular-nums'
 		})),
 		{
 			id: 'total',
@@ -89,8 +88,8 @@
 			accessor: (row) => score(row.total),
 			align: 'right',
 			sticky: 'right',
-			headerClassName: 'tabular-nums',
-			cellClassName: 'tabular-nums font-medium text-gray-900 dark:text-gray-200'
+			headerClass: 'tabular-nums',
+			cellClass: 'tabular-nums font-medium text-gray-900 dark:text-gray-200'
 		}
 	]);
 </script>
@@ -114,6 +113,6 @@
 	getRowKey={(row) => row.memberId}
 	rowDivider={(_row, index) => table.separators.includes(index + 1)}
 	density="compact"
-	emptyMessage={t.noData}
-	loadingMessage={t.loading}
+	empty={t.noData}
+	phoneDensity="micro"
 />
