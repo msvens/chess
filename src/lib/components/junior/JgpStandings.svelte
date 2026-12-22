@@ -162,6 +162,7 @@
 				onchange={selectInfoColumn}
 				placeholder={t.infoColumn}
 				compact
+				class="w-auto"
 			/>
 		</div>
 	</div>

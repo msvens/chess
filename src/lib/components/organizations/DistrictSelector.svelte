@@ -26,4 +26,5 @@
 	label={t.pages.organizations.districts.selectDistrict}
 	placeholder={t.components.selectableList.selectPlaceholder}
 	compact
+	class="w-auto"
 />

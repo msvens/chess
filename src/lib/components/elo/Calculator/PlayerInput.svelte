@@ -275,6 +275,7 @@
 					aria-label={calc.topPlayers}
 					placeholder={calc.selectTopPlayer}
 					compact
+					class="w-auto"
 				/>
 			{/if}
 			{@render ratingLine()}

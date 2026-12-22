@@ -29,4 +29,5 @@
 	label={showLabel ? t.components.tournamentStateFilter.label : undefined}
 	placeholder={t.components.selectableList.selectPlaceholder}
 	{compact}
+	class="w-auto"
 />

@@ -110,6 +110,7 @@
 				onchange={(id) => onViewChange(id as CalendarViewMode)}
 				placeholder={cal.viewLabel}
 				compact
+				class="w-auto"
 			/>
 		</div>
 		<div role="group" aria-label={cal.dayModeLabel} class="w-fit">
@@ -119,6 +120,7 @@
 				onchange={(id) => onDayModeChange(id as CalendarDayMode)}
 				placeholder={cal.dayModeLabel}
 				compact
+				class="w-auto"
 			/>
 		</div>
 	</div>
