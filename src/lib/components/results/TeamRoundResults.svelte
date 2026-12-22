@@ -10,9 +10,8 @@
 	import { untrack } from 'svelte';
 	import { ChevronDown, Icon } from 'svelte-hero-icons';
 	import RoundTabs from './RoundTabs.svelte';
-	import { Link } from '@msvens/mellow-ui';
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
+	import { Link, Table } from '@msvens/mellow-ui';
+	import type { TableColumn } from '@msvens/mellow-ui';
 	import { getOpponentKind, normalizeEloLookupDate, type TournamentRoundResultDto } from '$lib/api';
 	import {
 		formatBoardResult,
@@ -152,7 +151,7 @@
 		{
 			id: 'homePlayer',
 			header: expandedMatch ? teamLabel(expandedMatch.homeId, expandedMatch.homeTeamNumber) : '',
-			headerClassName: 'max-w-[10ch] sm:max-w-none truncate',
+			headerClass: 'max-w-[10ch] sm:max-w-none truncate',
 			cell: homePlayerCell
 		},
 		{
@@ -165,7 +164,7 @@
 		{
 			id: 'awayPlayer',
 			header: expandedMatch ? teamLabel(expandedMatch.awayId, expandedMatch.awayTeamNumber) : '',
-			headerClassName: 'max-w-[10ch] sm:max-w-none truncate',
+			headerClass: 'max-w-[10ch] sm:max-w-none truncate',
 			cell: awayPlayerCell
 		},
 		{
@@ -272,10 +271,10 @@
 									<Table
 										data={expandedBoards}
 										columns={boardColumns}
-										getRowKey={(game, index) => `${game.boardNumber}-${index}`}
-										emptyMessage={tr.roundByRound.noResults}
-										loadingMessage={tr.loading}
+										getRowKey={(game) => `${game.boardNumber}-${expandedBoards.indexOf(game)}`}
+										empty={tr.roundByRound.noResults}
 										density="compact"
+										phoneDensity="micro"
 									/>
 								</div>
 							</div>

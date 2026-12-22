@@ -54,7 +54,7 @@ The Next app stays runnable for side-by-side diffing until cutover; its
 - Routes in `src/routes/` stay thin; feature components under `src/lib/components/` grouped by
   role (`ui/`, `layout/`, then one directory per domain).
 - A component is `Foo.svelte` + `Foo.svelte.test.ts`. It earns a folder when it grows several
-  parts (`ui/Table/`), not merely a second file; split logic into a `.ts` sibling only when it
+  parts (`elo/Calculator/`), not merely a second file; split logic into a `.ts` sibling only when it
   has behaviour a rendered test cannot assert, and name it for what it is (`calendar.ts`),
   never `xxxLogic.ts`.
 - Ported framework-agnostic tests keep their `__tests__/` layout.

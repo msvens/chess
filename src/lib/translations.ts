@@ -911,6 +911,9 @@ export interface Translations {
 				showing: string;
 				of: string;
 				players: string;
+				pages: string;
+				previous: string;
+				next: string;
 			};
 		};
 	};
@@ -1767,7 +1770,10 @@ const translations: Record<Language, Translations> = {
 				pagination: {
 					showing: 'Showing',
 					of: 'of',
-					players: 'players'
+					players: 'players',
+					pages: 'Pages',
+					previous: 'Previous page',
+					next: 'Next page'
 				}
 			}
 		}
@@ -2624,7 +2630,10 @@ const translations: Record<Language, Translations> = {
 				pagination: {
 					showing: 'Visar',
 					of: 'av',
-					players: 'spelare'
+					players: 'spelare',
+					pages: 'Sidor',
+					previous: 'Föregående sida',
+					next: 'Nästa sida'
 				}
 			}
 		}

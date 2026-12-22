@@ -7,9 +7,9 @@
 	 * whole tournament, even across divisions; the name links to their games in
 	 * the group they played most in.
 	 */
-	import { Link } from '@msvens/mellow-ui';
-	import Table from '$lib/components/ui/Table/Table.svelte';
-	import type { TableColumn } from '$lib/components/ui/Table/tableTypes';
+	import { Link, Table } from '@msvens/mellow-ui';
+	import { densityForRows } from '$lib/components/ui/tableDensity';
+	import type { TableColumn } from '@msvens/mellow-ui';
 	import {
 		MIN_RATED_GAMES_FOR_PERFORMANCE,
 		formatPlayerName,
@@ -53,8 +53,7 @@
 			accessor: (row) => clubOf(row.playerId) || '-',
 			// Club names are long and the least important column on a phone; clip
 			// rather than let them push the score columns off-screen.
-			cellClassName:
-				'max-w-[9ch] sm:max-w-none overflow-hidden whitespace-nowrap sm:whitespace-normal'
+			cellClass: 'max-w-[9ch] sm:max-w-none overflow-hidden whitespace-nowrap sm:whitespace-normal'
 		},
 		{ id: 'games', header: labels.gp, accessor: (row) => row.games, ...centered },
 		{ id: 'won', header: labels.won, accessor: (row) => row.won, ...centered },
@@ -89,7 +88,8 @@
 <Table
 	data={rows}
 	{columns}
-	emptyMessage={tr.individualPerformance.noResults}
-	loadingMessage={labels.loadingResults}
+	empty={tr.individualPerformance.noResults}
 	getRowKey={(row) => row.playerId}
+	density={densityForRows(rows.length)}
+	phoneDensity="micro"
 />

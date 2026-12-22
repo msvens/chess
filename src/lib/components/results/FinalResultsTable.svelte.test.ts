@@ -54,7 +54,7 @@ describe('FinalResultsTable', () => {
 				rankingAlgorithm: RatingAlgorithm.STANDARD_ELO
 			}
 		});
-		await userEvent.setup().click(screen.getByRole('columnheader', { name: /Namn/ }));
+		await userEvent.setup().click(screen.getByRole('button', { name: /Namn/ }));
 		const names = screen
 			.getAllByRole('row')
 			.slice(1)
