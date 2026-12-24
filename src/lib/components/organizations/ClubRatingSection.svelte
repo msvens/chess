@@ -32,8 +32,8 @@
 		const current = filters;
 		const mine = ++token;
 		loading = true;
-		// Drop the old list: mellow-ui's Table keeps showing rows while it loads,
-		// and a different district or filter must not look like the answer.
+		// Drop the old list, so the Table shows its loading line: kept rows would
+		// only dim, and a different district or filter is clearer as a fresh load.
 		players = [];
 		fetchRatings(current)
 			.then((response) => {

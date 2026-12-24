@@ -117,8 +117,10 @@ describe('PrintToolbar', () => {
 
 	it('marks the chosen font size and reports a change', async () => {
 		const { onFontModeChange, user } = setup();
-		const sizes = within(screen.getByRole('group', { name: 'Textstorlek' })).getAllByRole('button');
-		expect(sizes[1]).toHaveAttribute('aria-pressed', 'true');
+		const sizes = within(screen.getByRole('radiogroup', { name: 'Textstorlek' })).getAllByRole(
+			'radio'
+		);
+		expect(sizes[1]).toBeChecked();
 
 		await user.click(sizes[2]);
 		expect(onFontModeChange).toHaveBeenCalledWith('large');

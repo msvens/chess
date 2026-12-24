@@ -7,7 +7,7 @@
 	 * to print it and the action itself.
 	 */
 	import { goto } from '$app/navigation';
-	import { Button, Link, Select, Toggle } from '@msvens/mellow-ui';
+	import { Button, Link, SegmentedControl, Select, Toggle } from '@msvens/mellow-ui';
 	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import type { FontMode } from '$lib/print/printStyle';
 	import { language } from '$lib/stores/language.svelte';
@@ -57,6 +57,10 @@
 		{ mode: 'medium', px: '14px' },
 		{ mode: 'large', px: '17px' }
 	];
+	const FONT_PX = Object.fromEntries(FONT_SIZES.map((size) => [size.mode, size.px])) as Record<
+		FontMode,
+		string
+	>;
 
 	let t = $derived(getTranslation(language.current));
 	let print = $derived(t.pages.tournamentResults.print);
@@ -129,27 +133,20 @@
 
 	<div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-2.5">
 		<span class="hidden text-sm text-fg-muted sm:inline">{print.fontSize}:</span>
-		<div
-			class="inline-flex overflow-hidden rounded-md border border-line"
-			role="group"
-			aria-label={print.fontSize}
+		<SegmentedControl
+			label={print.fontSize}
+			options={FONT_SIZES.map((size) => ({
+				value: size.mode,
+				label: print[size.mode],
+				title: print[size.mode]
+			}))}
+			value={fontMode}
+			onchange={onFontModeChange}
 		>
-			{#each FONT_SIZES as size, index (size.mode)}
-				<button
-					type="button"
-					onclick={() => onFontModeChange(size.mode)}
-					title={print[size.mode]}
-					aria-pressed={fontMode === size.mode}
-					class="flex h-7 w-8 items-center justify-center leading-none {index > 0
-						? 'border-l border-line'
-						: ''} {fontMode === size.mode
-						? 'bg-accent text-on-accent'
-						: 'bg-surface text-fg hover:bg-surface-hover'}"
-				>
-					<span style="font-size: {size.px}">A</span>
-				</button>
-			{/each}
-		</div>
+			{#snippet option(size)}
+				<span class="leading-none" style:font-size={FONT_PX[size.value]}>A</span>
+			{/snippet}
+		</SegmentedControl>
 		<Toggle
 			checked={auto}
 			onchange={(event) => onAutoChange(event.currentTarget.checked)}
