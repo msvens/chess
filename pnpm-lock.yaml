@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@msvens/mellow-ui':
-        specifier: github:msvens/mellow-ui#v0.5.0
-        version: https://codeload.github.com/msvens/mellow-ui/tar.gz/b699cca8198a0fef38c002db6d9c66c060b3056a(svelte-hero-icons@5.2.0(svelte@5.56.9(@typescript-eslint/types@8.67.0)))(svelte@5.56.9(@typescript-eslint/types@8.67.0))
+        specifier: github:msvens/mellow-ui#v0.6.0
+        version: https://codeload.github.com/msvens/mellow-ui/tar.gz/63b68e1c013f38ab78bf223021dcb850bd8f6fc3(svelte-hero-icons@5.2.0(svelte@5.56.9(@typescript-eslint/types@8.67.0)))(svelte@5.56.9(@typescript-eslint/types@8.67.0))
       '@msvens/schack-se-sdk':
         specifier: github:msvens/schack-se-sdk#v0.33.1
         version: https://codeload.github.com/msvens/schack-se-sdk/tar.gz/28480295ba0094a9a56f3d9778c8abbbca7e2e11
@@ -433,9 +433,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@msvens/mellow-ui@https://codeload.github.com/msvens/mellow-ui/tar.gz/b699cca8198a0fef38c002db6d9c66c060b3056a':
-    resolution: {gitHosted: true, integrity: sha512-NZtF6Vp6RP0BFm+Ka6KfoX0tTd4MMatit6WaQsBfai3NM8xuYW3+svaGqCWPqehmcbT3lOSnWUGNKEeVQUZUhQ==, tarball: https://codeload.github.com/msvens/mellow-ui/tar.gz/b699cca8198a0fef38c002db6d9c66c060b3056a}
-    version: 0.5.0
+  '@msvens/mellow-ui@https://codeload.github.com/msvens/mellow-ui/tar.gz/63b68e1c013f38ab78bf223021dcb850bd8f6fc3':
+    resolution: {gitHosted: true, integrity: sha512-l9nya5UELc80Ixtq/ZZsPOSnTL6J/hAoQ7qFREu0pyiCW1hLzxI/t0up6aRGBHfBdEI42d5xrPA5R1F2Qg4FpA==, tarball: https://codeload.github.com/msvens/mellow-ui/tar.gz/63b68e1c013f38ab78bf223021dcb850bd8f6fc3}
+    version: 0.6.0
     engines: {node: '>=24'}
     peerDependencies:
       svelte: ^5.56.0
@@ -2097,7 +2097,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@msvens/mellow-ui@https://codeload.github.com/msvens/mellow-ui/tar.gz/b699cca8198a0fef38c002db6d9c66c060b3056a(svelte-hero-icons@5.2.0(svelte@5.56.9(@typescript-eslint/types@8.67.0)))(svelte@5.56.9(@typescript-eslint/types@8.67.0))':
+  '@msvens/mellow-ui@https://codeload.github.com/msvens/mellow-ui/tar.gz/63b68e1c013f38ab78bf223021dcb850bd8f6fc3(svelte-hero-icons@5.2.0(svelte@5.56.9(@typescript-eslint/types@8.67.0)))(svelte@5.56.9(@typescript-eslint/types@8.67.0))':
     dependencies:
       svelte: 5.56.9(@typescript-eslint/types@8.67.0)
       svelte-hero-icons: 5.2.0(svelte@5.56.9(@typescript-eslint/types@8.67.0))
