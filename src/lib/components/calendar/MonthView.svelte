@@ -45,8 +45,15 @@
 	/**
 	 * `tournamentId: null` opens the whole day; an id opens just that event, with
 	 * the groups of the bar that was clicked — a weekend bar spans several days.
+	 * `anchor` is what was clicked, so the popover opens there rather than at the
+	 * edge of a tall cell: the bar, the "+N more" link, or the day's number.
 	 */
-	let open = $state<{ day: number; tournamentId: number | null; groups: Group[] } | null>(null);
+	let open = $state<{
+		day: number;
+		tournamentId: number | null;
+		groups: Group[];
+		anchor: HTMLElement;
+	} | null>(null);
 
 	let openDate = $derived.by(() => {
 		if (!open) return null;
@@ -130,7 +137,21 @@
 					{#if dayEvents.length > 0}
 						<button
 							type="button"
-							onclick={() => (open = { day: cell.dayNumber, tournamentId: null, groups: [] })}
+							onclick={(event) => {
+								// The popover opens at the day's number, not this button, so this
+								// click must not reach the page: there it would count as a click
+								// outside the popover and close it at once.
+								event.stopPropagation();
+								open = {
+									day: cell.dayNumber,
+									tournamentId: null,
+									groups: [],
+									anchor:
+										event.currentTarget.parentElement?.querySelector<HTMLElement>(
+											'[data-day-number]'
+										) ?? event.currentTarget
+								};
+							}}
 							aria-label={cal.dayEvents
 								.replace('{count}', String(dayEvents.length))
 								.replace('{date}', dayFormat.format(cell.date))}
@@ -140,6 +161,7 @@
 
 					<div class="pointer-events-none relative z-10 px-1.5 pt-1">
 						<span
+							data-day-number
 							class="inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] sm:text-xs
 								{cell.isToday
 								? 'bg-blue-600 font-semibold text-white dark:bg-blue-500'
@@ -156,7 +178,12 @@
 							type="button"
 							onclick={(event) => {
 								event.stopPropagation();
-								open = { day: cell.dayNumber, tournamentId: null, groups: [] };
+								open = {
+									day: cell.dayNumber,
+									tournamentId: null,
+									groups: [],
+									anchor: event.currentTarget
+								};
 							}}
 							style="top: {HEADER_H + lanes * LANE_H}px"
 							class="absolute left-1 z-20 text-[10px] font-medium text-gray-500 hover:text-blue-600 sm:text-[11px] dark:text-gray-400 dark:hover:text-blue-400"
@@ -166,7 +193,12 @@
 					{/if}
 
 					{#if open?.day === cell.dayNumber && openDate}
-						<DayEventsPopover date={openDate} events={openEvents} onClose={() => (open = null)} />
+						<DayEventsPopover
+							date={openDate}
+							events={openEvents}
+							anchor={open?.anchor}
+							onClose={() => (open = null)}
+						/>
 					{/if}
 				</div>
 			{/each}
@@ -177,8 +209,13 @@
 					rowStartDayNumber={rowStart}
 					top={HEADER_H + segment.laneIndex * LANE_H}
 					height={BAR_H}
-					onSelect={(tournament, dayNumber) =>
-						(open = { day: dayNumber, tournamentId: tournament.id, groups: segment.groups })}
+					onSelect={(tournament, dayNumber, bar) =>
+						(open = {
+							day: dayNumber,
+							tournamentId: tournament.id,
+							groups: segment.groups,
+							anchor: bar
+						})}
 				/>
 			{/each}
 		</div>

@@ -77,7 +77,7 @@ function setup(
 const filterTrigger = (index: number) =>
 	screen.getAllByRole('combobox', { expanded: false })[index];
 
-const listTab = () => screen.getByRole('button', { name: 'Lista' });
+const listTab = () => screen.getByRole('tab', { name: 'Lista' });
 
 beforeEach(() => {
 	localStorage.clear();
@@ -88,7 +88,7 @@ describe('the tab bar', () => {
 	it('offers all three views', async () => {
 		setup([tournament()]);
 		for (const name of ['Kalender', 'Lista', 'Karta']) {
-			expect(screen.getByRole('button', { name })).toBeInTheDocument();
+			expect(screen.getByRole('tab', { name })).toBeInTheDocument();
 		}
 	});
 

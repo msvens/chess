@@ -85,7 +85,7 @@
 			<div class="w-fit max-w-[16rem] min-w-[9rem]">
 				<Select
 					options={toSelectOptions(classOptions.map((c) => ({ id: c.id, label: c.label })))}
-					value={currentClassId ?? undefined}
+					value={currentClassId}
 					onchange={selectClass}
 					placeholder={print.printThisGroup}
 					compact

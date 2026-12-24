@@ -21,7 +21,7 @@
 
 <Select
 	options={toSelectOptions(items)}
-	value={selectedDistrictId ?? undefined}
+	value={selectedDistrictId}
 	onchange={(id) => goto(`/organizations/districts/${id}`)}
 	label={t.pages.organizations.districts.selectDistrict}
 	placeholder={t.components.selectableList.selectPlaceholder}

@@ -5,7 +5,7 @@
 	 * Two columns need markup — the name is a link, and "last updated" hides its
 	 * time below `lg` — so they use `cell` snippets. The rest are plain accessors.
 	 */
-	import { Link, Table } from '@msvens/mellow-ui';
+	import { Link, Notice, Table } from '@msvens/mellow-ui';
 	import { densityForRows } from '$lib/components/ui/tableDensity';
 	import type { TableColumn } from '@msvens/mellow-ui';
 	import type { TournamentDto } from '$lib/api';
@@ -83,13 +83,11 @@
 {/snippet}
 
 {#if loading}
-	<div class="py-8 text-center text-gray-500 dark:text-gray-400">
-		{loadingMessage ?? labels.loading}
-	</div>
+	<Notice variant="line">{loadingMessage ?? labels.loading}</Notice>
 {:else if error}
-	<div class="py-8 text-center text-red-600 dark:text-red-400">{error}</div>
+	<Notice variant="line" tone="error">{error}</Notice>
 {:else if tournaments.length === 0}
-	<div class="py-8 text-center text-gray-500 dark:text-gray-400">{labels.noTournaments}</div>
+	<Notice variant="line">{labels.noTournaments}</Notice>
 {:else}
 	<!-- The branches above already cover loading and empty, so Table's own
 	     message never renders here; it still asks for one, and passing the same

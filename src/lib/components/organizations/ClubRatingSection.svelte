@@ -32,6 +32,9 @@
 		const current = filters;
 		const mine = ++token;
 		loading = true;
+		// Drop the old list: mellow-ui's Table keeps showing rows while it loads,
+		// and a different district or filter must not look like the answer.
+		players = [];
 		fetchRatings(current)
 			.then((response) => {
 				if (mine !== token) return;

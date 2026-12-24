@@ -24,11 +24,17 @@ describe('groupRuns', () => {
 });
 
 describe('toSelectOptions', () => {
-	it('carries id, label, subtitle and group over, and drops the tooltip', () => {
+	it('carries id, label, subtitle and group over, and the tooltip as title', () => {
 		expect(toSelectOptions(items)).toEqual([
-			{ value: 1, label: 'Stockholms Schacksällskap', subtitle: 'Stockholm', group: undefined },
-			{ value: 'all', label: 'Alla', subtitle: undefined, group: undefined },
-			{ value: 3, label: 'Wasa SK', subtitle: undefined, group: 'Stockholm' }
+			{
+				value: 1,
+				label: 'Stockholms Schacksällskap',
+				subtitle: 'Stockholm',
+				group: undefined,
+				title: 'SS'
+			},
+			{ value: 'all', label: 'Alla', subtitle: undefined, group: undefined, title: undefined },
+			{ value: 3, label: 'Wasa SK', subtitle: undefined, group: 'Stockholm', title: undefined }
 		]);
 	});
 });

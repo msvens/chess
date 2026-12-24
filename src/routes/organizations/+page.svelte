@@ -7,7 +7,7 @@
 	import { goto } from '$app/navigation';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import { Select, Toggle } from '@msvens/mellow-ui';
+	import { Notice, Select, Tabs, Toggle } from '@msvens/mellow-ui';
 	import SsfRankingPanel from '$lib/components/organizations/SsfRankingPanel.svelte';
 	import ClubMapView from '$lib/components/organizations/ClubMapView.svelte';
 	import {
@@ -63,19 +63,13 @@
 <PageLayout maxWidth="4xl">
 	<PageTitle title={org.title} subtitle={org.subtitle} />
 
-	<div class="mt-2 mb-6 flex border-b border-gray-200 dark:border-gray-700">
-		{#each ORGANIZATIONS_TABS as tab (tab)}
-			<button
-				onclick={() => selectTab(tab)}
-				aria-current={activeTab === tab ? 'page' : undefined}
-				class="px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors {activeTab === tab
-					? 'border-b-2 border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
-					: 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'}"
-			>
-				{org.tabs[tab]}
-			</button>
-		{/each}
-	</div>
+	<Tabs
+		items={ORGANIZATIONS_TABS.map((tab) => ({ value: tab, label: org.tabs[tab] }))}
+		value={activeTab}
+		onchange={selectTab}
+		label={org.tabsLabel}
+		class="mt-2 mb-6"
+	/>
 
 	{#if activeTab === 'clubs' || activeTab === 'map'}
 		<div class="mb-4">
@@ -88,7 +82,7 @@
 	{/if}
 
 	{#if organizations.error}
-		<div class="text-center text-red-600 dark:text-red-400">{organizations.error}</div>
+		<Notice variant="line" tone="error" class="py-0">{organizations.error}</Notice>
 	{:else if activeTab === 'clubs'}
 		<div class="space-y-4">
 			<div class="max-w-md">

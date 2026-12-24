@@ -53,13 +53,7 @@
 	{#if id === memberId}
 		<span class="font-medium">{name}</span>
 	{:else}
-		<button
-			type="button"
-			onclick={() => profile.setSelectedOpponent(id, name)}
-			class="text-left text-blue-600 transition-colors hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-		>
-			{name}
-		</button>
+		<Link onclick={() => profile.setSelectedOpponent(id, name)}>{name}</Link>
 	{/if}
 {/snippet}
 
@@ -77,17 +71,14 @@
 	</Link>
 {/snippet}
 
-{#if loading}
-	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{ot.loading}</p>
-{:else}
-	<Table
-		data={games}
-		{columns}
-		empty={ot.noOpponents}
-		getRowKey={(game) => game.gameId}
-		hover
-		striped={false}
-		density={densityForRows(games.length)}
-		phoneDensity="micro"
-	/>
-{/if}
+<Table
+	data={games}
+	{columns}
+	loading={loading ? ot.loading : undefined}
+	empty={ot.noOpponents}
+	getRowKey={(game) => game.gameId}
+	hover
+	striped={false}
+	density={densityForRows(games.length)}
+	phoneDensity="micro"
+/>

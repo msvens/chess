@@ -4,7 +4,7 @@
 	 * Ports `components/results/LiveUpdatesToggle.tsx`.
 	 */
 	import { IconButton, Toggle } from '@msvens/mellow-ui';
-	import { ArrowPath, Icon } from 'svelte-hero-icons';
+	import { ArrowPath } from 'svelte-hero-icons';
 	import { localeOf } from '$lib/i18n';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -36,14 +36,20 @@
 
 <div class="flex items-center gap-3 text-sm">
 	<!-- The icon goes in as content, not `icon`, so it can spin while refreshing. -->
-	<IconButton title={t.refresh} onclick={onManualRefresh} disabled={isRefreshing} size="small">
-		<Icon src={ArrowPath} class="size-5 {isRefreshing ? 'animate-spin' : ''}" aria-hidden="true" />
-	</IconButton>
+	<IconButton
+		icon={ArrowPath}
+		title={t.refresh}
+		onclick={onManualRefresh}
+		disabled={isRefreshing}
+		busy={isRefreshing}
+		size="small"
+	/>
 
 	<Toggle
 		checked={enabled}
 		onchange={(event) => onToggle(event.currentTarget.checked)}
 		label={t.label}
+		labelPosition="start"
 	/>
 
 	{#if updatedAt}

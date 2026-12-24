@@ -46,7 +46,7 @@ async function enterRatings(
 	await user.type(ratingFields()[1], black);
 }
 
-const group = (name: string) => within(screen.getByRole('group', { name }));
+const group = (name: string) => within(screen.getByRole('radiogroup', { name }));
 
 /** The result card for one side, found by its heading. */
 const card = (name: RegExp) => {
@@ -64,8 +64,8 @@ describe('Calculator', () => {
 	});
 
 	const openTopLists = async (user: ReturnType<typeof userEvent.setup>) => {
-		for (const modes of screen.getAllByRole('group', { name: 'Inmatningsläge' })) {
-			await user.click(within(modes).getByRole('button', { name: 'Toppspelare' }));
+		for (const modes of screen.getAllByRole('radiogroup', { name: 'Inmatningsläge' })) {
+			await user.click(within(modes).getByRole('radio', { name: 'Toppspelare' }));
 		}
 	};
 
@@ -80,23 +80,23 @@ describe('Calculator', () => {
 		expect(getTop).toHaveBeenCalledTimes(1);
 		expect(getTop).toHaveBeenCalledWith({ list: 'open', type: 'standard', limit: 10 });
 
-		await user.click(group('Elo-typ').getByRole('button', { name: 'Blixt' }));
+		await user.click(group('Elo-typ').getByRole('radio', { name: 'Blixt' }));
 		expect(getTop).toHaveBeenCalledTimes(2);
 		expect(getTop).toHaveBeenLastCalledWith({ list: 'open', type: 'blitz', limit: 10 });
 
 		// Back to standard: already fetched.
-		await user.click(group('Elo-typ').getByRole('button', { name: 'Standard' }));
+		await user.click(group('Elo-typ').getByRole('radio', { name: 'Standard' }));
 		expect(getTop).toHaveBeenCalledTimes(2);
 	});
 
 	it('tries a failed list again next time', async () => {
 		getTop.mockResolvedValueOnce({ status: 0 });
 		const user = setup();
-		const [first] = screen.getAllByRole('group', { name: 'Inmatningsläge' });
-		await user.click(within(first).getByRole('button', { name: 'Toppspelare' }));
+		const [first] = screen.getAllByRole('radiogroup', { name: 'Inmatningsläge' });
+		await user.click(within(first).getByRole('radio', { name: 'Toppspelare' }));
 		await vi.waitFor(() => expect(screen.queryByText('Laddar toppspelare...')).toBeNull());
-		await user.click(within(first).getByRole('button', { name: 'Manuell' }));
-		await user.click(within(first).getByRole('button', { name: 'Toppspelare' }));
+		await user.click(within(first).getByRole('radio', { name: 'Manuell' }));
+		await user.click(within(first).getByRole('radio', { name: 'Toppspelare' }));
 		expect(getTop).toHaveBeenCalledTimes(2);
 	});
 
@@ -129,10 +129,10 @@ describe('Calculator', () => {
 	it('follows the result', async () => {
 		const user = setup();
 		await enterRatings(user, '1500', '1600');
-		await user.click(group('Resultat').getByRole('button', { name: 'Remi' }));
+		await user.click(group('Resultat').getByRole('radio', { name: 'Remi' }));
 		expect(card(/^Vit/).getByText('+2.8')).toBeInTheDocument();
 
-		await user.click(group('Resultat').getByRole('button', { name: 'Svart vinner' }));
+		await user.click(group('Resultat').getByRole('radio', { name: 'Svart vinner' }));
 		expect(card(/^Vit/).getByText('-7.2')).toBeInTheDocument();
 	});
 
@@ -145,7 +145,7 @@ describe('Calculator', () => {
 	it('takes a manual K per side', async () => {
 		const user = setup();
 		await enterRatings(user, '1500', '1600');
-		await user.click(group('K-faktor').getByRole('button', { name: 'Manuell' }));
+		await user.click(group('K-faktor').getByRole('radio', { name: 'Manuell' }));
 		expect(screen.queryByText(/Använder spelarens K-faktor/)).toBeNull();
 
 		const k1 = screen.getByLabelText('K1');
@@ -183,22 +183,22 @@ describe('Calculator', () => {
 		const user = setup();
 		await user.type(ratingFields()[1], '1800');
 
-		const whiteModes = screen.getAllByRole('group', { name: 'Inmatningsläge' })[0];
-		await user.click(within(whiteModes).getByRole('button', { name: 'SSF-Id' }));
+		const whiteModes = screen.getAllByRole('radiogroup', { name: 'Inmatningsläge' })[0];
+		await user.click(within(whiteModes).getByRole('radio', { name: 'SSF-Id' }));
 		await user.type(ratingFields()[0], '1{Enter}');
 
 		const heading = await screen.findByRole('heading', { level: 4, name: /Anna Svensson/ });
 		expect(heading).toHaveTextContent('(2000)');
 		expect(card(/Anna Svensson/).getByText('K = 20 (profil)')).toBeInTheDocument();
 
-		await user.click(group('Elo-typ').getByRole('button', { name: 'Snabb' }));
+		await user.click(group('Elo-typ').getByRole('radio', { name: 'Snabb' }));
 		expect(screen.getByRole('heading', { level: 4, name: /Anna Svensson/ })).toHaveTextContent(
 			'(1900)'
 		);
 		expect(card(/Anna Svensson/).getByText('K = 40 (profil)')).toBeInTheDocument();
 
 		// Unrated at blitz: the 1400 default, and K estimated rather than from the profile.
-		await user.click(group('Elo-typ').getByRole('button', { name: 'Blixt' }));
+		await user.click(group('Elo-typ').getByRole('radio', { name: 'Blixt' }));
 		expect(screen.getByRole('heading', { level: 4, name: /Anna Svensson/ })).toHaveTextContent(
 			'(1400)'
 		);

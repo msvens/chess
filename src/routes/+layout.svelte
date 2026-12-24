@@ -61,6 +61,7 @@
 	rightItems={right}
 	{actions}
 	menuLabel={getTranslation(language.current).navbar.menu}
+	label={getTranslation(language.current).navbar.label}
 />
 
 <main class="min-h-screen">

@@ -8,8 +8,7 @@
 	 * shown for the chosen Elo type is derived here and in the parent from the
 	 * same `selectedRating`, so switching type never has to refetch or re-sync.
 	 */
-	import ChipGroup from '$lib/components/ui/ChipGroup.svelte';
-	import { Button, Select, TextField } from '@msvens/mellow-ui';
+	import { Button, Notice, SegmentedControl, Select, TextField } from '@msvens/mellow-ui';
 	import PlayerSearchInput from '$lib/components/player/PlayerSearchInput.svelte';
 	import FidePlayerSearchInput from '$lib/components/player/FidePlayerSearchInput.svelte';
 	import { PlayerService, fideService, type MfideTopEntry } from '$lib/api';
@@ -164,11 +163,12 @@
 		<p class="text-sm font-medium text-blue-600 dark:text-blue-400">{selection.lookedUp.name}</p>
 	{/if}
 
-	<ChipGroup
-		items={INPUT_MODES.map((mode) => ({ id: mode, label: modeLabels[mode] }))}
-		selectedId={inputMode}
-		onSelect={switchMode}
+	<SegmentedControl
+		options={INPUT_MODES.map((mode) => ({ value: mode, label: modeLabels[mode] }))}
+		value={inputMode}
+		onchange={switchMode}
 		label={calc.inputMode}
+		variant="chips"
 	/>
 
 	{#if inputMode === 'manual'}
@@ -253,11 +253,12 @@
 		</div>
 	{:else if inputMode === 'topPlayer'}
 		<div class="space-y-2">
-			<ChipGroup
-				items={TOP_LISTS.map((list) => ({ id: list, label: topListLabels[list] }))}
-				selectedId={topList}
-				onSelect={(list) => (topList = list)}
+			<SegmentedControl
+				options={TOP_LISTS.map((list) => ({ value: list, label: topListLabels[list] }))}
+				value={topList}
+				onchange={(list) => (topList = list)}
 				label={calc.topList}
+				variant="chips"
 			/>
 			{#if topPlayersLoading}
 				<p class="text-sm text-gray-500 dark:text-gray-400">{calc.loadingTopPlayers}</p>
@@ -287,6 +288,8 @@
 	{/if}
 
 	{#if lookupError}
-		<p class="text-xs text-red-500 dark:text-red-400">{lookupError}</p>
+		<Notice variant="line" tone="error" align="start" live class="py-0 text-xs">
+			{lookupError}
+		</Notice>
 	{/if}
 </div>

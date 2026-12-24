@@ -94,7 +94,7 @@ describe('the tab bar', () => {
 		);
 
 		expect(screen.queryByText('Allsvenskan')).toBeNull();
-		await user.click(screen.getByRole('button', { name: 'Lag' }));
+		await user.click(screen.getByRole('tab', { name: 'Lag' }));
 
 		expect(screen.getByText('Allsvenskan')).toBeInTheDocument();
 		expect(screen.queryByText('Rilton Cup')).toBeNull();
@@ -102,7 +102,7 @@ describe('the tab bar', () => {
 
 	it('has no head-to-head tab until an opponent is chosen', () => {
 		setup();
-		expect(screen.getAllByRole('button').map((b) => b.textContent?.trim())).toEqual([
+		expect(screen.getAllByRole('tab').map((b) => b.textContent?.trim())).toEqual([
 			'Individuell',
 			'Lag',
 			'Motståndare'
@@ -113,7 +113,7 @@ describe('the tab bar', () => {
 		const { state } = setup();
 		state.setSelectedOpponent(600, 'Anna Svensson');
 
-		const tab = await screen.findByRole('button', { name: 'Anna Svensson' });
+		const tab = await screen.findByRole('tab', { name: 'Anna Svensson' });
 		expect(tab).toBeInTheDocument();
 		// Selected: the individual tab's list is gone.
 		expect(screen.queryByText('Ingen turneringshistorik hittades.')).toBeNull();
@@ -122,12 +122,10 @@ describe('the tab bar', () => {
 	it('falls back to the individual tab when the opponent is cleared', async () => {
 		const { state } = setup();
 		state.setSelectedOpponent(600, 'Anna Svensson');
-		await screen.findByRole('button', { name: 'Anna Svensson' });
+		await screen.findByRole('tab', { name: 'Anna Svensson' });
 
 		state.setSelectedOpponent(null);
-		await vi.waitFor(() =>
-			expect(screen.queryByRole('button', { name: 'Anna Svensson' })).toBeNull()
-		);
+		await vi.waitFor(() => expect(screen.queryByRole('tab', { name: 'Anna Svensson' })).toBeNull());
 		expect(screen.getByText('Ingen turneringshistorik hittades.')).toBeInTheDocument();
 	});
 });
@@ -171,7 +169,7 @@ describe('the time-control filter on the tournament tabs', () => {
 	it('goes back to all when the tab changes', async () => {
 		const { user } = setup(history);
 		await choose(user, 'Blixtschack (1)');
-		await user.click(screen.getByRole('button', { name: 'Lag' }));
+		await user.click(screen.getByRole('tab', { name: 'Lag' }));
 
 		expect(screen.getByRole('combobox')).toHaveTextContent('Alla (2)');
 		expect(screen.getByText('Allsvenskan')).toBeInTheDocument();

@@ -19,7 +19,7 @@
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import SidebarLayout from '$lib/components/layout/SidebarLayout.svelte';
 	import Badge, { type BadgeColor } from '$lib/components/ui/Badge.svelte';
-	import { Link, Select, Table, Toggle } from '@msvens/mellow-ui';
+	import { Link, Notice, Select, Table, Toggle } from '@msvens/mellow-ui';
 	import { densityForRows } from '$lib/components/ui/tableDensity';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import type { TableColumn, TablePhoneDensity } from '@msvens/mellow-ui';
@@ -618,14 +618,9 @@
 							{tr.print.printThisGroup}
 						</Link>
 						<!-- Not on phones: there, sharing the link beats showing a code. -->
-						<button
-							type="button"
-							onclick={() => (showQr = !showQr)}
-							aria-pressed={showQr}
-							class="hidden text-blue-600 hover:underline md:inline dark:text-blue-400"
-						>
+						<Link onclick={() => (showQr = !showQr)} aria-pressed={showQr} class="hidden md:inline">
 							{showQr ? tr.qrCode.hide : tr.qrCode.show}
-						</button>
+						</Link>
 						{#if showPerformanceLink}
 							<Link href="/results/{tournamentId}/performance">
 								{tr.individualPerformance.link}
@@ -812,9 +807,7 @@
 										class="mb-4"
 									/>
 									{#if playback.loading && !activeSnapshot}
-										<div class="p-8 text-center text-gray-600 dark:text-gray-400">
-											{tr.loading}
-										</div>
+										<Notice variant="line">{tr.loading}</Notice>
 									{:else if isTeam}
 										<TeamRoundStandingsTable
 											rows={activeSnapshot?.rows ?? []}
@@ -941,8 +934,7 @@
 											phoneLayout="fixed"
 											density={densityForRows(roundRowsShown.length)}
 											{phoneDensity}
-											getRowKey={(row) =>
-												`${row.homeId}-${row.awayId}-${roundRowsShown.indexOf(row)}`}
+											getRowKey={(row, index) => `${row.homeId}-${row.awayId}-${index}`}
 											empty={filteredRoundRows
 												? tr.roundByRound.noFilteredResults
 												: tr.roundByRound.noResults}

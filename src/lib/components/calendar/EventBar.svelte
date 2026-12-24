@@ -25,7 +25,8 @@
 		/** Pixel offset of the bar within the row. */
 		top: number;
 		height: number;
-		onSelect: (tournament: TournamentDto, dayNumber: number) => void;
+		/** `bar` is the bar itself, for a popover to open at. */
+		onSelect: (tournament: TournamentDto, dayNumber: number, bar: HTMLElement) => void;
 	}
 
 	let { segment, rowStartDayNumber, top, height, onSelect }: EventBarProps = $props();
@@ -89,7 +90,7 @@
 		type="button"
 		onclick={(event) => {
 			event.stopPropagation();
-			onSelect(segment.tournament, rowStartDayNumber + segment.colOffset);
+			onSelect(segment.tournament, rowStartDayNumber + segment.colOffset, event.currentTarget);
 		}}
 		{title}
 		{style}

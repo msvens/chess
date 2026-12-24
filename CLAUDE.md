@@ -40,7 +40,7 @@ The Next app stays runnable for side-by-side diffing until cutover; its
   `load`**, no `+page.server.ts` / `+server.ts`; under adapter-static they work in dev and
   vanish in prod.
 - **Shared UI: `@msvens/mellow-ui`** (pinned to a git tag). Buttons, links, the navbar and footer,
-  fields, dropdowns, tables and the theme store come from it. **Check its `COMPONENTS.md`
+  fields, dropdowns, tabs, tables, notices, popovers and the theme store come from it. **Check its `COMPONENTS.md`
   (`node_modules/@msvens/mellow-ui/COMPONENTS.md`) before creating a UI component.** If one lacks
   something or is awkward, report it for a mellow-ui release instead of working around it here.
   Its components take every text as a prop: pass translations, never rely on their English

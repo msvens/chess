@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Notice } from '@msvens/mellow-ui';
 	/**
 	 * Everyone a player has faced: their record by colour, and every game.
 	 * Ports `components/player/OpponentsTab.tsx`.
@@ -75,19 +76,11 @@
 </script>
 
 {#if profile.gamesLoading}
-	<div class="py-12 text-center">
-		<div class="text-lg text-gray-600 dark:text-gray-400">{ot.loading}</div>
-	</div>
+	<Notice variant="line" class="py-12 text-lg">{ot.loading}</Notice>
 {:else if profile.gamesFailed}
-	<div class="py-12 text-center">
-		<div class="text-gray-600 dark:text-gray-400">
-			{t.pages.playerDetail.tournamentHistory.error}
-		</div>
-	</div>
+	<Notice variant="line" class="py-12">{t.pages.playerDetail.tournamentHistory.error}</Notice>
 {:else if profile.games.length === 0}
-	<div class="py-12 text-center">
-		<div class="text-lg text-gray-600 dark:text-gray-400">{ot.noOpponents}</div>
-	</div>
+	<Notice variant="line" class="py-12 text-lg">{ot.noOpponents}</Notice>
 {:else}
 	<div class="space-y-6">
 		<div class="flex justify-start">

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/svelte';
+import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DistrictDTO, TournamentToday } from '$lib/api';
@@ -107,9 +107,9 @@ describe('the today page', () => {
 		const keyButton = await screen.findByRole('button', { name: 'Färger' });
 		await user.click(keyButton);
 		// Every type, whatever is on today, inside the key's own panel.
-		expect(keyButton.parentElement!.querySelectorAll('li')).toHaveLength(
-			getAllTournamentTypes().length
-		);
+		expect(
+			within(screen.getByRole('dialog', { name: 'Färger' })).getAllByRole('listitem')
+		).toHaveLength(getAllTournamentTypes().length);
 	});
 
 	it('offers only the districts playing today', async () => {

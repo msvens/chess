@@ -36,6 +36,9 @@
 		const mine = ++token;
 		loading = true;
 		failed = false;
+		// Drop the old list: mellow-ui's Table keeps showing rows while it loads,
+		// and a different filter must not look like the answer.
+		players = [];
 		service
 			.getFederationRatingList(ratingDate, ratingType, memberType)
 			.then((response) => {

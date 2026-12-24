@@ -8,8 +8,7 @@
 	 * re-derived it in a render-time "previous Elo type" comparison; deriving it
 	 * makes that hack, and the state it guarded, unnecessary.
 	 */
-	import ChipGroup from '$lib/components/ui/ChipGroup.svelte';
-	import { TextField, Toggle } from '@msvens/mellow-ui';
+	import { SegmentedControl, TextField, Toggle } from '@msvens/mellow-ui';
 	import PlayerInput from './PlayerInput.svelte';
 	import {
 		RATING_DIFFERENCE_CAP,
@@ -144,35 +143,38 @@
 <div class="mb-6 space-y-2">
 	<div class="flex items-center gap-2">
 		<span class="w-16 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">{calc.eloType}:</span>
-		<ChipGroup
-			items={ELO_TYPES.map((type) => ({ id: type, label: eloTypeLabels[type] }))}
-			selectedId={eloType}
-			onSelect={(type) => (eloType = type)}
+		<SegmentedControl
+			options={ELO_TYPES.map((type) => ({ value: type, label: eloTypeLabels[type] }))}
+			value={eloType}
+			onchange={(type) => (eloType = type)}
 			label={calc.eloType}
+			variant="chips"
 		/>
 	</div>
 
 	<div class="flex items-center gap-2">
 		<span class="w-16 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">{calc.result}:</span>
-		<ChipGroup
-			items={GAME_RESULTS.map((outcome) => ({ id: outcome, label: resultLabels[outcome] }))}
-			selectedId={result}
-			onSelect={(outcome) => (result = outcome)}
+		<SegmentedControl
+			options={GAME_RESULTS.map((outcome) => ({ value: outcome, label: resultLabels[outcome] }))}
+			value={result}
+			onchange={(outcome) => (result = outcome)}
 			label={calc.result}
+			variant="chips"
 		/>
 	</div>
 
 	<div class="flex items-center gap-2">
 		<span class="w-16 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">{calc.kFactor}:</span>
 		<div class="flex items-center gap-1">
-			<ChipGroup
-				items={[
-					{ id: 'auto', label: calc.auto },
-					{ id: 'manual', label: calc.manual }
+			<SegmentedControl
+				options={[
+					{ value: 'auto', label: calc.auto },
+					{ value: 'manual', label: calc.manual }
 				]}
-				selectedId={kFactorMode}
-				onSelect={(mode) => (kFactorMode = mode)}
+				value={kFactorMode}
+				onchange={(mode) => (kFactorMode = mode)}
 				label={calc.kFactor}
+				variant="chips"
 			/>
 			{#if kFactorMode === 'manual'}
 				<div class="ml-2 flex gap-2">

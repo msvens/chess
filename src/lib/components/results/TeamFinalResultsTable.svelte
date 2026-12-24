@@ -116,18 +116,14 @@
 	]);
 </script>
 
-{#if loading}
-	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{labels.loadingResults}</p>
-{:else if error}
-	<p class="p-6 text-center text-red-600 dark:text-red-400">{error}</p>
-{:else}
-	<Table
-		data={results}
-		{columns}
-		empty={labels.noResults}
-		{onRowClick}
-		getRowKey={(row) => `${row.contenderId}-${row.teamNumber}`}
-		density={density ?? densityForRows(results.length)}
-		phoneDensity="micro"
-	/>
-{/if}
+<Table
+	data={results}
+	{columns}
+	loading={loading ? labels.loadingResults : undefined}
+	{error}
+	empty={labels.noResults}
+	{onRowClick}
+	getRowKey={(row) => `${row.contenderId}-${row.teamNumber}`}
+	density={density ?? densityForRows(results.length)}
+	phoneDensity="micro"
+/>

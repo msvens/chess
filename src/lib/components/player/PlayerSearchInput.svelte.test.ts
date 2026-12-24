@@ -36,7 +36,7 @@ function setup(over: Record<string, unknown> = {}) {
 }
 
 const type = async (user: ReturnType<typeof userEvent.setup>, text: string) =>
-	user.type(screen.getByRole('textbox'), text);
+	user.type(screen.getByRole('combobox'), text);
 
 const clickSearch = async (user: ReturnType<typeof userEvent.setup>) =>
 	user.click(screen.getByRole('button', { name: 'Sök' }));
@@ -103,7 +103,7 @@ describe('running a search', () => {
 		await clickSearch(user);
 
 		expect(await screen.findByText(/Magnus Carlsen/)).toBeInTheDocument();
-		expect(screen.getByText('(Offerspill)')).toBeInTheDocument();
+		expect(screen.getByText('Offerspill')).toBeInTheDocument();
 		expect(screen.getByText(/Anna Carlsen/)).toBeInTheDocument();
 	});
 
@@ -112,10 +112,10 @@ describe('running a search', () => {
 		const { onSelect, user } = setup();
 		await type(user, 'Carlsen');
 		await clickSearch(user);
-		await user.click(await screen.findByRole('button', { name: /Magnus Carlsen/ }));
+		await user.click(await screen.findByRole('option', { name: /Magnus Carlsen/ }));
 
 		expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: 1 }));
-		expect(screen.getByRole('textbox')).toHaveValue('Magnus Carlsen');
+		expect(screen.getByRole('combobox')).toHaveValue('Magnus Carlsen');
 	});
 
 	it('says so when nobody matches', async () => {
