@@ -105,18 +105,14 @@
 	);
 </script>
 
-{#if loading}
-	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{labels.loadingRegistrations}</p>
-{:else if error}
-	<p class="p-6 text-center text-red-600 dark:text-red-400">{error}</p>
-{:else}
-	<Table
-		data={seeded}
-		{columns}
-		empty={labels.noRegistrations}
-		{onRowClick}
-		getRowKey={(row) => idOf(row) ?? `row-${seeded.indexOf(row)}`}
-		density={density ?? densityForRows(seeded.length)}
-		{phoneDensity}
-	/>
-{/if}
+<Table
+	data={seeded}
+	{columns}
+	loading={loading ? labels.loadingRegistrations : undefined}
+	{error}
+	empty={labels.noRegistrations}
+	{onRowClick}
+	getRowKey={(row, index) => idOf(row) ?? `row-${index}`}
+	density={density ?? densityForRows(seeded.length)}
+	{phoneDensity}
+/>

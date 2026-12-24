@@ -15,10 +15,12 @@
 		currentPath: string;
 		centerItems?: NavItem[];
 		rightItems?: NavItem[];
-		/** The theme and language buttons, at the far right on every width. */
+		/** The theme and language buttons, before "More" on wide screens and the menu on phones. */
 		actions?: NavIconAction[];
 		/** Accessible name of the phone menu's button. */
 		menuLabel: string;
+		/** Accessible name of the bar itself. */
+		label: string;
 	}
 
 	let {
@@ -27,7 +29,8 @@
 		centerItems = [],
 		rightItems = [],
 		actions = [],
-		menuLabel
+		menuLabel,
+		label
 	}: NavbarProps = $props();
 </script>
 
@@ -67,5 +70,6 @@
 	endItems={rightItems}
 	leadingActions={actionButtons}
 	{menuLabel}
+	aria-label={label}
 	dense
 />

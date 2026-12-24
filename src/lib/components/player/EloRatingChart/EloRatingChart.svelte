@@ -25,7 +25,7 @@
 	 */
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { DatePicker, type DatePickerLabels } from '@msvens/mellow-ui';
+	import { DatePicker, type DatePickerLabels, Notice } from '@msvens/mellow-ui';
 	import { decimateRatingData, getPlayerRatingHistory, type RatingDataPoint } from '$lib/api';
 	import { monotonePath, type Point } from './curve';
 	import { labelIndices, linearScale, nearestIndex, pointScale, tooltipX, tooltipY } from './scale';
@@ -355,9 +355,9 @@
 		{loadingLabel}
 	</div>
 {:else if failed}
-	<div class="py-3 text-sm text-red-500 dark:text-red-400">{errorLabel}</div>
+	<Notice variant="line" tone="error" align="start" class="py-3 text-sm">{errorLabel}</Notice>
 {:else if data.length === 0}
-	<div class="py-3 text-sm text-gray-500 dark:text-gray-400">{emptyLabel}</div>
+	<Notice variant="line" align="start" class="py-3 text-sm">{emptyLabel}</Notice>
 {:else}
 	<div
 		class="relative"

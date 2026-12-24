@@ -14,7 +14,7 @@
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import { Link, Select } from '@msvens/mellow-ui';
+	import { Link, Notice, Select, Tabs } from '@msvens/mellow-ui';
 	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import JgpStandingsTable from './JgpStandingsTable.svelte';
 	import JgpTournamentLegend from './JgpTournamentLegend.svelte';
@@ -92,24 +92,7 @@
 		if (range) return short ? `${year(range[1])}–${year(range[2])}` : label;
 		return /^\d{4}$/.test(label) ? year(label) : label;
 	}
-
-	const tabClasses = {
-		selected: 'border-b-2 border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400',
-		idle: 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'
-	} as const;
 </script>
-
-{#snippet tab(label: string, selected: boolean, select: () => void)}
-	<button
-		type="button"
-		onclick={select}
-		class="pb-2 text-sm font-medium transition-colors {selected
-			? tabClasses.selected
-			: tabClasses.idle}"
-	>
-		{label}
-	</button>
-{/snippet}
 
 <PageTitle title={t.title} subtitleSnippet={subtitle} />
 
@@ -118,18 +101,20 @@
 	<Link href={OFFICIAL_JGP_URL}>{t.officialPageLink}</Link>
 {/snippet}
 
-<div class="mb-4 flex gap-4 border-b border-gray-200 dark:border-gray-700">
-	{#each JGP_DIVISIONS as candidate (candidate)}
-		{@render tab(t.tabs[candidate], division === candidate, () => selectDivision(candidate))}
-	{/each}
-</div>
+<Tabs
+	items={JGP_DIVISIONS.map((candidate) => ({ value: candidate, label: t.tabs[candidate] }))}
+	value={division}
+	onchange={selectDivision}
+	label={t.tabsLabel}
+	class="mb-4"
+/>
 
 {#if standings.loading}
-	<p class="py-8 text-gray-600 dark:text-gray-400">{t.loading}</p>
+	<Notice variant="line" align="start">{t.loading}</Notice>
 {:else if standings.error}
-	<p class="py-8 text-red-600 dark:text-red-400">{t.error}: {standings.error}</p>
+	<Notice variant="line" tone="error" align="start">{t.error}: {standings.error}</Notice>
 {:else if !active || active.rows.length === 0}
-	<p class="py-8 text-gray-600 dark:text-gray-400">{t.noData}</p>
+	<Notice variant="line" align="start">{t.noData}</Notice>
 {:else}
 	<div class="mb-8">
 		<JgpTournamentLegend tournaments={standings.tournaments} />
@@ -140,15 +125,17 @@
 	</div>
 
 	{#if tables && tables.length > 1}
-		<div class="mb-4 flex flex-wrap gap-x-4 gap-y-1 border-b border-gray-200 dark:border-gray-700">
-			{#each tables as table (table.label)}
-				{@render tab(
-					ageLabel(table.label, phone.current),
-					active.label === table.label,
-					() => (selectedAge = table.label)
-				)}
-			{/each}
-		</div>
+		<Tabs
+			items={tables.map((table) => ({
+				value: table.label,
+				label: ageLabel(table.label, phone.current)
+			}))}
+			value={active.label}
+			onchange={(age) => (selectedAge = age)}
+			label={t.ageTabsLabel}
+			compact
+			class="mb-4"
+		/>
 	{/if}
 
 	<div class="mb-2 flex justify-end">

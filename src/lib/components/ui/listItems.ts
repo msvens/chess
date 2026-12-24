@@ -36,12 +36,15 @@ export function groupRuns<T extends SelectableListItem>(items: readonly T[]): Li
 	return runs;
 }
 
-/**
- * The same items as options for mellow-ui's `Select`. `tooltip` has no
- * counterpart there and is dropped.
- */
+/** The same items as options for mellow-ui's `Select`; `tooltip` becomes the option's `title`. */
 export function toSelectOptions(
 	items: readonly SelectableListItem[]
 ): SelectOption<string | number>[] {
-	return items.map(({ id, label, subtitle, group }) => ({ value: id, label, subtitle, group }));
+	return items.map(({ id, label, subtitle, group, tooltip }) => ({
+		value: id,
+		label,
+		subtitle,
+		group,
+		title: tooltip
+	}));
 }

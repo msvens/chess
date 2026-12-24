@@ -175,7 +175,7 @@
 	{:else if teamInfo}
 		<div class="mb-4">
 			<div class="mb-1 text-sm text-gray-500 dark:text-gray-400">
-				<Link href={standingsUrl} color="fg" underline="hover">
+				<Link href={standingsUrl} color="inherit" underline="hover">
 					{results.tournament?.name ?? ''}
 				</Link>
 			</div>

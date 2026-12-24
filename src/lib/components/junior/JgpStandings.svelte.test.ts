@@ -50,7 +50,7 @@ function setup() {
 	return userEvent.setup();
 }
 
-const tab = (name: string) => screen.getByRole('button', { name });
+const tab = (name: string) => screen.getByRole('tab', { name });
 
 describe('JgpStandings', () => {
 	beforeEach(() => {
@@ -147,7 +147,9 @@ describe('JgpStandings', () => {
 	describe('age-class tabs', () => {
 		const classes = ['2006-2009', '2013', '2018 onward'];
 		const tabLabels = () =>
-			screen.getAllByRole('button').map((button) => button.textContent?.trim());
+			within(screen.getByRole('tablist', { name: 'Åldersklasser' }))
+				.getAllByRole('tab')
+				.map((tab) => tab.textContent?.trim());
 
 		/** Makes the phone query match, as on a phone. */
 		function asPhone() {
@@ -183,10 +185,9 @@ describe('JgpStandings', () => {
 		respond([table('')]);
 		setup();
 		await screen.findByRole('link', { name: 'Anna Svensson' });
-		// Only the two division tabs, beside the Elo / birth-year switch.
-		const switcher = screen.getByRole('group', { name: 'Visa Elo eller födelseår' });
-		const tabs = screen.getAllByRole('button').filter((button) => !switcher.contains(button));
-		expect(tabs).toHaveLength(2);
+		// Only the two division tabs.
+		expect(screen.getAllByRole('tab')).toHaveLength(2);
+		expect(screen.queryByRole('tablist', { name: 'Åldersklasser' })).toBeNull();
 	});
 
 	it('shows the tournament key, named by SSF', async () => {

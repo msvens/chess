@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Tabs } from '@msvens/mellow-ui';
 	/**
 	 * Upcoming tournaments, in three views. Ports `app/calendar/page.tsx`.
 	 *
@@ -166,19 +167,16 @@
 		/>
 	</div>
 
-	<div class="mb-4 flex border-b border-gray-200 dark:border-gray-700">
-		{#each ['calendar', 'list', 'map'] as const as name (name)}
-			<button
-				type="button"
-				onclick={() => selectTab(name)}
-				class="px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors {tab === name
-					? 'border-b-2 border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
-					: 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'}"
-			>
-				{cal.tabs[name]}
-			</button>
-		{/each}
-	</div>
+	<Tabs
+		items={(['calendar', 'list', 'map'] as const).map((name) => ({
+			value: name,
+			label: cal.tabs[name]
+		}))}
+		value={tab}
+		onchange={selectTab}
+		label={cal.tabsLabel}
+		class="mb-4"
+	/>
 
 	{#if tab === 'list'}
 		<TournamentList tournaments={visible} {loading} {error} />

@@ -8,7 +8,7 @@
 	 * With no endpoint it shows a placeholder rather than a form that could only
 	 * fail.
 	 */
-	import { Button, TextField } from '@msvens/mellow-ui';
+	import { Button, Notice, TextField } from '@msvens/mellow-ui';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 
@@ -73,17 +73,14 @@
 			label={t.form.message}
 			required
 			rows={6}
+			resize="none"
 			bind:value={message}
 			placeholder={t.form.messagePlaceholder}
 			disabled={status === 'sending'}
 		/>
 
 		{#if status === 'error'}
-			<div
-				class="rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-800 dark:bg-red-900/20"
-			>
-				<p class="text-sm text-red-800 dark:text-red-200">{t.form.error}</p>
-			</div>
+			<Notice tone="error" live>{t.form.error}</Notice>
 		{/if}
 
 		<Button type="submit" color="primary" disabled={status === 'sending'} class="w-full sm:w-auto">

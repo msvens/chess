@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Tabs } from '@msvens/mellow-ui';
 	/**
 	 * The tabs under a player's profile: their individual events, their team
 	 * events, everyone they have played, and — once an opponent is picked — the
@@ -76,20 +77,13 @@
 </script>
 
 <div>
-	<div class="mb-4 flex border-b border-gray-200 dark:border-gray-700">
-		{#each tabs as tab (tab.id)}
-			<button
-				type="button"
-				onclick={() => selectTab(tab.id)}
-				class="px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors {selected ===
-				tab.id
-					? 'border-b-2 border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
-					: 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'}"
-			>
-				{tab.label}
-			</button>
-		{/each}
-	</div>
+	<Tabs
+		items={tabs.map((tab) => ({ value: tab.id, label: tab.label }))}
+		value={selected}
+		onchange={selectTab}
+		label={t.tabsLabel}
+		class="mb-4"
+	/>
 
 	{#if selected === 'individual'}
 		{@render tournamentTab(profile.individualTournaments)}

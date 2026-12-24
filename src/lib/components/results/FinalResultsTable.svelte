@@ -123,8 +123,7 @@
 			align: 'center',
 			noWrap: true,
 			// Games played is derivable from won/draw/lost, so it is the first to go.
-			headerClass: 'hidden sm:table-cell',
-			cellClass: 'hidden sm:table-cell'
+			hideBelow: 'sm'
 		},
 		{
 			id: 'won',
@@ -174,18 +173,14 @@
 	);
 </script>
 
-{#if loading}
-	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{labels.loadingResults}</p>
-{:else if error}
-	<p class="p-6 text-center text-red-600 dark:text-red-400">{error}</p>
-{:else}
-	<Table
-		data={results}
-		{columns}
-		empty={labels.noResults}
-		{onRowClick}
-		getRowKey={(row) => idOf(row) ?? `row-${results.indexOf(row)}`}
-		density={density ?? densityForRows(results.length)}
-		{phoneDensity}
-	/>
-{/if}
+<Table
+	data={results}
+	{columns}
+	loading={loading ? labels.loadingResults : undefined}
+	{error}
+	empty={labels.noResults}
+	{onRowClick}
+	getRowKey={(row, index) => idOf(row) ?? `row-${index}`}
+	density={density ?? densityForRows(results.length)}
+	{phoneDensity}
+/>

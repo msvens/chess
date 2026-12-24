@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Notice } from '@msvens/mellow-ui';
 	/**
 	 * What is on today: the calendar's day list, for today. `/today` is a
 	 * shortcut to that day, so it shows the same rows: the tournament as a
@@ -23,11 +24,9 @@
 </script>
 
 {#if loading}
-	<p class="py-8 text-center text-gray-600 dark:text-gray-400">
-		{translation.common.states.loading}
-	</p>
+	<Notice variant="line">{translation.common.states.loading}</Notice>
 {:else if error}
-	<p class="py-8 text-center text-gray-600 dark:text-gray-400">{error}</p>
+	<Notice variant="line">{error}</Notice>
 {:else}
 	<DayView entries={tournaments} emptyText={translation.pages.today.empty} />
 {/if}

@@ -8,7 +8,7 @@
 	 * event has no team-standings endpoint at all, and a loose-team event's rows
 	 * come back without club names. The copy differs; the shape does not.
 	 */
-	import { Link } from '@msvens/mellow-ui';
+	import { Link, Notice } from '@msvens/mellow-ui';
 	interface ExternalResultsNoticeProps {
 		prefix: string;
 		linkLabel: string;
@@ -23,11 +23,7 @@
 	let spacedSuffix = $derived(/^[.,]/.test(suffix) ? suffix : ` ${suffix}`);
 </script>
 
-<div
-	class="mb-6 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-900/20"
->
-	<p class="text-sm text-gray-700 dark:text-gray-300">
-		{prefix}
-		<Link href={url} underline="always">{linkLabel}</Link>{spacedSuffix}
-	</p>
-</div>
+<Notice class="mb-6">
+	{prefix}
+	<Link href={url} underline="always">{linkLabel}</Link>{spacedSuffix}
+</Notice>

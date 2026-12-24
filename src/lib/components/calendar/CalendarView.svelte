@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Notice } from '@msvens/mellow-ui';
 	/**
 	 * The Calendar tab: a month, a week or a day, and the means to move between
 	 * them. Ports `components/calendar/CalendarView.tsx`.
@@ -174,11 +175,9 @@
 	/>
 
 	{#if loading}
-		<div class="py-12 text-center text-gray-500 dark:text-gray-400">
-			{cal.tournamentList.loading}
-		</div>
+		<Notice variant="line" class="py-12">{cal.tournamentList.loading}</Notice>
 	{:else if error}
-		<div class="py-12 text-center text-red-600 dark:text-red-400">{error}</div>
+		<Notice variant="line" tone="error" class="py-12">{error}</Notice>
 	{:else if agenda && dayEntries}
 		<AgendaPicker
 			rows={pickerRows}

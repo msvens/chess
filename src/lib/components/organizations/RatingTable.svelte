@@ -81,20 +81,16 @@
 	]);
 </script>
 
-{#if loading}
-	<p class="p-6 text-center text-gray-600 dark:text-gray-400">{labels.loading}</p>
-{:else if error}
-	<p class="p-6 text-center text-red-600 dark:text-red-400">{error}</p>
-{:else}
-	<Table
-		data={ranked}
-		{columns}
-		empty={labels.noPlayers}
-		onRowClick={(player) => player.id && goto(`/players/${player.id}`)}
-		getRowKey={(player) => player.id ?? `row-${ranked.indexOf(player)}`}
-		pageSize={50}
-		{pageLabels}
-		density="compact"
-		phoneDensity="micro"
-	/>
-{/if}
+<Table
+	data={ranked}
+	{columns}
+	loading={loading ? labels.loading : undefined}
+	{error}
+	empty={labels.noPlayers}
+	onRowClick={(player) => player.id && goto(`/players/${player.id}`)}
+	getRowKey={(player, index) => player.id ?? `row-${index}`}
+	pageSize={50}
+	{pageLabels}
+	density="compact"
+	phoneDensity="micro"
+/>

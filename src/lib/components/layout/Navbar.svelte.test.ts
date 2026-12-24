@@ -19,12 +19,18 @@ function renderNavbar(overrides: Partial<Parameters<typeof Navbar>[1]> = {}) {
 			rightItems: rightItems('sv'),
 			actions: iconActions('sv', 'dark', vi.fn(), vi.fn()),
 			menuLabel: 'Meny',
+			label: 'Huvudnavigering',
 			...overrides
 		}
 	});
 }
 
 describe('Navbar', () => {
+	it('names the bar', () => {
+		renderNavbar();
+		expect(screen.getByRole('navigation', { name: 'Huvudnavigering' })).toBeInTheDocument();
+	});
+
 	afterEach(() => theme.set('dark'));
 
 	it('links the brand home, named by its two stacked lines', () => {

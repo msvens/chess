@@ -6,7 +6,7 @@
 	 */
 	import { onMount } from 'svelte';
 	import type { ClubDTO } from '$lib/api';
-	import { Link } from '@msvens/mellow-ui';
+	import { Link, Notice } from '@msvens/mellow-ui';
 	import { resolveClubLocation } from '$lib/geo/geocodeLoader';
 	import { cityGeocodes, clubGeocodes } from '$lib/geo/geocodes.svelte';
 	import { language } from '$lib/stores/language.svelte';
@@ -47,11 +47,7 @@
 </script>
 
 {#if message}
-	<div
-		class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-900/20 dark:text-red-300"
-	>
-		{message}
-	</div>
+	<Notice tone="error">{message}</Notice>
 {:else if busy}
 	<div
 		class="flex h-[70vh] min-h-[420px] w-full items-center justify-center rounded-lg border border-gray-200 text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400"

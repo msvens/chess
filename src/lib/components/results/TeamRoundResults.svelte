@@ -8,9 +8,8 @@
 	 * time, when it is opened.
 	 */
 	import { untrack } from 'svelte';
-	import { ChevronDown, Icon } from 'svelte-hero-icons';
 	import RoundTabs from './RoundTabs.svelte';
-	import { Link, Table } from '@msvens/mellow-ui';
+	import { Collapsible, Link, Table } from '@msvens/mellow-ui';
 	import type { TableColumn } from '@msvens/mellow-ui';
 	import { getOpponentKind, normalizeEloLookupDate, type TournamentRoundResultDto } from '$lib/api';
 	import {
@@ -131,10 +130,6 @@
 		untrack(() => fetchPlayersByDate(requests));
 	});
 
-	function toggle(key: string) {
-		expandedKey = expandedKey === key ? null : key;
-	}
-
 	function selectRound(round: number) {
 		selectedRound = round;
 		// The open match belongs to the round being left.
@@ -232,54 +227,37 @@
 		<div class="p-4 md:p-6">
 			<div class="space-y-2">
 				{#each matches as match (match.key)}
-					{@const open = expandedKey === match.key}
-					<div class="overflow-hidden">
-						<button
-							type="button"
-							onclick={() => toggle(match.key)}
-							aria-expanded={open}
-							class="w-full rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-gray-50 dark:hover:bg-gray-800"
+					<Collapsible
+						open={expandedKey === match.key}
+						ontoggle={(open) => (expandedKey = open ? match.key : null)}
+					>
+						{#snippet summary()}
+							<span class="flex-1">
+								<span class="font-medium text-gray-900 dark:text-gray-200">
+									{teamLabel(match.homeId, match.homeTeamNumber)}
+								</span>
+								<span class="mx-2 text-gray-500 dark:text-gray-400">-</span>
+								<span class="font-medium text-gray-900 dark:text-gray-200">
+									{teamLabel(match.awayId, match.awayTeamNumber)}
+								</span>
+							</span>
+							<span class="ml-4 font-medium text-gray-900 dark:text-gray-200">
+								{formatTeamMatchScore(match, resultLabels)}
+							</span>
+						{/snippet}
+						<div
+							class="border-t border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/50"
 						>
-							<div class="flex items-center justify-between">
-								<div class="flex-1">
-									<span class="font-medium text-gray-900 dark:text-gray-200">
-										{teamLabel(match.homeId, match.homeTeamNumber)}
-									</span>
-									<span class="mx-2 text-gray-500 dark:text-gray-400">-</span>
-									<span class="font-medium text-gray-900 dark:text-gray-200">
-										{teamLabel(match.awayId, match.awayTeamNumber)}
-									</span>
-								</div>
-								<div class="ml-4 flex items-center gap-2">
-									<span class="font-medium text-gray-900 dark:text-gray-200">
-										{formatTeamMatchScore(match, resultLabels)}
-									</span>
-									<Icon
-										src={ChevronDown}
-										class="h-4 w-4 text-gray-400 transition-transform {open ? 'rotate-180' : ''}"
-										aria-hidden="true"
-									/>
-								</div>
-							</div>
-						</button>
-
-						{#if open}
-							<div
-								class="border-t border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/50"
-							>
-								<div class="p-4">
-									<Table
-										data={expandedBoards}
-										columns={boardColumns}
-										getRowKey={(game) => `${game.boardNumber}-${expandedBoards.indexOf(game)}`}
-										empty={tr.roundByRound.noResults}
-										density="compact"
-										phoneDensity="micro"
-									/>
-								</div>
-							</div>
-						{/if}
-					</div>
+							<Table
+								data={expandedBoards}
+								columns={boardColumns}
+								getRowKey={(game, index) => `${game.boardNumber}-${index}`}
+								empty={tr.roundByRound.noResults}
+								density="compact"
+								phoneDensity="micro"
+							/>
+						</div>
+					</Collapsible>
 				{/each}
 			</div>
 		</div>

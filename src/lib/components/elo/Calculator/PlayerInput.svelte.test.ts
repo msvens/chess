@@ -76,7 +76,7 @@ function setup(over: Partial<PlayerSelection> = {}, props: Record<string, unknow
 }
 
 const modeTab = (name: string) =>
-	within(screen.getByRole('group', { name: 'Inmatningsläge' })).getByRole('button', { name });
+	within(screen.getByRole('radiogroup', { name: 'Inmatningsläge' })).getByRole('radio', { name });
 
 /** A promise the test resolves by hand, to order a response after a user action. */
 function deferred<T>() {
@@ -154,6 +154,9 @@ describe('PlayerInput', () => {
 		// mode — in the Next app a FIDE junior's birth year survived into manual
 		// input and gave a typed rating K=40.
 		const { onChange, user } = setup({ lookedUp }, { eloType: 'rapid' });
+		// A looked-up player comes from a lookup mode; the input opens in manual,
+		// and choosing the mode already chosen is no change.
+		await user.click(modeTab('SSF-Id'));
 		await user.click(modeTab('Manuell'));
 		expect(onChange).toHaveBeenLastCalledWith({ manualRating: '1900', lookedUp: null });
 	});
@@ -168,8 +171,8 @@ describe('PlayerInput', () => {
 		searchPlayers.mockResolvedValue({ status: 200, data: [carlsen] });
 		const { onChange, user } = setup();
 		await user.click(modeTab('FIDE-sök'));
-		await user.type(screen.getByRole('textbox'), 'Carlsen{Enter}');
-		await user.click(await screen.findByRole('button', { name: /Carlsen, Magnus/ }));
+		await user.type(screen.getByRole('combobox'), 'Carlsen{Enter}');
+		await user.click(await screen.findByRole('option', { name: /Carlsen, Magnus/ }));
 
 		expect(onChange).toHaveBeenLastCalledWith({ manualRating: '', lookedUp: carlsenLookedUp });
 		expect(fideGetPlayer).not.toHaveBeenCalled();
@@ -199,15 +202,12 @@ describe('PlayerInput', () => {
 	it('switches between the four lists', async () => {
 		const { user } = setup();
 		await user.click(modeTab('Toppspelare'));
-		const lists = within(screen.getByRole('group', { name: 'Topplista' }));
-		expect(lists.getAllByRole('button').map((b) => b.textContent?.trim())).toEqual([
-			'Öppen',
-			'Damer',
-			'Juniorer',
-			'Flickor'
-		]);
+		const lists = within(screen.getByRole('radiogroup', { name: 'Topplista' }));
+		expect(
+			lists.getAllByRole('radio').map((radio) => radio.closest('label')?.textContent?.trim())
+		).toEqual(['Öppen', 'Damer', 'Juniorer', 'Flickor']);
 
-		await user.click(lists.getByRole('button', { name: 'Flickor' }));
+		await user.click(lists.getByRole('radio', { name: 'Flickor' }));
 		expect(loadTopList).toHaveBeenLastCalledWith('girls', 'standard');
 	});
 
@@ -217,7 +217,7 @@ describe('PlayerInput', () => {
 		const { user } = setup();
 		await user.click(modeTab('Toppspelare'));
 		await user.click(
-			within(screen.getByRole('group', { name: 'Topplista' })).getByRole('button', {
+			within(screen.getByRole('radiogroup', { name: 'Topplista' })).getByRole('radio', {
 				name: 'Damer'
 			})
 		);

@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** District detail: contact info, a district switcher, and its rating list. */
-	import { Link } from '@msvens/mellow-ui';
+	import { Link, Notice } from '@msvens/mellow-ui';
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
@@ -30,7 +30,7 @@
 />
 
 {#if organizations.loading}
-	<div class="text-center text-gray-600 dark:text-gray-400">{org.loading}</div>
+	<Notice variant="line" class="py-0">{org.loading}</Notice>
 {:else if !district}
 	<NotFound
 		title={org.districtNotFound}

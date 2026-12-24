@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Notice } from '@msvens/mellow-ui';
 	/**
 	 * The print view for a tournament group: a toolbar on screen, A4 sheets below.
 	 * Ports `app/print/[tournamentId]/[groupId]/page.tsx`.
@@ -97,7 +98,7 @@
 
 <div class="px-4 pt-20 pb-10 print:p-0">
 	{#if loading}
-		<div class="text-center text-gray-600 dark:text-gray-400">{t.loading}</div>
+		<Notice variant="line" class="py-0">{t.loading}</Notice>
 	{:else if notFound || groupMissing}
 		<!-- No PageLayout on this route, so the width is capped here. -->
 		<div class="mx-auto max-w-3xl">
@@ -108,7 +109,7 @@
 			{/if}
 		</div>
 	{:else if failed}
-		<div class="text-center text-red-600 dark:text-red-400">{t.error}</div>
+		<Notice variant="line" tone="error" class="py-0">{t.error}</Notice>
 	{:else if data && nav}
 		<PrintToolbar
 			{rounds}

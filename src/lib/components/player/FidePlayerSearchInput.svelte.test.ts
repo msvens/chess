@@ -42,7 +42,7 @@ function setup(over: Record<string, unknown> = {}) {
 }
 
 const type = async (user: ReturnType<typeof userEvent.setup>, text: string) =>
-	user.type(screen.getByRole('textbox'), text);
+	user.type(screen.getByRole('combobox'), text);
 
 const clickSearch = async (user: ReturnType<typeof userEvent.setup>) =>
 	user.click(screen.getByRole('button', { name: 'Sök' }));
@@ -84,10 +84,10 @@ describe('FidePlayerSearchInput', () => {
 		await clickSearch(user);
 
 		expect(await screen.findByText(/GM Carlsen, Magnus/)).toBeInTheDocument();
-		expect(screen.getByText('(NOR • 2830)')).toBeInTheDocument();
+		expect(screen.getByText('NOR • 2830')).toBeInTheDocument();
 		// An unrated hit shows the country alone.
 		expect(screen.getByText(/WIM Carlsen, Anna/)).toBeInTheDocument();
-		expect(screen.getByText('(NOR)')).toBeInTheDocument();
+		expect(screen.getByText('NOR')).toBeInTheDocument();
 	});
 
 	it('hands the chosen player back and fills the field with their titled name', async () => {
@@ -95,10 +95,10 @@ describe('FidePlayerSearchInput', () => {
 		const { onSelect, user } = setup();
 		await type(user, 'Carlsen');
 		await clickSearch(user);
-		await user.click(await screen.findByRole('button', { name: /Carlsen, Magnus/ }));
+		await user.click(await screen.findByRole('option', { name: /Carlsen, Magnus/ }));
 
 		expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ fideId: 1 }));
-		expect(screen.getByRole('textbox')).toHaveValue('GM Carlsen, Magnus');
+		expect(screen.getByRole('combobox')).toHaveValue('GM Carlsen, Magnus');
 		expect(screen.queryByRole('button', { name: /Carlsen, Magnus/ })).toBeNull();
 	});
 

@@ -22,6 +22,8 @@ export interface Translations {
 		lightMode: string;
 		/** Accessible name of the phone menu's button. */
 		menu: string;
+		/** Accessible name of the site bar. */
+		label: string;
 	};
 	footer: {
 		projectInfo: {
@@ -279,6 +281,8 @@ export interface Translations {
 				calendar: string;
 				map: string;
 			};
+			/** Accessible name of the tab strip. */
+			tabsLabel: string;
 			views: {
 				day: string;
 				week: string;
@@ -455,6 +459,8 @@ export interface Translations {
 				team: string;
 				opponents: string;
 			};
+			/** Accessible name of the tab strip. */
+			tabsLabel: string;
 			/** Shared by the Opponents tab (per game) and the tournament tabs (per group). */
 			timeControl: {
 				label: string;
@@ -565,6 +571,8 @@ export interface Translations {
 				result: string;
 				noResults: string;
 				round: string;
+				/** Accessible name of the strip of round tabs. */
+				rounds: string;
 				/** Shown when a round has no games involving the filtered players. */
 				noFilteredResults: string;
 			};
@@ -780,6 +788,10 @@ export interface Translations {
 				open: string;
 				girls: string;
 			};
+			/** Accessible name of the tab strip. */
+			tabsLabel: string;
+			/** Accessible name of the strip of age classes. */
+			ageTabsLabel: string;
 			loading: string;
 			error: string;
 			noData: string;
@@ -899,6 +911,8 @@ export interface Translations {
 				districts: string;
 				ssf: string;
 			};
+			/** Accessible name of the tab strip. */
+			tabsLabel: string;
 			map: {
 				loading: string;
 				empty: string;
@@ -939,7 +953,8 @@ const translations: Record<Language, Translations> = {
 			more: 'More',
 			darkMode: 'Dark Mode',
 			lightMode: 'Light Mode',
-			menu: 'Menu'
+			menu: 'Menu',
+			label: 'Main navigation'
 		},
 		footer: {
 			projectInfo: {
@@ -1179,6 +1194,7 @@ const translations: Record<Language, Translations> = {
 					calendar: 'Calendar',
 					map: 'Map'
 				},
+				tabsLabel: 'Views',
 				views: {
 					day: 'Day',
 					week: 'Week',
@@ -1341,6 +1357,7 @@ const translations: Record<Language, Translations> = {
 					team: 'Team',
 					opponents: 'Opponents'
 				},
+				tabsLabel: 'Player history',
 				timeControl: {
 					label: 'Game Type',
 					all: 'All',
@@ -1452,6 +1469,7 @@ const translations: Record<Language, Translations> = {
 					result: 'Result',
 					noResults: 'No round results available for this group',
 					round: 'Round',
+					rounds: 'Rounds',
 					noFilteredResults: 'No games with the selected players in this round'
 				},
 				standingsPlayback: {
@@ -1648,6 +1666,8 @@ const translations: Record<Language, Translations> = {
 					open: 'Open',
 					girls: 'Girls'
 				},
+				tabsLabel: 'Standings',
+				ageTabsLabel: 'Age classes',
 				loading: 'Loading standings…',
 				error: 'Could not load standings',
 				noData: 'No standings available for this season.',
@@ -1759,6 +1779,7 @@ const translations: Record<Language, Translations> = {
 					districts: 'Districts',
 					ssf: 'SSF Ranking'
 				},
+				tabsLabel: 'Sections',
 				map: {
 					loading: 'Loading map…',
 					empty: 'No clubs to show on the map.',
@@ -1797,7 +1818,8 @@ const translations: Record<Language, Translations> = {
 			more: 'Mer',
 			darkMode: 'Mörkt Läge',
 			lightMode: 'Ljust Läge',
-			menu: 'Meny'
+			menu: 'Meny',
+			label: 'Huvudnavigering'
 		},
 		footer: {
 			projectInfo: {
@@ -2038,6 +2060,7 @@ const translations: Record<Language, Translations> = {
 					calendar: 'Kalender',
 					map: 'Karta'
 				},
+				tabsLabel: 'Visningar',
 				views: {
 					day: 'Dag',
 					week: 'Vecka',
@@ -2200,6 +2223,7 @@ const translations: Record<Language, Translations> = {
 					team: 'Lag',
 					opponents: 'Motståndare'
 				},
+				tabsLabel: 'Spelarhistorik',
 				timeControl: {
 					label: 'Speltyp',
 					all: 'Alla',
@@ -2311,6 +2335,7 @@ const translations: Record<Language, Translations> = {
 					result: 'Resultat',
 					noResults: 'Inga rondresultat tillgängliga för denna grupp',
 					round: 'Rond',
+					rounds: 'Ronder',
 					noFilteredResults: 'Inga partier med de valda spelarna i denna rond'
 				},
 				standingsPlayback: {
@@ -2508,6 +2533,8 @@ const translations: Record<Language, Translations> = {
 					open: 'Öppen',
 					girls: 'Tjejer'
 				},
+				tabsLabel: 'Ställningar',
+				ageTabsLabel: 'Åldersklasser',
 				loading: 'Laddar ställning…',
 				error: 'Kunde inte ladda ställningen',
 				noData: 'Ingen ställning tillgänglig för den här säsongen.',
@@ -2619,6 +2646,7 @@ const translations: Record<Language, Translations> = {
 					districts: 'Distrikt',
 					ssf: 'SSF Ranking'
 				},
+				tabsLabel: 'Avdelningar',
 				map: {
 					loading: 'Laddar karta…',
 					empty: 'Inga klubbar att visa på kartan.',

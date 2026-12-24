@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
-	import { Link } from '@msvens/mellow-ui';
+	import { Link, Notice } from '@msvens/mellow-ui';
 	import TextDisplay from '$lib/components/ui/TextDisplay.svelte';
 	import InfoField from '$lib/components/organizations/InfoField.svelte';
 	import ClubRatingSection from '$lib/components/organizations/ClubRatingSection.svelte';
@@ -38,7 +38,7 @@
 
 <PageLayout maxWidth="4xl">
 	{#if organizations.loading}
-		<div class="text-center text-gray-600 dark:text-gray-400">{org.loading}</div>
+		<Notice variant="line" class="py-0">{org.loading}</Notice>
 	{:else if !club}
 		<NotFound
 			title={org.clubNotFound}

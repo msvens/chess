@@ -115,8 +115,7 @@
 			accessor: (row) => row.gamesPlayed || '-',
 			align: 'center',
 			noWrap: true,
-			headerClass: 'hidden sm:table-cell',
-			cellClass: 'hidden sm:table-cell'
+			hideBelow: 'sm'
 		},
 		{ id: 'won', header: labels.won, accessor: (row) => row.wins, align: 'center', noWrap: true },
 		{
@@ -164,7 +163,7 @@
 	{columns}
 	empty={labels.noResults}
 	{onRowClick}
-	getRowKey={(row) => row.contenderId ?? `row-${rows.indexOf(row)}`}
+	getRowKey={(row, index) => row.contenderId ?? `row-${index}`}
 	density={density ?? densityForRows(rows.length)}
 	{phoneDensity}
 />
