@@ -38,7 +38,7 @@
 				type="button"
 				{...props}
 				aria-label={cal.colors}
-				class="flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-gray-200 px-2 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 md:text-sm dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+				class="flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-line px-2 text-xs font-medium text-fg-muted transition-colors hover:bg-surface-hover md:text-sm"
 			>
 				<span aria-hidden="true" class="flex gap-0.5">
 					<span class="h-2 w-2 rounded-full bg-rose-500"></span>
@@ -50,7 +50,7 @@
 		{/snippet}
 		<ul class="flex flex-col gap-1.5">
 			{#each types as type (type)}
-				<li class="flex items-center gap-2 text-xs text-gray-700 md:text-sm dark:text-gray-300">
+				<li class="flex items-center gap-2 text-xs text-fg md:text-sm">
 					<span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 rounded-full {swatchClasses(type)}"
 					></span>
 					<span class="truncate">{typeLabel(type, typeLabels)}</span>

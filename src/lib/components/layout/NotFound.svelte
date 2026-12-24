@@ -32,12 +32,12 @@
 </svelte:head>
 
 <div class="text-center">
-	<div class="rounded-lg border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-dark-bg">
-		<h1 class="mb-4 text-2xl font-semibold text-gray-900 dark:text-gray-200">
+	<div class="rounded-lg border border-line bg-surface p-8">
+		<h1 class="mb-4 text-2xl font-semibold text-fg">
 			{title ?? t.title}
 		</h1>
 		{#if message !== undefined || title === undefined}
-			<p class="mb-6 text-lg text-gray-600 dark:text-gray-400">{message ?? t.message}</p>
+			<p class="mb-6 text-lg text-fg-muted">{message ?? t.message}</p>
 		{/if}
 		<Link {href}>{linkLabel ?? t.home}</Link>
 	</div>

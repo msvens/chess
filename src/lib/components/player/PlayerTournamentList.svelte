@@ -49,7 +49,7 @@
 
 {#if loading}
 	<div class="py-8 text-center">
-		<div class="text-gray-600 dark:text-gray-400">
+		<div class="text-fg-muted">
 			{progress && progress.total > 0
 				? t.loadingProgress
 						.replace('{done}', String(progress.done))
@@ -59,11 +59,11 @@
 	</div>
 {:else if failed}
 	<div class="py-8 text-center">
-		<div class="text-gray-600 dark:text-gray-400">{t.error}</div>
+		<div class="text-fg-muted">{t.error}</div>
 	</div>
 {:else if tournaments.length === 0}
 	<div class="py-8 text-center">
-		<div class="text-gray-600 dark:text-gray-400">{t.noTournaments}</div>
+		<div class="text-fg-muted">{t.noTournaments}</div>
 	</div>
 {:else}
 	<div class="text-xs">
@@ -71,17 +71,16 @@
 			<!-- Two links, not one: the name opens the group, the score opens this
 			     player's games in it. The highlight only ties the row together. -->
 			<div
-				class="px-3 py-1.5 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 {index <
-				tournaments.length - 1
-					? 'border-b border-gray-200 dark:border-gray-700'
+				class="px-3 py-1.5 transition-colors hover:bg-surface-hover {index < tournaments.length - 1
+					? 'border-b border-line'
 					: ''}"
 			>
 				<div class="flex items-start justify-between">
 					<div class="flex flex-1 flex-col gap-0">
-						<h3 class="text-xs font-medium text-gray-900 dark:text-gray-200">
+						<h3 class="text-xs font-medium text-fg">
 							<Link href={groupHref(row)} color="inherit">{row.tournament.name}</Link>
 						</h3>
-						<div class="flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-gray-600 dark:text-gray-400">
+						<div class="flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-fg-muted">
 							{#if row.groupLabel}<span>{row.groupLabel}</span>{/if}
 							<span>{formatApiDayRange(row.groupStartDate, row.groupEndDate, locale)}</span>
 							<!-- Desktop only: on a phone the city pushes many rows to a third line. -->
@@ -91,15 +90,15 @@
 					</div>
 					<div class="ml-4 flex-shrink-0 text-right">
 						{#if row.isUpcoming}
-							<span class="text-xs font-medium text-blue-600 dark:text-blue-400">
+							<span class="text-xs font-medium text-link">
 								{t.registered}
 							</span>
 						{:else}
 							<Link href={scoreHref(row)} color="inherit" class="block">
-								<div class="text-xs font-medium text-gray-900 dark:text-gray-200">
+								<div class="text-xs font-medium text-fg">
 									{t.points}: {row.totalPoints}
 								</div>
-								<div class="text-xs text-gray-600 dark:text-gray-400">
+								<div class="text-xs text-fg-muted">
 									{t.outcome}: {row.wins}/{row.draws}/{row.losses}
 								</div>
 							</Link>

@@ -7,9 +7,9 @@
 	import { Link } from '@msvens/mellow-ui';
 </script>
 
-<h1 class="mb-6 text-3xl font-light text-gray-900 dark:text-gray-200">Om msvens schack</h1>
+<h1 class="mb-6 text-3xl font-light text-fg">Om msvens schack</h1>
 
-<div class="space-y-4 text-gray-600 dark:text-gray-400">
+<div class="space-y-4 text-fg-muted">
 	<p>
 		msvens schack började som ett sidoprojekt av en engagerad schackförälder som ofta besöker
 		result.schack.se för att följa turneringar, hålla koll på schackstatistik och utforska all data
@@ -23,25 +23,23 @@
 
 	<ul class="ml-6 list-outside list-disc space-y-3">
 		<li>
-			<span class="font-medium text-gray-700 dark:text-gray-300">Mobilupplevelse.</span>
+			<span class="font-medium text-fg">Mobilupplevelse.</span>
 			result.schack.se byggdes inte för mobilens tidsålder, men under turneringar är telefonen ofta det
 			enda man har. msvens schack tar ett mobil-först-perspektiv.
 		</li>
 		<li>
-			<span class="font-medium text-gray-700 dark:text-gray-300">Flerspråkigt stöd.</span>
+			<span class="font-medium text-fg">Flerspråkigt stöd.</span>
 			Många schackspelare och föräldrar i Sverige har inte svenska som modersmål. Att göra sidan tvåspråkig
 			var en tydlig prioritet.
 		</li>
 		<li>
-			<span class="font-medium text-gray-700 dark:text-gray-300"
-				>Bättre filtrering och sökning.</span
-			>
+			<span class="font-medium text-fg">Bättre filtrering och sökning.</span>
 			Med hundratals turneringar som pågår samtidigt runt om i Sverige kan det vara svårt att hitta rätt.
 			Samma sak gäller inom turneringar — vissa har flera klasser och många grupper, vilket gör navigering
 			besvärlig.
 		</li>
 		<li>
-			<span class="font-medium text-gray-700 dark:text-gray-300">Datakompatibilitet.</span>
+			<span class="font-medium text-fg">Datakompatibilitet.</span>
 			Elo-prestationer, poäng och annan statistik ska matcha det som result.schack.se visar.
 		</li>
 	</ul>
@@ -59,7 +57,7 @@
 	</p>
 
 	<div class="pt-6">
-		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Vem står bakom?</h2>
+		<h2 class="mb-4 text-xl font-medium text-fg">Vem står bakom?</h2>
 		<p>
 			msvens schack byggs och underhålls av Martin Svensson. Du hittar mig på
 			<Link href="https://linkedin.com/in/msvens">LinkedIn</Link>.
@@ -67,7 +65,7 @@
 	</div>
 
 	<div class="pt-6">
-		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Teknik</h2>
+		<h2 class="mb-4 text-xl font-medium text-fg">Teknik</h2>
 		<p class="mb-3">Sidan är öppen källkod, liksom biblioteket den bygger på:</p>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
@@ -104,7 +102,7 @@
 	</div>
 
 	<div class="pt-6">
-		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Andra projekt</h2>
+		<h2 class="mb-4 text-xl font-medium text-fg">Andra projekt</h2>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
 				<Link href="https://www.mellowtech.org">Mellowtech Photos</Link> — min fotoblogg
@@ -124,7 +122,7 @@
 	</div>
 
 	<div class="pt-6">
-		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Länkar & Tack</h2>
+		<h2 class="mb-4 text-xl font-medium text-fg">Länkar & Tack</h2>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
 				<Link href="https://schack.se/">schack.se</Link> — Svenska Schackförbundets officiella webbplats

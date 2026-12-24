@@ -89,7 +89,7 @@
 			align: 'right',
 			sticky: 'right',
 			headerClass: 'tabular-nums',
-			cellClass: 'tabular-nums font-medium text-gray-900 dark:text-gray-200'
+			cellClass: 'tabular-nums font-medium text-fg'
 		}
 	]);
 </script>

@@ -32,7 +32,7 @@
 
 <a href="/results/{tournament.id}" class="block text-sm font-semibold">{tournament.name}</a>
 
-<dl class="mt-1 space-y-0.5 text-xs text-gray-600 dark:text-gray-400">
+<dl class="mt-1 space-y-0.5 text-xs text-fg-muted">
 	<div class="flex gap-1">
 		<dt class="shrink-0 font-medium">{labels.organizer}:</dt>
 		<dd>{organizerName}</dd>
@@ -56,7 +56,7 @@
 			{#if hasReversedDates(tournament)}
 				<!-- Shown as entered, and marked — as everywhere else the dates appear. -->
 				<span
-					class="text-amber-600 dark:text-amber-400"
+					class="text-warning-text"
 					title={labels.reversedDates}
 					aria-label={labels.reversedDates}>⚠</span
 				>

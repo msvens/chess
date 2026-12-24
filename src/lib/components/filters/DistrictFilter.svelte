@@ -38,7 +38,7 @@
 </script>
 
 {#if organizations.loading}
-	<div class="text-sm text-gray-600 dark:text-gray-400">{t.components.districtFilter.loading}</div>
+	<div class="text-sm text-fg-muted">{t.components.districtFilter.loading}</div>
 {:else}
 	<Select
 		options={toSelectOptions(items)}

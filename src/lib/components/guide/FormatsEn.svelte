@@ -8,10 +8,8 @@
 -->
 <div class="space-y-8">
 	<section>
-		<h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-gray-200">
-			Why Different Formats?
-		</h2>
-		<p class="leading-relaxed text-gray-700 dark:text-gray-300">
+		<h2 class="mb-3 text-xl font-semibold text-fg">Why Different Formats?</h2>
+		<p class="leading-relaxed text-fg">
 			Not all chess tournaments work the same way. The format determines how players are paired, how
 			many rounds are played, and how the final ranking is decided. The choice of format depends on
 			the number of participants, available time, and the purpose of the event. A small club
@@ -21,14 +19,12 @@
 	</section>
 
 	<section>
-		<h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-gray-200">Individual Formats</h2>
+		<h2 class="mb-3 text-xl font-semibold text-fg">Individual Formats</h2>
 
 		<div class="space-y-6">
 			<div>
-				<h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-gray-200">
-					Swiss System (Monrad)
-				</h3>
-				<p class="leading-relaxed text-gray-700 dark:text-gray-300">
+				<h3 class="mb-1 text-base font-semibold text-fg">Swiss System (Monrad)</h3>
+				<p class="leading-relaxed text-fg">
 					The most common format for open tournaments. Players are paired each round based on their
 					current score &mdash; winners play winners, losers play losers. Everyone plays all rounds
 					(typically 5&ndash;9), but you don&apos;t meet every opponent. This makes it efficient for
@@ -38,10 +34,8 @@
 			</div>
 
 			<div>
-				<h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-gray-200">
-					Round Robin (Berger)
-				</h3>
-				<p class="leading-relaxed text-gray-700 dark:text-gray-300">
+				<h3 class="mb-1 text-base font-semibold text-fg">Round Robin (Berger)</h3>
+				<p class="leading-relaxed text-fg">
 					Each player meets every other player exactly once, requiring n&minus;1 rounds for n
 					players. Considered the fairest format since there are no pairing luck factors, but only
 					practical for small groups of 6&ndash;12 players. Commonly used in club championships,
@@ -50,10 +44,8 @@
 			</div>
 
 			<div>
-				<h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-gray-200">
-					Double Round Robin
-				</h3>
-				<p class="leading-relaxed text-gray-700 dark:text-gray-300">
+				<h3 class="mb-1 text-base font-semibold text-fg">Double Round Robin</h3>
+				<p class="leading-relaxed text-fg">
 					Same as Round Robin, but each pair plays twice &mdash; once with white and once with
 					black. This eliminates the color advantage and gives a more reliable result. Used in
 					top-level events like the Candidates Tournament and World Championship matches. Requires
@@ -62,8 +54,8 @@
 			</div>
 
 			<div>
-				<h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-gray-200">Knockout</h3>
-				<p class="leading-relaxed text-gray-700 dark:text-gray-300">
+				<h3 class="mb-1 text-base font-semibold text-fg">Knockout</h3>
+				<p class="leading-relaxed text-fg">
 					Lose and you&apos;re out. Often played as two-game mini-matches with tiebreak games
 					(rapid, then blitz) if the match is drawn. Dramatic and decisive, but half the field is
 					eliminated after one round. Used in World Cup and knockout stages of major events.
@@ -73,8 +65,8 @@
 	</section>
 
 	<section>
-		<h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-gray-200">Team Formats</h2>
-		<p class="leading-relaxed text-gray-700 dark:text-gray-300">
+		<h2 class="mb-3 text-xl font-semibold text-fg">Team Formats</h2>
+		<p class="leading-relaxed text-fg">
 			In team tournaments, two teams face each other with one game per board (typically 4&ndash;8
 			boards). The team result is determined by total board points (e.g. 4.5&ndash;3.5) or match
 			points (win/draw/loss). Used in league play (Elitserien, division leagues) and team
@@ -83,38 +75,34 @@
 	</section>
 
 	<section>
-		<h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-gray-200">Tiebreak Systems</h2>
-		<p class="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
+		<h2 class="mb-3 text-xl font-semibold text-fg">Tiebreak Systems</h2>
+		<p class="mb-4 leading-relaxed text-fg">
 			When players finish with the same score, tiebreak systems determine the final ranking. Several
 			methods are commonly used, often in combination:
 		</p>
 		<div class="overflow-x-auto">
 			<table class="w-full text-sm">
 				<thead>
-					<tr class="border-b border-gray-200 dark:border-gray-700">
-						<th class="py-2 pr-4 text-left font-semibold text-gray-900 dark:text-gray-200"
-							>System</th
-						>
-						<th class="py-2 text-left font-semibold text-gray-900 dark:text-gray-200"
-							>How it works</th
-						>
+					<tr class="border-b border-line">
+						<th class="py-2 pr-4 text-left font-semibold text-fg">System</th>
+						<th class="py-2 text-left font-semibold text-fg">How it works</th>
 					</tr>
 				</thead>
-				<tbody class="text-gray-700 dark:text-gray-300">
-					<tr class="border-b border-gray-100 dark:border-gray-800">
+				<tbody class="text-fg">
+					<tr class="border-b border-line">
 						<td class="py-2 pr-4 font-medium">Buchholz</td>
 						<td class="py-2"
 							>Sum of all opponents&apos; scores. Rewards playing against strong opposition.</td
 						>
 					</tr>
-					<tr class="border-b border-gray-100 dark:border-gray-800">
+					<tr class="border-b border-line">
 						<td class="py-2 pr-4 font-medium">Sonneborn&ndash;Berger</td>
 						<td class="py-2"
 							>Sum of defeated opponents&apos; scores + half of drawn opponents&apos; scores.
 							Rewards beating strong players.</td
 						>
 					</tr>
-					<tr class="border-b border-gray-100 dark:border-gray-800">
+					<tr class="border-b border-line">
 						<td class="py-2 pr-4 font-medium">Direct encounter</td>
 						<td class="py-2"
 							>The result between the tied players. Simple and intuitive when only two players are
@@ -130,7 +118,7 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="mt-3 text-sm text-gray-500 dark:text-gray-400">
+		<p class="mt-3 text-sm text-fg-muted">
 			The tiebreak columns shown in tournament results on this site (often labeled &ldquo;QP&rdquo;
 			or &ldquo;PP&rdquo;) correspond to whichever system the tournament organizer has chosen.
 		</p>

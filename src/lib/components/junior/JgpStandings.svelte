@@ -119,9 +119,9 @@
 	<div class="mb-8">
 		<JgpTournamentLegend tournaments={standings.tournaments} />
 		{#if lastUpdated}
-			<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{t.lastUpdated} {lastUpdated}</p>
+			<p class="mt-2 text-sm text-fg-muted">{t.lastUpdated} {lastUpdated}</p>
 		{/if}
-		<p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{t.eloNote}</p>
+		<p class="mt-1 text-sm text-fg-muted">{t.eloNote}</p>
 	</div>
 
 	{#if tables && tables.length > 1}

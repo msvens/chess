@@ -140,5 +140,5 @@
 
 <div
 	bind:this={container}
-	class="h-[70vh] min-h-[420px] w-full overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700"
+	class="h-[70vh] min-h-[420px] w-full overflow-hidden rounded-lg border border-line"
 ></div>

@@ -60,13 +60,11 @@
 	}
 </script>
 
-<div class="rounded-lg border border-gray-200 p-1 dark:border-gray-700">
+<div class="rounded-lg border border-line p-1">
 	{#if !isWeek}
 		<div class="grid grid-cols-7">
 			{#each weekdayLabels as weekday (weekday)}
-				<div
-					class="py-1 text-center text-[10px] font-medium tracking-wide text-gray-500 uppercase dark:text-gray-400"
-				>
+				<div class="py-1 text-center text-[10px] font-medium tracking-wide text-fg-muted uppercase">
 					{weekday}
 				</div>
 			{/each}
@@ -83,23 +81,21 @@
 					onclick={() => onSelect(cell.date)}
 					aria-label={label(cell)}
 					aria-pressed={selected}
-					class="flex flex-col items-center rounded-lg py-1 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800
-						{selected ? 'ring-2 ring-blue-500 ring-inset dark:ring-blue-400' : ''}"
+					class="flex flex-col items-center rounded-lg py-1 transition-colors hover:bg-surface-hover
+						{selected ? 'ring-2 ring-accent ring-inset' : ''}"
 				>
 					{#if isWeek}
-						<span
-							class="text-[10px] font-medium tracking-wide text-gray-500 uppercase dark:text-gray-400"
-						>
+						<span class="text-[10px] font-medium tracking-wide text-fg-muted uppercase">
 							{weekdayLabels[index]}
 						</span>
 					{/if}
 					<span
 						class="inline-flex h-7 min-w-7 items-center justify-center rounded-full px-1 text-sm
 							{cell.isToday
-							? 'bg-blue-600 font-semibold text-white dark:bg-blue-500'
+							? 'bg-accent font-semibold text-on-accent'
 							: cell.inCurrentMonth || isWeek
-								? 'text-gray-800 dark:text-gray-200'
-								: 'text-gray-400 dark:text-gray-600'}"
+								? 'text-fg'
+								: 'text-fg-muted'}"
 					>
 						{cell.date.getDate()}
 					</span>

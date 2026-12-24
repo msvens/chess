@@ -38,17 +38,16 @@
 	);
 
 	const partnerLinkClass =
-		'rounded-lg border border-gray-200 p-5 transition-colors hover:border-gray-400 dark:border-gray-700 dark:hover:border-gray-500';
-	const partnerHeadingClass =
-		'mb-3 text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400';
+		'rounded-lg border border-line p-5 transition-colors hover:border-fg-muted';
+	const partnerHeadingClass = 'mb-3 text-xs tracking-wide text-fg-muted uppercase';
 </script>
 
 <div class="mb-16 text-center md:mb-24">
-	<h1 class="mb-4 text-4xl font-bold text-gray-900 md:text-5xl dark:text-gray-200">
+	<h1 class="mb-4 text-4xl font-bold text-fg md:text-5xl">
 		{t.hero.title}
 		{t.hero.titleHighlight}
 	</h1>
-	<p class="mx-auto max-w-2xl text-lg text-gray-600 dark:text-gray-400">{t.hero.subtitle}</p>
+	<p class="mx-auto max-w-2xl text-lg text-fg-muted">{t.hero.subtitle}</p>
 </div>
 
 <div
@@ -57,16 +56,14 @@
 	<nav class="mx-auto w-full max-w-md min-w-0 flex-1 space-y-8 lg:mx-0">
 		{#each sections as section (section.href)}
 			<a href={section.href} class="group flex items-center gap-4">
-				<div
-					class="text-gray-400 transition-colors group-hover:text-gray-900 dark:text-gray-500 dark:group-hover:text-gray-200"
-				>
+				<div class="text-fg-muted transition-colors group-hover:text-fg">
 					<Icon src={section.icon} class="h-8 w-8 stroke-[1.5]" aria-hidden="true" />
 				</div>
 				<div>
-					<div class="font-medium text-gray-900 group-hover:underline dark:text-gray-200">
+					<div class="font-medium text-fg group-hover:underline">
 						{section.title}
 					</div>
-					<div class="text-sm text-gray-500 dark:text-gray-400">{section.description}</div>
+					<div class="text-sm text-fg-muted">{section.description}</div>
 				</div>
 			</a>
 		{/each}

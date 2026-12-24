@@ -21,11 +21,11 @@
 </script>
 
 <div class="mb-10">
-	<h1 class="mb-2 text-3xl font-light tracking-wide text-gray-900 dark:text-gray-200">
+	<h1 class="mb-2 text-3xl font-light tracking-wide text-fg">
 		{title}
 	</h1>
 	{#if hasSubtitle}
-		<p class="text-gray-600 dark:text-gray-400 {hideSubtitleOnMobile ? 'hidden sm:block' : ''}">
+		<p class="text-fg-muted {hideSubtitleOnMobile ? 'hidden sm:block' : ''}">
 			{#if subtitleSnippet}{@render subtitleSnippet()}{:else}{subtitle}{/if}
 		</p>
 	{/if}

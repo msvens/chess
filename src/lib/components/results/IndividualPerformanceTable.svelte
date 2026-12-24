@@ -77,7 +77,7 @@
 
 <!-- Directly under the page heading, before the rows it explains. -->
 {#if rows.length > 0}
-	<p class="mb-3 text-sm text-gray-600 dark:text-gray-400">
+	<p class="mb-3 text-sm text-fg-muted">
 		{tr.individualPerformance.minGamesNote.replace(
 			'{count}',
 			String(MIN_RATED_GAMES_FOR_PERFORMANCE)

@@ -57,12 +57,12 @@
 
 <div class={cls}>
 	{#if label}
-		<span class="font-semibold text-gray-700 dark:text-gray-300">{label}: </span>
+		<span class="font-semibold text-fg">{label}: </span>
 	{/if}
 
 	<span
 		bind:this={textEl}
-		class="text-gray-600 dark:text-gray-400"
+		class="text-fg-muted"
 		style={clamped
 			? `display: -webkit-box; -webkit-line-clamp: ${maxLines}; -webkit-box-orient: vertical; overflow: hidden;`
 			: undefined}
@@ -73,7 +73,7 @@
 	{#if overflows}
 		<button
 			onclick={() => (expanded = !expanded)}
-			class="ml-1 inline-flex items-center text-blue-600 transition-colors hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+			class="ml-1 inline-flex items-center text-link transition-colors hover:text-link/80"
 			aria-label={expanded ? collapseLabel : expandLabel}
 			aria-expanded={expanded}
 		>

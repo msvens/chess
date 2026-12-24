@@ -41,7 +41,16 @@
 
 	/** Marks the spot, so the popover can find the element it is rendered in. */
 	let marker = $state<HTMLSpanElement>();
-	let at = $derived(anchor ?? marker?.parentElement ?? undefined);
+	/**
+	 * The last anchor given. Closing clears the caller's state before Popover
+	 * moves focus back to its anchor on Escape, so without it that focus would
+	 * have nowhere to go.
+	 */
+	let held: HTMLElement | undefined;
+	let at = $derived.by(() => {
+		if (anchor) held = anchor;
+		return anchor ?? held ?? marker?.parentElement ?? undefined;
+	});
 </script>
 
 <span bind:this={marker} hidden></span>
@@ -56,7 +65,7 @@
 >
 	{#if at}
 		<Popover label={headerFormat.format(date)} anchor={at} open onclose={onClose}>
-			<div class="mb-2 text-sm font-semibold text-gray-900 capitalize dark:text-gray-100">
+			<div class="mb-2 text-sm font-semibold text-fg capitalize">
 				{headerFormat.format(date)}
 			</div>
 
@@ -72,11 +81,11 @@
 								{tournament.name}
 							</Link>
 							{#if starts}
-								<p class="text-xs text-gray-600 dark:text-gray-400">• {details.startsToday}</p>
+								<p class="text-xs text-fg-muted">• {details.startsToday}</p>
 							{:else if ends}
-								<p class="text-xs text-gray-600 dark:text-gray-400">◦ {details.endsToday}</p>
+								<p class="text-xs text-fg-muted">◦ {details.endsToday}</p>
 							{/if}
-							<dl class="mt-1 space-y-0.5 text-xs text-gray-600 dark:text-gray-400">
+							<dl class="mt-1 space-y-0.5 text-xs text-fg-muted">
 								<div class="flex gap-1">
 									<dt class="shrink-0 font-medium">{details.organizer}:</dt>
 									<dd class="truncate">
@@ -103,7 +112,7 @@
 											<!-- Shown as entered, and marked: the app cannot know which of
 									     the two dates is the wrong one. -->
 											<span
-												class="text-amber-600 dark:text-amber-400"
+												class="text-warning-text"
 												title={cal.reversedDates}
 												aria-label={cal.reversedDates}>⚠</span
 											>

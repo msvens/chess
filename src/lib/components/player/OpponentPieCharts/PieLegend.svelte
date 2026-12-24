@@ -22,7 +22,7 @@
      drawn as black. -->
 <div class="flex flex-wrap justify-center gap-4 pt-[10px] text-sm">
 	{#each entries as entry (entry.label)}
-		<span class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
+		<span class="flex items-center gap-1.5 text-fg-muted">
 			<svg width="10" height="10" aria-hidden="true">
 				<circle cx="5" cy="5" r="5" fill={entry.colour} />
 			</svg>

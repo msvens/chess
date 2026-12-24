@@ -69,7 +69,7 @@
 	{#if segment.marker === 'start'}<span aria-hidden="true" class="shrink-0 opacity-70">•</span>{/if}
 	{#if segment.marker === 'end'}<span aria-hidden="true" class="shrink-0 opacity-70">◦</span>{/if}
 	{#if suspect}
-		<span class="shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true">⚠</span>
+		<span class="shrink-0 text-warning-text" aria-hidden="true">⚠</span>
 	{/if}
 	<span class="truncate">{segment.tournament.name}</span>
 	{#if segment.continuesRight}<span aria-hidden="true" class="ml-auto shrink-0">▶</span>{/if}

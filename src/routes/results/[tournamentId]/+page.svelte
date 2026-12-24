@@ -57,18 +57,16 @@
 		<NotFound title={tAll.notFound.tournament} />
 	{:else if failure}
 		<div class="text-center">
-			<div
-				class="rounded-lg border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-dark-bg"
-			>
-				<h1 class="mb-4 text-2xl font-semibold text-gray-900 dark:text-gray-200">{t.error}</h1>
-				<p class="mb-6 text-lg text-gray-600 dark:text-gray-400">
+			<div class="rounded-lg border border-line bg-surface p-8">
+				<h1 class="mb-4 text-2xl font-semibold text-fg">{t.error}</h1>
+				<p class="mb-6 text-lg text-fg-muted">
 					{failure === 'noGroups' ? t.noGroups : t.errors.tournamentFetchFailed}
 				</p>
 			</div>
 		</div>
 	{:else}
 		<div class="text-center">
-			<div class="text-lg text-gray-600 dark:text-gray-400">{t.loading}</div>
+			<div class="text-lg text-fg-muted">{t.loading}</div>
 		</div>
 	{/if}
 </PageLayout>

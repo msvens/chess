@@ -104,9 +104,9 @@
 	}
 
 	const changeClasses = {
-		up: 'text-green-700 dark:text-green-400',
-		down: 'text-red-700 dark:text-red-400',
-		none: 'text-gray-600 dark:text-gray-400'
+		up: 'text-success-text',
+		down: 'text-danger-text',
+		none: 'text-fg-muted'
 	} as const;
 	const changeClass = (value: number) =>
 		changeClasses[value > 0 ? 'up' : value < 0 ? 'down' : 'none'];
@@ -126,17 +126,17 @@
 </script>
 
 <details class="mt-4 text-sm" ontoggle={count}>
-	<summary class="cursor-pointer font-medium text-gray-700 select-none dark:text-gray-300">
+	<summary class="cursor-pointer font-medium text-fg select-none">
 		{withMonth(t.title)}
 	</summary>
 
 	<div class="mt-2 ml-4">
 		{#if status === 'loading'}
-			<p class="text-gray-500 dark:text-gray-400">{withMonth(t.loading)}</p>
+			<p class="text-fg-muted">{withMonth(t.loading)}</p>
 		{:else if status === 'failed'}
-			<p class="text-gray-500 dark:text-gray-400">{withMonth(t.error)}</p>
+			<p class="text-fg-muted">{withMonth(t.error)}</p>
 		{:else if status === 'done' && estimates.length === 0}
-			<p class="text-gray-500 dark:text-gray-400">{withMonth(t.empty)}</p>
+			<p class="text-fg-muted">{withMonth(t.empty)}</p>
 		{:else if status === 'done'}
 			{#each estimates as estimate (estimate.timeControl)}
 				<details class="py-0.5">
@@ -147,8 +147,8 @@
 								class="inline-block h-2 w-2 shrink-0 rounded-full"
 								style="background-color: {RATING_COLOURS[estimate.timeControl]}"
 							></span>
-							<span class="text-gray-600 dark:text-gray-400">{label(estimate.timeControl)}</span>
-							<span class="text-gray-900 tabular-nums dark:text-gray-200">
+							<span class="text-fg-muted">{label(estimate.timeControl)}</span>
+							<span class="text-fg tabular-nums">
 								{estimate.rating} → ~{estimate.estimatedRating}
 							</span>
 							<span class="font-medium tabular-nums {changeClass(estimate.change)}">
@@ -166,7 +166,7 @@
 								>
 									{group.tournamentName} · {dates(group)}
 								</Link>
-								<span class="flex justify-between gap-2 text-gray-600 dark:text-gray-400">
+								<span class="flex justify-between gap-2 text-fg-muted">
 									<span class="tabular-nums">
 										{t.scoreOf
 											.replace('{score}', points(group.score))
@@ -182,7 +182,7 @@
 				</details>
 			{/each}
 
-			<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{t.note}</p>
+			<p class="mt-1 text-xs text-fg-muted">{t.note}</p>
 		{/if}
 	</div>
 </details>

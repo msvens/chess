@@ -53,6 +53,6 @@
 	/>
 
 	{#if updatedAt}
-		<span class="text-xs text-gray-500 dark:text-gray-500">{t.lastUpdated}: {updatedAt}</span>
+		<span class="text-xs text-fg-muted">{t.lastUpdated}: {updatedAt}</span>
 	{/if}
 </div>

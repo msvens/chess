@@ -48,14 +48,10 @@
 
 {#if !endpoint}
 	<div class="p-6 text-center">
-		<p class="text-gray-600 dark:text-gray-400">{t.underConstruction}</p>
+		<p class="text-fg-muted">{t.underConstruction}</p>
 	</div>
 {:else if status === 'success'}
-	<div
-		class="rounded-lg border border-green-200 bg-green-50 p-6 text-center dark:border-green-800 dark:bg-green-900/20"
-	>
-		<p class="text-green-800 dark:text-green-200">{t.form.success}</p>
-	</div>
+	<Notice tone="success" live>{t.form.success}</Notice>
 {:else}
 	<form onsubmit={submit} class="space-y-6">
 		<TextField

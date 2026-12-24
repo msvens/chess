@@ -21,7 +21,7 @@
 
 <a href="/organizations/clubs/{club.id}" class="block text-sm font-semibold">{club.name}</a>
 
-<dl class="mt-1 space-y-0.5 text-xs text-gray-600 dark:text-gray-400">
+<dl class="mt-1 space-y-0.5 text-xs text-fg-muted">
 	{#if club.city}
 		<div class="flex gap-1">
 			<dt class="shrink-0 font-medium">{labels.city}:</dt>
@@ -37,7 +37,7 @@
 </dl>
 
 {#if club.schoolClub === 1}
-	<p class="mt-1 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+	<p class="mt-1 text-[11px] font-medium text-warning-text">
 		{labels.schoolClub}
 	</p>
 {/if}

@@ -492,7 +492,7 @@
 		</Link>
 	{:else}
 		<!-- A bye or a walkover: there is no player page to go to. -->
-		<span class="text-gray-500 dark:text-gray-400">{results.getPlayerName(playerId)}</span>
+		<span class="text-fg-muted">{results.getPlayerName(playerId)}</span>
 	{/if}
 {/snippet}
 
@@ -505,7 +505,7 @@
 {/snippet}
 
 {#snippet sidebarHeading(text: string, extraClass = '')}
-	<h3 class="mb-2 text-lg font-semibold text-gray-900 dark:text-gray-200 {extraClass}">{text}</h3>
+	<h3 class="mb-2 text-lg font-semibold text-fg {extraClass}">{text}</h3>
 {/snippet}
 
 {#snippet groupSidebar()}
@@ -586,28 +586,26 @@
 		<NotFound title={nf.tournament} />
 	{:else if results.error}
 		<div class="text-center">
-			<div
-				class="rounded-lg border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-dark-bg"
-			>
-				<h1 class="mb-4 text-2xl font-semibold text-gray-900 dark:text-gray-200">{tr.error}</h1>
-				<p class="mb-6 text-lg text-gray-600 dark:text-gray-400">{results.error}</p>
+			<div class="rounded-lg border border-line bg-surface p-8">
+				<h1 class="mb-4 text-2xl font-semibold text-fg">{tr.error}</h1>
+				<p class="mb-6 text-lg text-fg-muted">{results.error}</p>
 			</div>
 		</div>
 	{:else if !results.tournament}
 		<!-- Deliberately blank while loading: a spinner here flashes on every
 		     navigation between groups, which is the common case. -->
 		{#if !results.loading}
-			<div class="text-center text-lg text-gray-600 dark:text-gray-400">{tr.notFound}</div>
+			<div class="text-center text-lg text-fg-muted">{tr.notFound}</div>
 		{/if}
 	{:else}
 		<!-- The QR code sits in the flow, beside the heading: it pushes the
 		     standings down rather than covering any of them. -->
 		<div class="mb-6 flex items-start justify-between gap-6">
 			<div class="min-w-0">
-				<h1 class="mb-2 text-2xl font-light text-gray-900 md:text-3xl dark:text-gray-200">
+				<h1 class="mb-2 text-2xl font-light text-fg md:text-3xl">
 					{results.tournament.name}
 				</h1>
-				<div class="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400">
+				<div class="flex flex-wrap gap-4 text-sm text-fg-muted">
 					<span>{results.tournament.start} - {results.tournament.end}</span>
 					{#if results.tournament.city}<span>{results.tournament.city}</span>{/if}
 				</div>
@@ -677,7 +675,7 @@
 							     controls between them instead of onto the heading's line. -->
 							<div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
 								<div>
-									<h3 class="text-lg font-semibold text-gray-900 dark:text-gray-200">
+									<h3 class="text-lg font-semibold text-fg">
 										{#if showPlayback}
 											{tr.standingsPlayback.titleTemplate.replace(
 												'{round}',
@@ -711,13 +709,13 @@
 										{/if}
 									</h3>
 									{#if isNotStarted && results.groupStartDate}
-										<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+										<p class="mt-1 text-sm text-fg-muted">
 											{tr.tournamentStatus.groupStarts}
 											{results.groupStartDate}
 										</p>
 									{/if}
 									{#if results.thinkingTime}
-										<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+										<p class="mt-1 text-sm text-fg-muted">
 											{results.thinkingTime}
 										</p>
 									{/if}
@@ -780,16 +778,16 @@
 
 							{#if missingResultsMessage === 'ended'}
 								<div class="p-8 text-center">
-									<div class="mb-2 text-lg font-medium text-gray-900 dark:text-gray-200">
+									<div class="mb-2 text-lg font-medium text-fg">
 										{tr.tournamentStatus.noResultsAvailable}
 									</div>
-									<div class="text-gray-600 dark:text-gray-400">
+									<div class="text-fg-muted">
 										{tr.tournamentStatus.groupCancelled}
 									</div>
 								</div>
 							{:else if missingResultsMessage === 'pending'}
 								<div class="p-8 text-center">
-									<div class="text-gray-600 dark:text-gray-400">
+									<div class="text-fg-muted">
 										{tr.tournamentStatus.resultsComing}
 									</div>
 								</div>
@@ -839,7 +837,7 @@
 								</div>
 							{:else}
 								{#if playback.enabled && playback.failed(groupId)}
-									<p class="mb-3 text-xs text-amber-600 dark:text-amber-400">
+									<p class="mb-3 text-xs text-warning-text">
 										{tr.standingsPlayback.loadError}
 									</p>
 								{/if}
@@ -895,11 +893,9 @@
 								/>
 							{/if}
 						{:else if !isNotStarted}
-							<div
-								class="overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-dark-bg"
-							>
-								<div class="border-b border-gray-200 p-4 md:p-6 dark:border-gray-700">
-									<h3 class="text-lg font-semibold text-gray-900 dark:text-gray-200">
+							<div class="overflow-hidden rounded-lg border border-line bg-surface">
+								<div class="border-b border-line p-4 md:p-6">
+									<h3 class="text-lg font-semibold text-fg">
 										{tr.roundByRound.title}
 										<!-- The controls sit up by the standings, often scrolled out
 										     of view — naming every active filter here stops missing
@@ -917,7 +913,7 @@
 
 								{#if results.individualRoundResults.length === 0}
 									<div class="p-6 text-center">
-										<div class="text-gray-600 dark:text-gray-400">{tr.roundByRound.noResults}</div>
+										<div class="text-fg-muted">{tr.roundByRound.noResults}</div>
 									</div>
 								{:else}
 									<RoundTabs

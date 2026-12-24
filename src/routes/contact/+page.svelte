@@ -17,7 +17,7 @@
 <PageLayout maxWidth="3xl">
 	<PageHead title={t.title} description={t.subtitle} />
 	<PageTitle title={t.title} subtitle={t.subtitle} />
-	<div class="bg-white p-8 dark:bg-dark-bg">
+	<div class="bg-surface p-8">
 		<ContactForm {endpoint} />
 	</div>
 </PageLayout>

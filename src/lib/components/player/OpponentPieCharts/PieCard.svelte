@@ -78,12 +78,12 @@
 	{#if total === 0}
 		<!-- The original's empty card keeps a non-responsive heading and a taller
 		     box than the populated one. Carried over rather than tidied. -->
-		<h3 class="mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">{title}</h3>
-		<div class="flex h-64 items-center justify-center text-sm text-gray-500 dark:text-gray-400">
+		<h3 class="mb-2 text-sm font-medium text-fg">{title}</h3>
+		<div class="flex h-64 items-center justify-center text-sm text-fg-muted">
 			{noGamesLabel}
 		</div>
 	{:else}
-		<h3 class="mb-1 text-xs font-medium text-gray-900 md:mb-2 md:text-sm dark:text-gray-200">
+		<h3 class="mb-1 text-xs font-medium text-fg md:mb-2 md:text-sm">
 			{title}
 		</h3>
 
@@ -145,10 +145,10 @@
 
 					{#if hovered && pointer}
 						<div
-							class="pointer-events-none absolute rounded border border-gray-200 bg-white px-2 py-1.5 shadow-lg dark:border-gray-700 dark:bg-gray-800"
+							class="pointer-events-none absolute rounded border border-line bg-surface px-2 py-1.5 shadow-lg"
 							style="left: {pointer.x + 10}px; top: {pointer.y}px"
 						>
-							<p class="text-xs font-medium text-gray-900 dark:text-gray-200">
+							<p class="text-xs font-medium text-fg">
 								{tooltipText(hovered)}
 							</p>
 						</div>

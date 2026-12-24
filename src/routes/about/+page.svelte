@@ -13,7 +13,7 @@
 <PageHead title={t.footer.navigation.about} description={t.seo.about} />
 
 <PageLayout maxWidth="4xl">
-	<div class="bg-white p-8 pt-0 dark:bg-dark-bg">
+	<div class="bg-surface p-8 pt-0">
 		<!-- The site's logo, one image per theme; 320px source, so sharp at 160px on dense screens. -->
 		<img
 			src={theme.current === 'dark' ? '/logo-large-dark.png' : '/logo-large-light.png'}

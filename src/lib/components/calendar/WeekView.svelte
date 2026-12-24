@@ -49,26 +49,16 @@
 		[city, typeLabel(type, typeLabels)].filter(Boolean).join(' · ');
 </script>
 
-<div class="rounded-lg border border-gray-200 dark:border-gray-700">
-	<div
-		class="grid grid-cols-7 rounded-t-lg border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/50"
-	>
+<div class="rounded-lg border border-line">
+	<div class="grid grid-cols-7 rounded-t-lg border-b border-line bg-surface-hover/50">
 		{#each row.cells as cell, index (cell.dayNumber)}
-			<div
-				class="px-1 py-2 text-center {index === 6
-					? ''
-					: 'border-r border-gray-200 dark:border-gray-700'}"
-			>
-				<div
-					class="text-[10px] font-medium tracking-wide text-gray-500 uppercase sm:text-xs dark:text-gray-400"
-				>
+			<div class="px-1 py-2 text-center {index === 6 ? '' : 'border-r border-line'}">
+				<div class="text-[10px] font-medium tracking-wide text-fg-muted uppercase sm:text-xs">
 					{weekdayLabels[index]}
 				</div>
 				<span
 					class="mt-0.5 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-xs sm:text-sm
-						{cell.isToday
-						? 'bg-blue-600 font-semibold text-white dark:bg-blue-500'
-						: 'text-gray-700 dark:text-gray-300'}"
+						{cell.isToday ? 'bg-accent font-semibold text-on-accent' : 'text-fg'}"
 				>
 					{cell.date.getDate()}
 				</span>
@@ -80,8 +70,8 @@
 		<div class="pointer-events-none absolute inset-0 grid grid-cols-7">
 			{#each row.cells as cell, index (cell.dayNumber)}
 				<div
-					class="{index === 6 ? '' : 'border-r border-gray-200 dark:border-gray-700'}
-						{cell.isToday ? 'bg-blue-50/40 dark:bg-blue-900/10' : ''}"
+					class="{index === 6 ? '' : 'border-r border-line'}
+						{cell.isToday ? 'bg-accent/5' : ''}"
 				></div>
 			{/each}
 		</div>
@@ -136,7 +126,7 @@
 						{#if segment.continuesLeft}<span aria-hidden="true" class="shrink-0">◀</span>{/if}
 						{#if suspect}
 							<span
-								class="pointer-events-auto shrink-0 text-amber-600 dark:text-amber-400"
+								class="pointer-events-auto shrink-0 text-warning-text"
 								title={cal.reversedDates}
 								aria-label={cal.reversedDates}>⚠</span
 							>
@@ -144,7 +134,7 @@
 						{#if mobile.current}
 							<span class="truncate">{tournament.name}</span>
 						{:else}
-							<span class="line-clamp-2 text-blue-600 underline dark:text-blue-400">
+							<span class="line-clamp-2 text-link underline">
 								{tournament.name}
 							</span>
 						{/if}

@@ -48,9 +48,9 @@
 	{:else}
 		<div class="space-y-6">
 			<div>
-				<h1 class="text-2xl font-bold text-gray-900 dark:text-gray-200">{club.name}</h1>
+				<h1 class="text-2xl font-bold text-fg">{club.name}</h1>
 				{#if parentDistrict}
-					<div class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+					<div class="mt-1 text-sm text-fg-muted">
 						{org.clubs.district}:
 						<Link href={`/organizations/districts/${parentDistrict.id}`} color="link">
 							{parentDistrict.name}

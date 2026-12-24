@@ -209,7 +209,7 @@
 			{getPlayerName(playerId, date)}
 		</Link>
 	{:else}
-		<span class="text-gray-500 dark:text-gray-400">
+		<span class="text-fg-muted">
 			{getOpponentKind(playerId) === 'bye' ? tr.bye : tr.walkover}
 		</span>
 	{/if}
@@ -225,22 +225,20 @@
 
 {#if cards.length === 0}
 	<div class="p-6 text-center">
-		<div class="text-gray-600 dark:text-gray-400">{tr.teamDetailPage.noMatches}</div>
+		<div class="text-fg-muted">{tr.teamDetailPage.noMatches}</div>
 	</div>
 {:else}
 	<div class="space-y-6">
 		{#each cards as card (card.key)}
-			<div
-				class="overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-dark-bg"
-			>
-				<div class="border-b border-gray-200 px-4 py-2 dark:border-gray-700">
-					<div class="text-sm text-gray-700 dark:text-gray-300">
+			<div class="overflow-hidden rounded-lg border border-line bg-surface">
+				<div class="border-b border-line px-4 py-2">
+					<div class="text-sm text-fg">
 						<span class="font-medium">
 							{tr.roundByRound.round}
 							{card.round}: {card.score}
 						</span>
 						{#if card.date}
-							<span class="text-gray-500 dark:text-gray-400"> · {card.date}</span>
+							<span class="text-fg-muted"> · {card.date}</span>
 						{/if}
 					</div>
 				</div>

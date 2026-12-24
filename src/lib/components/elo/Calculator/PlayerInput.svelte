@@ -148,7 +148,7 @@
 
 {#snippet ratingLine()}
 	{#if active}
-		<p class="text-xs text-gray-500 dark:text-gray-400">
+		<p class="text-xs text-fg-muted">
 			{calc.rating}: {active.rating}{active.profileKFactor != null
 				? ` (K=${active.profileKFactor})`
 				: ''}
@@ -156,11 +156,11 @@
 	{/if}
 {/snippet}
 
-<div class="space-y-3 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
-	<h3 class="font-semibold text-gray-900 dark:text-gray-200">{label}</h3>
+<div class="space-y-3 rounded-lg border border-line p-4">
+	<h3 class="font-semibold text-fg">{label}</h3>
 
 	{#if selection.lookedUp}
-		<p class="text-sm font-medium text-blue-600 dark:text-blue-400">{selection.lookedUp.name}</p>
+		<p class="text-sm font-medium text-link">{selection.lookedUp.name}</p>
 	{/if}
 
 	<SegmentedControl
@@ -261,7 +261,7 @@
 				variant="chips"
 			/>
 			{#if topPlayersLoading}
-				<p class="text-sm text-gray-500 dark:text-gray-400">{calc.loadingTopPlayers}</p>
+				<p class="text-sm text-fg-muted">{calc.loadingTopPlayers}</p>
 			{:else}
 				<Select
 					options={topPlayers.map((player) => ({
@@ -284,7 +284,7 @@
 	{/if}
 
 	{#if active?.usingDefault}
-		<p class="text-xs text-amber-600 dark:text-amber-400">{calc.noOfficialRating}</p>
+		<p class="text-xs text-warning-text">{calc.noOfficialRating}</p>
 	{/if}
 
 	{#if lookupError}

@@ -140,7 +140,7 @@
 
 	{#if recentPlayers.length > 0}
 		<div>
-			<h3 class="mb-3 text-lg font-semibold text-gray-900 dark:text-gray-200">
+			<h3 class="mb-3 text-lg font-semibold text-fg">
 				{t.pages.players.recentPlayers}
 			</h3>
 			<div class="space-y-1">

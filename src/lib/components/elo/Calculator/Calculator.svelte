@@ -142,7 +142,7 @@
 
 <div class="mb-6 space-y-2">
 	<div class="flex items-center gap-2">
-		<span class="w-16 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">{calc.eloType}:</span>
+		<span class="w-16 flex-shrink-0 text-xs text-fg-muted">{calc.eloType}:</span>
 		<SegmentedControl
 			options={ELO_TYPES.map((type) => ({ value: type, label: eloTypeLabels[type] }))}
 			value={eloType}
@@ -153,7 +153,7 @@
 	</div>
 
 	<div class="flex items-center gap-2">
-		<span class="w-16 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">{calc.result}:</span>
+		<span class="w-16 flex-shrink-0 text-xs text-fg-muted">{calc.result}:</span>
 		<SegmentedControl
 			options={GAME_RESULTS.map((outcome) => ({ value: outcome, label: resultLabels[outcome] }))}
 			value={result}
@@ -164,7 +164,7 @@
 	</div>
 
 	<div class="flex items-center gap-2">
-		<span class="w-16 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">{calc.kFactor}:</span>
+		<span class="w-16 flex-shrink-0 text-xs text-fg-muted">{calc.kFactor}:</span>
 		<div class="flex items-center gap-1">
 			<SegmentedControl
 				options={[
@@ -204,12 +204,12 @@
 	{#if kFactorMode === 'auto'}
 		<div class="flex items-center gap-2">
 			<span class="w-16 flex-shrink-0"></span>
-			<p class="text-xs text-gray-500 dark:text-gray-400">{calc.autoHint}</p>
+			<p class="text-xs text-fg-muted">{calc.autoHint}</p>
 		</div>
 	{/if}
 
 	<div class="flex items-center gap-2">
-		<span class="w-16 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">&nbsp;</span>
+		<span class="w-16 flex-shrink-0 text-xs text-fg-muted">&nbsp;</span>
 		<Toggle
 			checked={removeCap}
 			onchange={(event) => (removeCap = event.currentTarget.checked)}
@@ -219,45 +219,41 @@
 </div>
 
 {#if outcome}
-	<div class="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+	<div class="rounded-lg border border-line p-4">
 		{#if removeCap && outcome.difference > RATING_DIFFERENCE_CAP}
-			<p class="mb-3 text-xs text-amber-600 dark:text-amber-400">
+			<p class="mb-3 text-xs text-warning-text">
 				{calc.uncappedNote.replace('{difference}', String(outcome.difference))}
 			</p>
 		{/if}
 		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 			{#each outcome.sides as side, index (index)}
 				<div class="space-y-2">
-					<h4 class="font-semibold text-gray-900 dark:text-gray-200">
+					<h4 class="font-semibold text-fg">
 						{side.name}
-						<span class="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">
+						<span class="ml-2 text-sm font-normal text-fg-muted">
 							({side.rating})
 						</span>
 					</h4>
-					<div class="space-y-1 text-sm text-gray-700 dark:text-gray-300">
+					<div class="space-y-1 text-sm text-fg">
 						<p>
-							<span class="text-gray-500 dark:text-gray-400">{calc.expectedScore}:</span>
+							<span class="text-fg-muted">{calc.expectedScore}:</span>
 							{Math.round(side.expected * 100)}%
 						</p>
 						<p>
-							<span class="text-gray-500 dark:text-gray-400">{calc.ratingChange}:</span>
-							<span
-								class={side.change >= 0
-									? 'text-green-600 dark:text-green-400'
-									: 'text-red-600 dark:text-red-400'}
-							>
+							<span class="text-fg-muted">{calc.ratingChange}:</span>
+							<span class={side.change >= 0 ? 'text-success-text' : 'text-danger-text'}>
 								{signed(side.change)}
 							</span>
 						</p>
 						<p>
-							<span class="text-gray-500 dark:text-gray-400">{calc.newRating}:</span>
+							<span class="text-fg-muted">{calc.newRating}:</span>
 							{Math.round(side.rating + side.change)}
 						</p>
 						<p>
-							<span class="text-gray-500 dark:text-gray-400">{calc.performanceRating}:</span>
+							<span class="text-fg-muted">{calc.performanceRating}:</span>
 							{Math.round(side.performance)}
 						</p>
-						<p class="text-xs text-gray-400 dark:text-gray-500">
+						<p class="text-xs text-fg-muted">
 							K = {side.k}{side.kFromProfile ? ` (${calc.fromProfile})` : ''}
 						</p>
 					</div>

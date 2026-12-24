@@ -14,10 +14,6 @@
 	--font-geist-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }
 
-@theme {
-	--color-dark-bg: #121212;
-}
-
 /* Class-based dark mode comes from mellow-ui's theme.css: the pre-paint script in
    app.html and the theme store toggle `.dark` on <html>. */
 
