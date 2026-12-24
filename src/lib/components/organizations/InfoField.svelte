@@ -16,8 +16,8 @@
 </script>
 
 <div>
-	<span class="font-semibold text-gray-700 dark:text-gray-300">{label}:</span>
-	<span class="text-gray-600 dark:text-gray-400">
+	<span class="font-semibold text-fg">{label}:</span>
+	<span class="text-fg-muted">
 		{#if children}{@render children()}{:else}{value ?? '-'}{/if}
 	</span>
 </div>

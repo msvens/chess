@@ -188,7 +188,7 @@
 		<span title={game.tournamentName}>{game.tournamentName}</span>
 	</Link>
 	{#if start}
-		<span class="block text-xs text-gray-500 tabular-nums dark:text-gray-400">
+		<span class="block text-xs text-fg-muted tabular-nums">
 			{formatApiDay(start, locale)}
 		</span>
 	{/if}
@@ -208,13 +208,13 @@
 {#snippet blackCell(game: GameDisplay)}{@render side(game.blackId, game.blackName)}{/snippet}
 
 {#snippet whiteEloCell(game: GameDisplay)}
-	<span class="text-gray-500 tabular-nums dark:text-gray-400">
+	<span class="text-fg-muted tabular-nums">
 		{eloAt(game.whiteId, game.groupId)}
 	</span>
 {/snippet}
 
 {#snippet blackEloCell(game: GameDisplay)}
-	<span class="text-gray-500 tabular-nums dark:text-gray-400">
+	<span class="text-fg-muted tabular-nums">
 		{eloAt(game.blackId, game.groupId)}
 	</span>
 {/snippet}
@@ -226,18 +226,18 @@
 
 {#snippet figure(label: string, value: string)}
 	<div>
-		<div class="text-xs text-gray-600 dark:text-gray-400">{label}</div>
-		<div class="text-sm font-medium text-gray-900 dark:text-gray-200">{value}</div>
+		<div class="text-xs text-fg-muted">{label}</div>
+		<div class="text-sm font-medium text-fg">{value}</div>
 	</div>
 {/snippet}
 
 {#if profile.gamesLoading}
 	<div class="py-12 text-center">
-		<div class="text-lg text-gray-600 dark:text-gray-400">{pd.loadingMatches}</div>
+		<div class="text-lg text-fg-muted">{pd.loadingMatches}</div>
 	</div>
 {:else if displayGames.length === 0}
 	<div class="py-12 text-center">
-		<div class="text-lg text-gray-600 dark:text-gray-400">{pd.noMatchesFound}</div>
+		<div class="text-lg text-fg-muted">{pd.noMatchesFound}</div>
 	</div>
 {:else}
 	<div class="space-y-4">

@@ -99,13 +99,11 @@
 	}
 </script>
 
-<div class="rounded-lg border border-gray-200 dark:border-gray-700">
-	<div
-		class="grid grid-cols-7 rounded-t-lg border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/50"
-	>
+<div class="rounded-lg border border-line">
+	<div class="grid grid-cols-7 rounded-t-lg border-b border-line bg-surface-hover/50">
 		{#each weekdayLabels as label (label)}
 			<div
-				class="px-1 py-1.5 text-center text-[10px] font-medium tracking-wide text-gray-500 uppercase sm:text-xs dark:text-gray-400"
+				class="px-1 py-1.5 text-center text-[10px] font-medium tracking-wide text-fg-muted uppercase sm:text-xs"
 			>
 				{label}
 			</div>
@@ -126,9 +124,9 @@
 			{#each row.cells as cell, colIndex (cell.dayNumber)}
 				{@const dayEvents = playedOn(events, cell.dayNumber)}
 				<div
-					class="relative border-r border-b border-gray-200 last:border-r-0 dark:border-gray-700
+					class="relative border-r border-b border-line last:border-r-0
 						{colIndex === 6 ? 'border-r-0' : ''}
-						{cell.inCurrentMonth ? '' : 'bg-gray-50/60 dark:bg-gray-800/30'}"
+						{cell.inCurrentMonth ? '' : 'bg-surface-hover/30'}"
 				>
 					<!-- The whole cell is the click target, so it is a real button —
 					     sitting *behind* the content rather than wrapping it, because the
@@ -155,7 +153,7 @@
 							aria-label={cal.dayEvents
 								.replace('{count}', String(dayEvents.length))
 								.replace('{date}', dayFormat.format(cell.date))}
-							class="absolute inset-0 z-0 cursor-pointer hover:bg-blue-50/50 dark:hover:bg-blue-900/10"
+							class="absolute inset-0 z-0 cursor-pointer hover:bg-accent/5"
 						></button>
 					{/if}
 
@@ -164,10 +162,10 @@
 							data-day-number
 							class="inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] sm:text-xs
 								{cell.isToday
-								? 'bg-blue-600 font-semibold text-white dark:bg-blue-500'
+								? 'bg-accent font-semibold text-on-accent'
 								: cell.inCurrentMonth
-									? 'text-gray-700 dark:text-gray-300'
-									: 'text-gray-400 dark:text-gray-600'}"
+									? 'text-fg'
+									: 'text-fg-muted'}"
 						>
 							{cell.date.getDate()}
 						</span>
@@ -186,7 +184,7 @@
 								};
 							}}
 							style="top: {HEADER_H + lanes * LANE_H}px"
-							class="absolute left-1 z-20 text-[10px] font-medium text-gray-500 hover:text-blue-600 sm:text-[11px] dark:text-gray-400 dark:hover:text-blue-400"
+							class="absolute left-1 z-20 text-[10px] font-medium text-fg-muted hover:text-link sm:text-[11px]"
 						>
 							{cal.moreEvents.replace('{count}', String(overflow[colIndex]))}
 						</button>

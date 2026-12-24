@@ -49,7 +49,7 @@
 </script>
 
 <div class="mt-8 space-y-4">
-	<h3 class="text-xl font-bold text-gray-900 dark:text-gray-200">
+	<h3 class="text-xl font-bold text-fg">
 		{t.pages.organizations.ratingList.title}
 	</h3>
 	<RatingFilters value={filters} onChange={(next) => (filters = next)} />

@@ -42,7 +42,7 @@
 		<PageTitle title={district?.name ?? org.districts.title} subtitle={org.districts.subtitle} />
 
 		{#if district}
-			<div class="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400">
+			<div class="flex flex-wrap gap-4 text-sm text-fg-muted">
 				{#if district.city}<span>{district.city}</span>{/if}
 				{#if district.email}<span>{district.email}</span>{/if}
 				{#if district.url}

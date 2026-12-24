@@ -40,15 +40,15 @@
 	{#if !validId || list.notFound}
 		<NotFound title={t.notFound.tournament} />
 	{:else if list.failed}
-		<div class="text-center text-lg text-gray-600 dark:text-gray-400">
+		<div class="text-center text-lg text-fg-muted">
 			{tr.errors.tournamentFetchFailed}
 		</div>
 	{:else if list.tournament}
 		<div class="mb-6">
-			<h1 class="mb-2 text-2xl font-light text-gray-900 md:text-3xl dark:text-gray-200">
+			<h1 class="mb-2 text-2xl font-light text-fg md:text-3xl">
 				{list.tournament.name}
 			</h1>
-			<div class="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400">
+			<div class="flex flex-wrap gap-4 text-sm text-fg-muted">
 				<span>{list.tournament.start} - {list.tournament.end}</span>
 				{#if list.tournament.city}<span>{list.tournament.city}</span>{/if}
 			</div>
@@ -57,12 +57,12 @@
 			</div>
 		</div>
 
-		<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-gray-200">{ip.title}</h2>
+		<h2 class="mb-4 text-xl font-semibold text-fg">{ip.title}</h2>
 
 		{#if !list.available}
-			<p class="text-gray-600 dark:text-gray-400">{ip.notAvailable}</p>
+			<p class="text-fg-muted">{ip.notAvailable}</p>
 		{:else if list.loading}
-			<p class="text-gray-600 dark:text-gray-400">
+			<p class="text-fg-muted">
 				{ip.loadingRatings
 					.replace('{done}', String(list.fetched))
 					.replace('{total}', String(list.total))}
@@ -76,6 +76,6 @@
 			/>
 		{/if}
 	{:else if !list.loading}
-		<div class="text-center text-lg text-gray-600 dark:text-gray-400">{tr.notFound}</div>
+		<div class="text-center text-lg text-fg-muted">{tr.notFound}</div>
 	{/if}
 </PageLayout>

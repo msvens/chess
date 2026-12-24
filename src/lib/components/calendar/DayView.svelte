@@ -64,10 +64,8 @@
 
 {#snippet warning()}
 	<!-- Shown as entered, and marked: the app cannot know which date is wrong. -->
-	<span
-		class="shrink-0 text-amber-600 dark:text-amber-400"
-		title={cal.reversedDates}
-		aria-label={cal.reversedDates}>⚠</span
+	<span class="shrink-0 text-warning-text" title={cal.reversedDates} aria-label={cal.reversedDates}
+		>⚠</span
 	>
 {/snippet}
 
@@ -94,9 +92,7 @@
 {#if sorted.length === 0}
 	<Notice variant="line" class="text-sm">{emptyText ?? cal.emptyDay}</Notice>
 {:else}
-	<ul
-		class="divide-y divide-gray-200 border-y border-gray-200 dark:divide-gray-700 dark:border-gray-700"
-	>
+	<ul class="divide-y divide-line border-y border-line">
 		{#each sorted as entry (entry.tournament.id)}
 			{@const tournament = entry.tournament}
 			{@const line = [meta(tournament.city, tournament.type), organizer(entry)]
@@ -107,8 +103,8 @@
 					aria-hidden="true"
 					class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full {swatchClasses(tournament.type)}"
 				></span>
-				<div class="min-w-0 flex-1 text-gray-600 dark:text-gray-400">
-					<h3 class="flex items-start gap-1 text-sm font-semibold text-gray-900 dark:text-gray-100">
+				<div class="min-w-0 flex-1 text-fg-muted">
+					<h3 class="flex items-start gap-1 text-sm font-semibold text-fg">
 						{#if hasReversedDates(tournament)}{@render warning()}{/if}
 						<Link href="/results/{tournament.id}" color="inherit" class="min-w-0">
 							{tournament.name}

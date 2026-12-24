@@ -75,7 +75,7 @@
 {/snippet}
 
 <div>
-	<h1 class="mb-8 text-3xl font-light text-gray-900 dark:text-gray-200">{fullName}</h1>
+	<h1 class="mb-8 text-3xl font-light text-fg">{fullName}</h1>
 
 	<div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
 		{#if showPhoto}
@@ -86,8 +86,8 @@
 			<!-- SSF Id and FIDE Id are the same words in both languages, so they
 			     stay literal — the same reasoning as `w.o`. -->
 			<div class="flex justify-between">
-				<span class="text-gray-600 dark:text-gray-400">SSF Id:</span>
-				<span class="font-medium text-gray-900 dark:text-gray-200">
+				<span class="text-fg-muted">SSF Id:</span>
+				<span class="font-medium text-fg">
 					<Link href="https://resultat.schack.se/ViewPlayerRatingDiagram?memberid={player.id}">
 						{player.id}
 					</Link>
@@ -95,8 +95,8 @@
 			</div>
 
 			<div class="flex justify-between">
-				<span class="text-gray-600 dark:text-gray-400">FIDE Id:</span>
-				<span class="font-medium text-gray-900 dark:text-gray-200">
+				<span class="text-fg-muted">FIDE Id:</span>
+				<span class="font-medium text-fg">
 					{#if player.fideid}
 						<Link href="https://ratings.fide.com/profile/{player.fideid}">{player.fideid}</Link>
 					{:else}
@@ -106,13 +106,13 @@
 			</div>
 
 			<div class="flex justify-between">
-				<span class="text-gray-600 dark:text-gray-400">{t.additionalInfo.birthYear}:</span>
-				<span class="font-medium text-gray-900 dark:text-gray-200">{birthYear}</span>
+				<span class="text-fg-muted">{t.additionalInfo.birthYear}:</span>
+				<span class="font-medium text-fg">{birthYear}</span>
 			</div>
 
 			<div class="flex justify-between">
-				<span class="text-gray-600 dark:text-gray-400">{t.playerInfo.club}:</span>
-				<span class="font-medium text-gray-900 dark:text-gray-200">
+				<span class="text-fg-muted">{t.playerInfo.club}:</span>
+				<span class="font-medium text-fg">
 					{#if player.clubId}
 						<Link href="/organizations/clubs/{player.clubId}">
 							{player.club || t.playerInfo.clubFallback.replace('{id}', String(player.clubId))}
@@ -125,16 +125,16 @@
 
 			{#if player.elo?.title}
 				<div class="flex justify-between">
-					<span class="text-gray-600 dark:text-gray-400">{t.eloRating.fideTitle}:</span>
-					<span class="font-medium text-gray-900 dark:text-gray-200">{player.elo.title}</span>
+					<span class="text-fg-muted">{t.eloRating.fideTitle}:</span>
+					<span class="font-medium text-fg">{player.elo.title}</span>
 				</div>
 			{/if}
 
 			{#each ratingRows as row (row.label)}
 				<div class="flex justify-between">
-					<span class="text-gray-600 dark:text-gray-400">{row.label}:</span>
+					<span class="text-fg-muted">{row.label}:</span>
 					<span class="flex items-baseline gap-2">
-						<span class="font-medium text-gray-900 dark:text-gray-200">{row.value}</span>
+						<span class="font-medium text-fg">{row.value}</span>
 						{#if row.k !== null}
 							<!-- The K is the same word in both languages; the tooltip names it. -->
 							<Link

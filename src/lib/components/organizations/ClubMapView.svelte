@@ -50,30 +50,26 @@
 	<Notice tone="error">{message}</Notice>
 {:else if busy}
 	<div
-		class="flex h-[70vh] min-h-[420px] w-full items-center justify-center rounded-lg border border-gray-200 text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400"
+		class="flex h-[70vh] min-h-[420px] w-full items-center justify-center rounded-lg border border-line text-sm text-fg-muted"
 	>
 		{t.loading}
 	</div>
 {:else if clubs.length === 0}
-	<div
-		class="rounded-lg border border-gray-200 p-6 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400"
-	>
+	<div class="rounded-lg border border-line p-6 text-center text-sm text-fg-muted">
 		{t.empty}
 	</div>
 {:else}
 	<div class="space-y-4">
-		<p class="text-xs text-gray-500 dark:text-gray-400">{t.streetNote}</p>
+		<p class="text-xs text-fg-muted">{t.streetNote}</p>
 		<ClubMap markers={resolved.mapped} />
-		<p class="text-[11px] text-gray-400 dark:text-gray-500">{t.attribution}</p>
+		<p class="text-[11px] text-fg-muted">{t.attribution}</p>
 
 		{#if resolved.unmapped.length > 0}
-			<div
-				class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/40"
-			>
-				<h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+			<div class="rounded-lg border border-line bg-surface-hover/40 p-4">
+				<h3 class="text-sm font-semibold text-fg">
 					{t.unmapped.replace('{count}', String(resolved.unmapped.length))}
 				</h3>
-				<p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{t.unmappedHint}</p>
+				<p class="mt-0.5 text-xs text-fg-muted">{t.unmappedHint}</p>
 				<ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
 					{#each resolved.unmapped as club (club.id)}
 						<li>

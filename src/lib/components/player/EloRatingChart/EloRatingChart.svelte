@@ -348,10 +348,7 @@
 {/if}
 
 {#if loading}
-	<div
-		class="flex items-center justify-center text-gray-600 dark:text-gray-400"
-		style="height: {height}px"
-	>
+	<div class="flex items-center justify-center text-fg-muted" style="height: {height}px">
 		{loadingLabel}
 	</div>
 {:else if failed}
@@ -373,7 +370,7 @@
 	>
 		<svg width="100%" {height} aria-hidden="true">
 			<!-- Grid: horizontals on the ticks, verticals on the readings. -->
-			<g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 3" opacity="0.5">
+			<g class="stroke-line" stroke-dasharray="3 3" opacity="0.5">
 				{#each ticks as tick (tick)}
 					<line x1={PLOT.left} x2={plotRight} y1={yScale(tick)} y2={yScale(tick)} />
 				{/each}
@@ -383,12 +380,12 @@
 			</g>
 
 			<!-- Axis lines, at recharts' hairline width. -->
-			<g class="stroke-gray-600 dark:stroke-gray-400" stroke-width="0.5">
+			<g class="stroke-fg-muted" stroke-width="0.5">
 				<line x1={PLOT.left} x2={PLOT.left} y1={PLOT.top} y2={plotBottom} />
 				<line x1={PLOT.left} x2={plotRight} y1={plotBottom} y2={plotBottom} />
 			</g>
 
-			<g class="fill-gray-600 dark:fill-gray-400" font-size="11">
+			<g class="fill-fg-muted" font-size="11">
 				{#each ticks as tick (tick)}
 					<text x={PLOT.left - 4} y={yScale(tick)} text-anchor="end" dominant-baseline="middle">
 						{tick}
@@ -433,12 +430,12 @@
 
 		{#if hovered}
 			<div
-				class="pointer-events-none absolute rounded border border-gray-200 bg-white px-2 py-1.5 shadow-lg dark:border-gray-700 dark:bg-gray-800"
+				class="pointer-events-none absolute rounded border border-line bg-surface px-2 py-1.5 shadow-lg"
 				style="left: {tooltipLeft}px; top: {tooltipTop}px"
 				bind:clientWidth={measuredTipWidth}
 				bind:clientHeight={measuredTipHeight}
 			>
-				<p class="mb-0.5 text-xs font-medium text-gray-900 dark:text-gray-200">{hovered.date}</p>
+				<p class="mb-0.5 text-xs font-medium text-fg">{hovered.date}</p>
 				{#each series as { key, colour, label } (key)}
 					{#if typeof hovered[key] === 'number'}
 						<p class="text-xs" style="color: {colour}">{label}: {hovered[key]}</p>
@@ -450,7 +447,7 @@
 
 	<div class="flex flex-wrap justify-center gap-4 pt-[15px] text-xs">
 		{#each legend as { key, colour, label } (key)}
-			<span class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
+			<span class="flex items-center gap-1.5 text-fg-muted">
 				<svg width="8" height="8" aria-hidden="true">
 					<circle cx="4" cy="4" r="4" fill={colour} />
 				</svg>

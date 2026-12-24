@@ -53,9 +53,7 @@
 			size="small"
 		/>
 
-		<span
-			class="text-sm font-medium whitespace-nowrap text-gray-900 tabular-nums dark:text-gray-200"
-		>
+		<span class="text-sm font-medium whitespace-nowrap text-fg tabular-nums">
 			{labelPrefix}
 			{rounds[index]} / {rounds[rounds.length - 1]}
 		</span>

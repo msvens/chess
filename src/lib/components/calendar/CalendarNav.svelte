@@ -94,7 +94,7 @@
 	</div>
 
 	<h2
-		class="order-last w-full truncate text-center text-sm font-semibold text-gray-900 first-letter:uppercase sm:order-none sm:w-auto sm:flex-1 sm:text-base dark:text-gray-100"
+		class="order-last w-full truncate text-center text-sm font-semibold text-fg first-letter:uppercase sm:order-none sm:w-auto sm:flex-1 sm:text-base"
 	>
 		{title}
 	</h2>

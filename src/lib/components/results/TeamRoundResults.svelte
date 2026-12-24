@@ -194,7 +194,7 @@
 			{getPlayerName(playerId, expandedDate ?? undefined)}
 		</Link>
 	{:else}
-		<span class="text-gray-500 dark:text-gray-400">
+		<span class="text-fg-muted">
 			{getOpponentKind(playerId) === 'bye' ? tr.bye : tr.walkover}
 		</span>
 	{/if}
@@ -210,14 +210,12 @@
 
 {#if sortedRounds.length === 0}
 	<div class="p-6 text-center">
-		<div class="text-gray-600 dark:text-gray-400">{tr.roundByRound.noResults}</div>
+		<div class="text-fg-muted">{tr.roundByRound.noResults}</div>
 	</div>
 {:else}
-	<div
-		class="overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-dark-bg"
-	>
-		<div class="border-b border-gray-200 p-4 md:p-6 dark:border-gray-700">
-			<h3 class="text-lg font-semibold text-gray-900 dark:text-gray-200">
+	<div class="overflow-hidden rounded-lg border border-line bg-surface">
+		<div class="border-b border-line p-4 md:p-6">
+			<h3 class="text-lg font-semibold text-fg">
 				{tr.roundByRound.title}
 			</h3>
 		</div>
@@ -233,21 +231,19 @@
 					>
 						{#snippet summary()}
 							<span class="flex-1">
-								<span class="font-medium text-gray-900 dark:text-gray-200">
+								<span class="font-medium text-fg">
 									{teamLabel(match.homeId, match.homeTeamNumber)}
 								</span>
-								<span class="mx-2 text-gray-500 dark:text-gray-400">-</span>
-								<span class="font-medium text-gray-900 dark:text-gray-200">
+								<span class="mx-2 text-fg-muted">-</span>
+								<span class="font-medium text-fg">
 									{teamLabel(match.awayId, match.awayTeamNumber)}
 								</span>
 							</span>
-							<span class="ml-4 font-medium text-gray-900 dark:text-gray-200">
+							<span class="ml-4 font-medium text-fg">
 								{formatTeamMatchScore(match, resultLabels)}
 							</span>
 						{/snippet}
-						<div
-							class="border-t border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/50"
-						>
+						<div class="border-t border-line bg-surface-hover/50 p-4">
 							<Table
 								data={expandedBoards}
 								columns={boardColumns}

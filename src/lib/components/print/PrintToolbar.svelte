@@ -72,14 +72,12 @@
 	}
 </script>
 
-<div
-	class="mb-6 space-y-2.5 rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800/40 print:hidden"
->
+<div class="mb-6 space-y-2.5 rounded-lg border border-line bg-surface-hover/40 p-3 print:hidden">
 	<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
 		<Link href="/results/{tournamentId}/{groupId}" color="muted" class="text-sm">
 			{print.back}
 		</Link>
-		<span class="text-gray-300 dark:text-gray-600">|</span>
+		<span class="text-line">|</span>
 
 		{#if !allGroups && classOptions.length > 1}
 			<div class="w-fit max-w-[16rem] min-w-[9rem]">
@@ -129,12 +127,10 @@
 		{/if}
 	</div>
 
-	<div
-		class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-gray-200 pt-2.5 dark:border-gray-700"
-	>
-		<span class="hidden text-sm text-gray-600 sm:inline dark:text-gray-400">{print.fontSize}:</span>
+	<div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-2.5">
+		<span class="hidden text-sm text-fg-muted sm:inline">{print.fontSize}:</span>
 		<div
-			class="inline-flex overflow-hidden rounded-md border border-gray-300 dark:border-gray-600"
+			class="inline-flex overflow-hidden rounded-md border border-line"
 			role="group"
 			aria-label={print.fontSize}
 		>
@@ -145,10 +141,10 @@
 					title={print[size.mode]}
 					aria-pressed={fontMode === size.mode}
 					class="flex h-7 w-8 items-center justify-center leading-none {index > 0
-						? 'border-l border-gray-300 dark:border-gray-600'
+						? 'border-l border-line'
 						: ''} {fontMode === size.mode
-						? 'bg-blue-600 text-white'
-						: 'bg-white text-gray-700 hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'}"
+						? 'bg-accent text-on-accent'
+						: 'bg-surface text-fg hover:bg-surface-hover'}"
 				>
 					<span style="font-size: {size.px}">A</span>
 				</button>

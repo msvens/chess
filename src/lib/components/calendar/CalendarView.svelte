@@ -186,9 +186,7 @@
 			onSelect={moveTo}
 			{weekdayLabels}
 		/>
-		<p
-			class="mt-4 mb-2 text-sm font-semibold text-gray-900 first-letter:uppercase dark:text-gray-100"
-		>
+		<p class="mt-4 mb-2 text-sm font-semibold text-fg first-letter:uppercase">
 			{dayFormat.format(anchor)}
 		</p>
 		<DayView entries={dayEntries} />

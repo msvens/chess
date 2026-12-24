@@ -30,9 +30,9 @@
 		aria-selected={selected}
 		onclick={() => onSelect(item.id)}
 		title={item.tooltip}
-		class="w-full rounded text-left text-sm transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 {padding} {selected
-			? 'bg-gray-100 font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-200'
-			: 'text-gray-600 dark:text-gray-400'}"
+		class="w-full rounded text-left text-sm transition-colors hover:bg-surface-hover {padding} {selected
+			? 'bg-surface-hover font-medium text-fg'
+			: 'text-fg-muted'}"
 	>
 		<div class="font-medium">{item.label}</div>
 		{#if item.subtitle}
@@ -43,7 +43,7 @@
 
 <div class="p-2 {cls}">
 	{#if title}
-		<h2 class="mb-2 text-sm font-semibold text-gray-900 dark:text-gray-200">{title}</h2>
+		<h2 class="mb-2 text-sm font-semibold text-fg">{title}</h2>
 	{/if}
 
 	<div class="flex flex-col gap-1" role="listbox">
@@ -52,7 +52,7 @@
 				<div role="group" aria-label={run.group} class="flex flex-col gap-1">
 					<div
 						aria-hidden="true"
-						class="px-3 pt-2 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400"
+						class="px-3 pt-2 text-xs font-semibold tracking-wide text-fg-muted uppercase"
 					>
 						{run.group}
 					</div>

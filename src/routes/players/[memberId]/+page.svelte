@@ -72,7 +72,7 @@
 		<NotFound title={pd.notFound} href="/players" linkLabel={t.notFound.toPlayers} />
 	{:else if profile.playerLoading}
 		<div class="text-center">
-			<div class="text-lg text-gray-600 dark:text-gray-400">{pd.loading}</div>
+			<div class="text-lg text-fg-muted">{pd.loading}</div>
 		</div>
 	{:else if !profile.player}
 		<NotFound title={pd.notFound} href="/players" linkLabel={t.notFound.toPlayers} />
@@ -82,7 +82,7 @@
 		</div>
 
 		<div class="mt-8 mb-8">
-			<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-gray-200">
+			<h2 class="mb-4 text-xl font-semibold text-fg">
 				{elo.ratingHistory}
 			</h2>
 			<EloRatingChart

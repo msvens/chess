@@ -365,11 +365,9 @@
 		/>
 	{:else if results.error}
 		<div class="text-center">
-			<div
-				class="rounded-lg border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-dark-bg"
-			>
-				<h1 class="mb-4 text-2xl font-semibold text-gray-900 dark:text-gray-200">{pd.error}</h1>
-				<p class="mb-6 text-lg text-gray-600 dark:text-gray-400">
+			<div class="rounded-lg border border-line bg-surface p-8">
+				<h1 class="mb-4 text-2xl font-semibold text-fg">{pd.error}</h1>
+				<p class="mb-6 text-lg text-fg-muted">
 					{results.error}
 				</p>
 				<Link href={standingsUrl}>{tr.teamDetailPage.backToStandings}</Link>
@@ -380,18 +378,18 @@
 			<Link href={standingsUrl} color="link">
 				<span class="text-lg font-medium">{results.tournament.name}</span>
 			</Link>
-			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+			<p class="mt-1 text-sm text-fg-muted">
 				{groupLine}
 			</p>
 		</div>
 
 		{#if results.loading}
 			<div class="mb-8 text-center">
-				<div class="text-lg text-gray-600 dark:text-gray-400">{pd.loadingMatches}</div>
+				<div class="text-lg text-fg-muted">{pd.loadingMatches}</div>
 			</div>
 		{:else}
 			<div class="mb-8">
-				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-gray-200">
+				<h2 class="mb-4 text-xl font-semibold text-fg">
 					{player ? formatPlayerName(player.firstName, player.lastName, player.elo?.title) : ''} - {pd.matches}
 					{#if !eloGroup}
 						<Badge tooltip={tr.unratedGroup.tooltip} class="ml-2">{tr.unratedGroup.badge}</Badge>
@@ -411,8 +409,8 @@
 				{#if matches.length > 0}
 					<div class="mt-3 p-3">
 						<div class="mb-3">
-							<div class="text-xs text-gray-600 dark:text-gray-400">{pd.total}</div>
-							<div class="text-sm font-medium text-gray-900 dark:text-gray-200">
+							<div class="text-xs text-fg-muted">{pd.total}</div>
+							<div class="text-sm font-medium text-fg">
 								{summary.totalScore}
 								{pd.of}
 								{summary.maxScore}
@@ -424,17 +422,17 @@
 								{#each summaryRows as row, index (row.key)}
 									<div class="grid grid-cols-2 gap-3">
 										<div>
-											<div class="text-xs text-gray-600 dark:text-gray-400">{row.changeLabel}</div>
-											<div class="text-sm font-medium text-gray-900 dark:text-gray-200">
+											<div class="text-xs text-fg-muted">{row.changeLabel}</div>
+											<div class="text-sm font-medium text-fg">
 												{row.change}
 											</div>
 										</div>
 										{#if index === 0}
 											<div>
-												<div class="text-xs text-gray-600 dark:text-gray-400">
+												<div class="text-xs text-fg-muted">
 													{elo.performanceRating}
 												</div>
-												<div class="text-sm font-medium text-gray-900 dark:text-gray-200">
+												<div class="text-sm font-medium text-fg">
 													{performance}
 												</div>
 											</div>
@@ -454,7 +452,7 @@
 			{/if}
 
 			<div class="mt-8 mb-8">
-				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-gray-200">
+				<h2 class="mb-4 text-xl font-semibold text-fg">
 					{elo.ratingHistory}
 				</h2>
 				<EloRatingChart

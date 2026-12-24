@@ -12,7 +12,7 @@
 <PageHead title={t.title} description={t.subtitle} />
 
 <PageLayout maxWidth="4xl">
-	<div class="bg-white p-8 pt-0 dark:bg-dark-bg">
+	<div class="bg-surface p-8 pt-0">
 		<Changelog entries={changelog} />
 	</div>
 </PageLayout>

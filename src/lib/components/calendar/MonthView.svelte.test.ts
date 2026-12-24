@@ -161,6 +161,17 @@ describe('more events than lanes', () => {
 		for (const id of [1, 2, 3, 4]) expect(popover).toHaveTextContent(`Event ${id}`);
 	});
 
+	it('gives focus back to it on Escape', async () => {
+		const day = { start: '2025-06-10', end: '2025-06-10' };
+		const user = setup([1, 2, 3, 4].map((id) => event({ ...day, id, name: `Event ${id}` })));
+		const more = screen.getByRole('button', { name: '+1 fler' });
+		await user.click(more);
+		await user.keyboard('{Escape}');
+
+		expect(screen.queryByRole('dialog')).toBeNull();
+		expect(more).toHaveFocus();
+	});
+
 	it('offers nothing when everything fits', () => {
 		const day = { start: '2025-06-10', end: '2025-06-10' };
 		setup([1, 2, 3].map((id) => event({ ...day, id, name: `Event ${id}` })));

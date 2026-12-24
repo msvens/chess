@@ -7,9 +7,9 @@
 	import { Link } from '@msvens/mellow-ui';
 </script>
 
-<h1 class="mb-6 text-3xl font-light text-gray-900 dark:text-gray-200">About msvens chess</h1>
+<h1 class="mb-6 text-3xl font-light text-fg">About msvens chess</h1>
 
-<div class="space-y-4 text-gray-600 dark:text-gray-400">
+<div class="space-y-4 text-fg-muted">
 	<p>
 		msvens chess started as a side project by an avid chess parent who frequently visits
 		result.schack.se to follow tournaments, track chess statistics, and explore all the great data
@@ -23,23 +23,23 @@
 
 	<ul class="ml-6 list-outside list-disc space-y-3">
 		<li>
-			<span class="font-medium text-gray-700 dark:text-gray-300">Mobile experience.</span>
+			<span class="font-medium text-fg">Mobile experience.</span>
 			result.schack.se wasn't built for the mobile era, yet during tournaments a phone is often all you
 			have. msvens chess takes a mobile-first approach.
 		</li>
 		<li>
-			<span class="font-medium text-gray-700 dark:text-gray-300">Multi-lingual support.</span>
+			<span class="font-medium text-fg">Multi-lingual support.</span>
 			Many chess players and parents in Sweden aren't native Swedish speakers. Making the site bilingual
 			was a clear priority.
 		</li>
 		<li>
-			<span class="font-medium text-gray-700 dark:text-gray-300">Better filtering and search.</span>
+			<span class="font-medium text-fg">Better filtering and search.</span>
 			With hundreds of tournaments running simultaneously across Sweden, finding the right one can be
 			challenging. The same applies within tournaments — some have multiple classes and many groups, making
 			navigation difficult.
 		</li>
 		<li>
-			<span class="font-medium text-gray-700 dark:text-gray-300">Data compatibility.</span>
+			<span class="font-medium text-fg">Data compatibility.</span>
 			Elo performances, scores, and other statistics should match what result.schack.se shows.
 		</li>
 	</ul>
@@ -57,7 +57,7 @@
 	</p>
 
 	<div class="pt-6">
-		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Who's Behind It</h2>
+		<h2 class="mb-4 text-xl font-medium text-fg">Who's Behind It</h2>
 		<p>
 			msvens chess is built and maintained by Martin Svensson. You can find me on
 			<Link href="https://linkedin.com/in/msvens">LinkedIn</Link>.
@@ -65,7 +65,7 @@
 	</div>
 
 	<div class="pt-6">
-		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Technical Details</h2>
+		<h2 class="mb-4 text-xl font-medium text-fg">Technical Details</h2>
 		<p class="mb-3">The site is open source, and so is the library behind it:</p>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
@@ -102,7 +102,7 @@
 	</div>
 
 	<div class="pt-6">
-		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">Other Projects</h2>
+		<h2 class="mb-4 text-xl font-medium text-fg">Other Projects</h2>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
 				<Link href="https://www.mellowtech.org">Mellowtech Photos</Link> — my photo blog
@@ -123,9 +123,7 @@
 	</div>
 
 	<div class="pt-6">
-		<h2 class="mb-4 text-xl font-medium text-gray-900 dark:text-gray-200">
-			Links & Acknowledgments
-		</h2>
+		<h2 class="mb-4 text-xl font-medium text-fg">Links & Acknowledgments</h2>
 		<ul class="ml-2 list-inside list-disc space-y-2">
 			<li>
 				<Link href="https://schack.se/">schack.se</Link> — the official Swedish Chess Federation website

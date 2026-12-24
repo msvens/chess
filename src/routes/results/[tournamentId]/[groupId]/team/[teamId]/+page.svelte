@@ -162,11 +162,9 @@
 		<NotFound title={t.notFound.tournament} />
 	{:else if results.error}
 		<div class="text-center">
-			<div
-				class="rounded-lg border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-dark-bg"
-			>
-				<h1 class="mb-4 text-2xl font-semibold text-gray-900 dark:text-gray-200">{tr.error}</h1>
-				<p class="mb-6 text-lg text-gray-600 dark:text-gray-400">{results.error}</p>
+			<div class="rounded-lg border border-line bg-surface p-8">
+				<h1 class="mb-4 text-2xl font-semibold text-fg">{tr.error}</h1>
+				<p class="mb-6 text-lg text-fg-muted">{results.error}</p>
 				<Link href={standingsUrl}>{labels.backToStandings}</Link>
 			</div>
 		</div>
@@ -174,43 +172,39 @@
 		<NotFound title={labels.teamNotFound} href={standingsUrl} linkLabel={labels.backToStandings} />
 	{:else if teamInfo}
 		<div class="mb-4">
-			<div class="mb-1 text-sm text-gray-500 dark:text-gray-400">
+			<div class="mb-1 text-sm text-fg-muted">
 				<Link href={standingsUrl} color="inherit" underline="hover">
 					{results.tournament?.name ?? ''}
 				</Link>
 			</div>
-			<h1 class="text-xl font-light text-gray-900 md:text-2xl dark:text-gray-200">
+			<h1 class="text-xl font-light text-fg md:text-2xl">
 				{tr.ongoingResults}
 				{teamName}
 			</h1>
-			<div class="mt-2 space-y-0.5 text-sm text-gray-600 dark:text-gray-400">
+			<div class="mt-2 space-y-0.5 text-sm text-fg-muted">
 				<div>
-					<span class="font-medium text-gray-700 dark:text-gray-300">{labels.position}:</span>
+					<span class="font-medium text-fg">{labels.position}:</span>
 					#{teamInfo.place}
 				</div>
 				<div>
-					<span class="font-medium text-gray-700 dark:text-gray-300">{labels.winDrawLoss}:</span>
+					<span class="font-medium text-fg">{labels.winDrawLoss}:</span>
 					{teamInfo.wonGames ?? 0}-{teamInfo.drawGames ?? 0}-{teamInfo.lostGames ?? 0}
 				</div>
 				<div>
-					<span class="font-medium text-gray-700 dark:text-gray-300">{labels.teamAvgRating}:</span>
+					<span class="font-medium text-fg">{labels.teamAvgRating}:</span>
 					{averageRatings.team ?? '-'}
 				</div>
 				<div>
-					<span class="font-medium text-gray-700 dark:text-gray-300"
-						>{labels.opponentAvgRating}:</span
-					>
+					<span class="font-medium text-fg">{labels.opponentAvgRating}:</span>
 					{averageRatings.opponent ?? '-'}
 				</div>
 			</div>
 		</div>
 
 		{#if teamMatches.length === 0}
-			<div
-				class="overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-dark-bg"
-			>
+			<div class="overflow-hidden rounded-lg border border-line bg-surface">
 				<div class="p-8 text-center">
-					<div class="text-gray-600 dark:text-gray-400">{labels.noMatches}</div>
+					<div class="text-fg-muted">{labels.noMatches}</div>
 				</div>
 			</div>
 		{:else}

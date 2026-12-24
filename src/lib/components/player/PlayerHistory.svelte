@@ -113,7 +113,7 @@
 	{/if}
 	{#if ready && shown.length === 0}
 		<div class="py-8 text-center">
-			<div class="text-gray-600 dark:text-gray-400">{t.tournamentHistory.noTournamentsOfType}</div>
+			<div class="text-fg-muted">{t.tournamentHistory.noTournamentsOfType}</div>
 		</div>
 	{:else}
 		<PlayerTournamentList

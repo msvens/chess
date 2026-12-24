@@ -22,8 +22,8 @@
 	const percent = (score: number) => `${Math.round(score * 100)}%`;
 </script>
 
-<div class="space-y-4 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
-	<h3 class="font-semibold text-gray-900 dark:text-gray-200">{t.title}</h3>
+<div class="space-y-4 rounded-lg border border-line p-4">
+	<h3 class="font-semibold text-fg">{t.title}</h3>
 	<div class="flex flex-col gap-4 sm:flex-row">
 		<TextField
 			id="expected-player"
@@ -45,7 +45,7 @@
 		/>
 	</div>
 	{#if valid}
-		<div class="space-y-1 text-sm text-gray-700 dark:text-gray-300">
+		<div class="space-y-1 text-sm text-fg">
 			<p>
 				<span class="font-medium">{t.yourExpected}</span>
 				{percent(calculateExpectedScore(player, opponent))}
@@ -54,7 +54,7 @@
 				<span class="font-medium">{t.opponentExpected}</span>
 				{percent(calculateExpectedScore(opponent, player))}
 			</p>
-			<p class="text-xs text-gray-500 dark:text-gray-400">
+			<p class="text-xs text-fg-muted">
 				{t.ratingDifference}: {difference}
 				{t.points}{difference > RATING_DIFFERENCE_CAP ? ` ${t.capped}` : ''}
 			</p>

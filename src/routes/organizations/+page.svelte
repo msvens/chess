@@ -95,7 +95,7 @@
 					class="w-auto"
 				/>
 			</div>
-			<div class="text-sm text-gray-600 dark:text-gray-400">
+			<div class="text-sm text-fg-muted">
 				{organizations.loading ? org.loading : `${clubs.length} ${org.clubs.activeClubs}`}
 			</div>
 		</div>
@@ -113,7 +113,7 @@
 					class="w-auto"
 				/>
 			</div>
-			<div class="text-sm text-gray-600 dark:text-gray-400">
+			<div class="text-sm text-fg-muted">
 				{organizations.loading
 					? org.loading
 					: `${organizations.districts.length} ${org.districts.title.toLowerCase()}`}

@@ -15,17 +15,17 @@
 </script>
 
 <div class="mb-2">
-	<h2 class="mb-2 text-sm font-medium text-gray-900 dark:text-gray-200">
+	<h2 class="mb-2 text-sm font-medium text-fg">
 		{t.tournamentsHeading}
 	</h2>
-	<ol class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+	<ol class="space-y-1 text-sm text-fg-muted">
 		{#each tournaments as tournament, index (tournament.id)}
 			<li class="flex gap-2">
-				<span class="w-5 shrink-0 text-right text-gray-400 tabular-nums dark:text-gray-500">
+				<span class="w-5 shrink-0 text-right text-fg-muted tabular-nums">
 					{index + 1}.
 				</span>
 				<Link href="/results/{tournament.id}">{tournament.name}</Link>
-				<span class="text-gray-400 tabular-nums dark:text-gray-500">{tournament.date}</span>
+				<span class="text-fg-muted tabular-nums">{tournament.date}</span>
 			</li>
 		{/each}
 	</ol>
