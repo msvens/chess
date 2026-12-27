@@ -11,7 +11,7 @@
 	 * every path with the app (a 200), so without this a missing player or a
 	 * mistyped URL would be indexed as a real page.
 	 */
-	import { Link } from '@msvens/mellow-ui';
+	import { Card, Link } from '@msvens/mellow-ui';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
 
@@ -32,7 +32,7 @@
 </svelte:head>
 
 <div class="text-center">
-	<div class="rounded-lg border border-line bg-surface p-8">
+	<Card class="bg-surface p-8">
 		<h1 class="mb-4 text-2xl font-semibold text-fg">
 			{title ?? t.title}
 		</h1>
@@ -40,5 +40,5 @@
 			<p class="mb-6 text-lg text-fg-muted">{message ?? t.message}</p>
 		{/if}
 		<Link {href}>{linkLabel ?? t.home}</Link>
-	</div>
+	</Card>
 </div>

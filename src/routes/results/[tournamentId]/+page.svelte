@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Card } from '@msvens/mellow-ui';
 	/**
 	 * A tournament has no page of its own — results live per group — so this
 	 * resolves the tournament and forwards to its first group.
@@ -57,12 +58,12 @@
 		<NotFound title={tAll.notFound.tournament} />
 	{:else if failure}
 		<div class="text-center">
-			<div class="rounded-lg border border-line bg-surface p-8">
+			<Card class="bg-surface p-8">
 				<h1 class="mb-4 text-2xl font-semibold text-fg">{t.error}</h1>
 				<p class="mb-6 text-lg text-fg-muted">
 					{failure === 'noGroups' ? t.noGroups : t.errors.tournamentFetchFailed}
 				</p>
-			</div>
+			</Card>
 		</div>
 	{:else}
 		<div class="text-center">

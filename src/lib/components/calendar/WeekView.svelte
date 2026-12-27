@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Card } from '@msvens/mellow-ui';
 	/**
 	 * One week as seven columns of event cards.
 	 * Ports `components/calendar/WeekView.tsx`.
@@ -49,7 +50,7 @@
 		[city, typeLabel(type, typeLabels)].filter(Boolean).join(' · ');
 </script>
 
-<div class="rounded-lg border border-line">
+<Card class="p-0">
 	<div class="grid grid-cols-7 rounded-t-lg border-b border-line bg-surface-hover/50">
 		{#each row.cells as cell, index (cell.dayNumber)}
 			<div class="px-1 py-2 text-center {index === 6 ? '' : 'border-r border-line'}">
@@ -180,4 +181,4 @@
 			{/each}
 		</div>
 	</div>
-</div>
+</Card>

@@ -18,8 +18,16 @@
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
 	import SidebarLayout from '$lib/components/layout/SidebarLayout.svelte';
-	import Badge, { type BadgeColor } from '$lib/components/ui/Badge.svelte';
-	import { Link, Notice, Select, Table, Toggle } from '@msvens/mellow-ui';
+	import {
+		Badge,
+		type BadgeTone,
+		Card,
+		Link,
+		Notice,
+		Select,
+		Table,
+		Toggle
+	} from '@msvens/mellow-ui';
 	import { densityForRows } from '$lib/components/ui/tableDensity';
 	import SelectableList from '$lib/components/ui/SelectableList.svelte';
 	import type { TableColumn, TablePhoneDensity } from '@msvens/mellow-ui';
@@ -293,19 +301,19 @@
 	 * explanation lives in the badge's own tooltip.
 	 */
 	let playbackStatus = $derived.by(
-		(): { color: BadgeColor; label: string; tooltip: string } | null => {
+		(): { tone: BadgeTone; label: string; tooltip: string } | null => {
 			if (!activeSnapshot) return null;
 			const pb = tr.standingsPlayback;
 			if (activeSnapshot.estimated) {
 				return {
-					color: 'amber',
+					tone: 'warning',
 					label: pb.estimatedBadge,
 					tooltip:
 						activeSnapshot.secondaryBasis === 'indicative' ? pb.noteIndicative : pb.noteReproduced
 				};
 			}
 			if (activeSnapshot.secondaryBasis === 'verified') {
-				return { color: 'green', label: pb.verifiedBadge, tooltip: pb.verifiedNote };
+				return { tone: 'success', label: pb.verifiedBadge, tooltip: pb.verifiedNote };
 			}
 			return null;
 		}
@@ -586,10 +594,10 @@
 		<NotFound title={nf.tournament} />
 	{:else if results.error}
 		<div class="text-center">
-			<div class="rounded-lg border border-line bg-surface p-8">
+			<Card class="bg-surface p-8">
 				<h1 class="mb-4 text-2xl font-semibold text-fg">{tr.error}</h1>
 				<p class="mb-6 text-lg text-fg-muted">{results.error}</p>
-			</div>
+			</Card>
 		</div>
 	{:else if !results.tournament}
 		<!-- Deliberately blank while loading: a spinner here flashes on every
@@ -690,7 +698,7 @@
 										{/if}{#if !isSingleGroup}{` - ${results.group.name}`}{/if}
 										{#if showPlayback && playbackStatus}
 											<Badge
-												color={playbackStatus.color}
+												tone={playbackStatus.tone}
 												tooltip={playbackStatus.tooltip}
 												class="ml-2">{playbackStatus.label}</Badge
 											>
@@ -703,7 +711,9 @@
 										{#if selectedPrize && prizeIds}
 											<!-- Name the prize, so a shortened table is never read as
 											     the full standings. -->
-											<Badge color="purple" class="ml-2">
+											<Badge
+												class="ml-2 bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400"
+											>
 												{prizeCategoryLabel(selectedPrize)}
 											</Badge>
 										{/if}
@@ -893,7 +903,7 @@
 								/>
 							{/if}
 						{:else if !isNotStarted}
-							<div class="overflow-hidden rounded-lg border border-line bg-surface">
+							<Card class="overflow-hidden bg-surface p-0">
 								<div class="border-b border-line p-4 md:p-6">
 									<h3 class="text-lg font-semibold text-fg">
 										{tr.roundByRound.title}
@@ -901,10 +911,12 @@
 										     of view — naming every active filter here stops missing
 										     pairings being a mystery. -->
 										{#if showWomenOnly}
-											<Badge color="blue" class="ml-2">{tr.womenFilter.toggleLabel}</Badge>
+											<Badge tone="info" class="ml-2">{tr.womenFilter.toggleLabel}</Badge>
 										{/if}
 										{#if selectedPrize && prizeIds}
-											<Badge color="purple" class="ml-2">
+											<Badge
+												class="ml-2 bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400"
+											>
 												{prizeCategoryLabel(selectedPrize)}
 											</Badge>
 										{/if}
@@ -937,7 +949,7 @@
 										/>
 									</div>
 								{/if}
-							</div>
+							</Card>
 						{/if}
 					{/if}
 				{/if}

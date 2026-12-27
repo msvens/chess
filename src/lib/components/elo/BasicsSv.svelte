@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { Card } from '@msvens/mellow-ui';
+</script>
+
 <!--
 	Swedish text of the Elo "Basics" page. Ports `app/elo/basics/page.tsx`.
 	Prose with markup, so a component per language rather than translation keys;
@@ -23,30 +27,30 @@
 		</p>
 
 		<div class="grid gap-4 sm:grid-cols-3">
-			<div class="rounded-lg border border-line p-4">
+			<Card>
 				<h3 class="mb-1 font-semibold text-fg">Standard</h3>
 				<p class="mb-2 text-sm text-fg-muted">&gt; 60 min per spelare</p>
 				<p class="text-sm text-fg">
 					Den klassiska tidskontrollen. Mest prestigefylld och historiskt den enda ratade formaten.
 					Typisk betänketid är 90 min + 30 sek/drag.
 				</p>
-			</div>
-			<div class="rounded-lg border border-line p-4">
+			</Card>
+			<Card>
 				<h3 class="mb-1 font-semibold text-fg">Rapid</h3>
 				<p class="mb-2 text-sm text-fg-muted">10&ndash;60 min per spelare</p>
 				<p class="text-sm text-fg">
 					Ett snabbare format som blev FIDE-ratat 2012. Vanliga betänketider är 15 min + 10 sek/drag
 					eller 25 min + 5 sek/drag.
 				</p>
-			</div>
-			<div class="rounded-lg border border-line p-4">
+			</Card>
+			<Card>
 				<h3 class="mb-1 font-semibold text-fg">Blixt</h3>
 				<p class="mb-2 text-sm text-fg-muted">3&ndash;10 min per spelare</p>
 				<p class="text-sm text-fg">
 					Det snabbaste ratade formatet. Populärt online och i brädturneringar. Typisk betänketid är
 					3 min + 2 sek/drag eller 5 min + 0.
 				</p>
-			</div>
+			</Card>
 		</div>
 	</section>
 

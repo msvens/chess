@@ -21,9 +21,8 @@
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
-	import { Link, Table } from '@msvens/mellow-ui';
+	import { Badge, Card, Link, Table } from '@msvens/mellow-ui';
 	import { densityForRows } from '$lib/components/ui/tableDensity';
-	import Badge from '$lib/components/ui/Badge.svelte';
 	import type { TableColumn, TablePhoneDensity } from '@msvens/mellow-ui';
 	import PlayerInfo from '$lib/components/player/PlayerInfo.svelte';
 	import EloRatingChart from '$lib/components/player/EloRatingChart/EloRatingChart.svelte';
@@ -365,13 +364,13 @@
 		/>
 	{:else if results.error}
 		<div class="text-center">
-			<div class="rounded-lg border border-line bg-surface p-8">
+			<Card class="bg-surface p-8">
 				<h1 class="mb-4 text-2xl font-semibold text-fg">{pd.error}</h1>
 				<p class="mb-6 text-lg text-fg-muted">
 					{results.error}
 				</p>
 				<Link href={standingsUrl}>{tr.teamDetailPage.backToStandings}</Link>
-			</div>
+			</Card>
 		</div>
 	{:else if results.tournament}
 		<div class="mb-6">

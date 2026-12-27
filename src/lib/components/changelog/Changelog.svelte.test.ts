@@ -37,10 +37,9 @@ describe('Changelog', () => {
 		expect(screen.getByText('2026-08-19')).toBeInTheDocument();
 	});
 
-	it('lists each section under its badge, with unknown types in gray', () => {
+	it('lists each section under its badge, unknown types included', () => {
 		render(Changelog, { props: { entries } });
-		expect(screen.getByText('Added')).toHaveClass('bg-green-100');
-		expect(screen.getByText('Security')).toHaveClass('bg-gray-100');
+		expect(screen.getByText('Security')).toBeInTheDocument();
 
 		const added = screen.getByText('Added').closest('div')!;
 		expect(within(added).getAllByRole('listitem')).toHaveLength(2);

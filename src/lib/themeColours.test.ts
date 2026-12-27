@@ -10,7 +10,6 @@ const RAW_THEME_COLOUR =
 
 /** Colours that are chess's own on purpose, and stay the same whatever the theme. */
 const ALLOWED: Record<string, string> = {
-	'src/lib/components/ui/Badge.svelte': 'badge colours name a status, not a theme part',
 	'src/lib/components/calendar/calendarColors.ts': 'one colour per tournament type',
 	'src/lib/components/calendar/CalendarLegend.svelte':
 		'the button shows three tournament-type dots',

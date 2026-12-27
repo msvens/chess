@@ -8,7 +8,7 @@
 	 * re-derived it in a render-time "previous Elo type" comparison; deriving it
 	 * makes that hack, and the state it guarded, unnecessary.
 	 */
-	import { SegmentedControl, TextField, Toggle } from '@msvens/mellow-ui';
+	import { Card, SegmentedControl, TextField, Toggle } from '@msvens/mellow-ui';
 	import PlayerInput from './PlayerInput.svelte';
 	import {
 		RATING_DIFFERENCE_CAP,
@@ -219,7 +219,7 @@
 </div>
 
 {#if outcome}
-	<div class="rounded-lg border border-line p-4">
+	<Card>
 		{#if removeCap && outcome.difference > RATING_DIFFERENCE_CAP}
 			<p class="mb-3 text-xs text-warning-text">
 				{calc.uncappedNote.replace('{difference}', String(outcome.difference))}
@@ -260,5 +260,5 @@
 				</div>
 			{/each}
 		</div>
-	</div>
+	</Card>
 {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Card } from '@msvens/mellow-ui';
 	/**
 	 * A month as six week rows, with event bars overlaid.
 	 * Ports `components/calendar/MonthView.tsx`.
@@ -99,7 +100,7 @@
 	}
 </script>
 
-<div class="rounded-lg border border-line">
+<Card class="p-0">
 	<div class="grid grid-cols-7 rounded-t-lg border-b border-line bg-surface-hover/50">
 		{#each weekdayLabels as label (label)}
 			<div
@@ -218,4 +219,4 @@
 			{/each}
 		</div>
 	{/each}
-</div>
+</Card>

@@ -6,7 +6,7 @@
 	 */
 	import { onMount } from 'svelte';
 	import type { ClubDTO } from '$lib/api';
-	import { Link, Notice } from '@msvens/mellow-ui';
+	import { Card, Link, Notice } from '@msvens/mellow-ui';
 	import { resolveClubLocation } from '$lib/geo/geocodeLoader';
 	import { cityGeocodes, clubGeocodes } from '$lib/geo/geocodes.svelte';
 	import { language } from '$lib/stores/language.svelte';
@@ -50,14 +50,14 @@
 	<Notice tone="error">{message}</Notice>
 {:else if busy}
 	<div
-		class="flex h-[70vh] min-h-[420px] w-full items-center justify-center rounded-lg border border-line text-sm text-fg-muted"
+		class="flex h-[70vh] min-h-[420px] w-full items-center justify-center rounded-(--ui-radius-box) border-(length:--ui-border-width) border-line text-sm text-fg-muted"
 	>
 		{t.loading}
 	</div>
 {:else if clubs.length === 0}
-	<div class="rounded-lg border border-line p-6 text-center text-sm text-fg-muted">
+	<Card class="p-6 text-center text-sm text-fg-muted">
 		{t.empty}
-	</div>
+	</Card>
 {:else}
 	<div class="space-y-4">
 		<p class="text-xs text-fg-muted">{t.streetNote}</p>
@@ -65,7 +65,7 @@
 		<p class="text-[11px] text-fg-muted">{t.attribution}</p>
 
 		{#if resolved.unmapped.length > 0}
-			<div class="rounded-lg border border-line bg-surface-hover/40 p-4">
+			<Card class="bg-surface-hover/40">
 				<h3 class="text-sm font-semibold text-fg">
 					{t.unmapped.replace('{count}', String(resolved.unmapped.length))}
 				</h3>
@@ -79,7 +79,7 @@
 						</li>
 					{/each}
 				</ul>
-			</div>
+			</Card>
 		{/if}
 	</div>
 {/if}

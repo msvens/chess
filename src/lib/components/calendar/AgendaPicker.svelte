@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Card } from '@msvens/mellow-ui';
 	/**
 	 * The agenda layout's picker: a month of day numbers, or a week strip, with a
 	 * dot per tournament type played that day. Picking a day shows its events
@@ -60,7 +61,7 @@
 	}
 </script>
 
-<div class="rounded-lg border border-line p-1">
+<Card class="p-1">
 	{#if !isWeek}
 		<div class="grid grid-cols-7">
 			{#each weekdayLabels as weekday (weekday)}
@@ -108,4 +109,4 @@
 			{/each}
 		</div>
 	{/each}
-</div>
+</Card>
