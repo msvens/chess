@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { Card } from '@msvens/mellow-ui';
+</script>
+
 <!--
 	Swedish text of the Elo "FinePrint" page. Ports `app/elo/fine-print/page.tsx`.
 	Prose with markup, so a component per language rather than translation keys;
@@ -36,27 +40,27 @@
 		</p>
 
 		<div class="grid gap-4 sm:grid-cols-3">
-			<div class="rounded-lg border border-line p-4">
+			<Card>
 				<div class="mb-1 text-2xl font-bold text-fg">K = 40</div>
 				<p class="text-sm text-fg">
 					För <strong>juniorer</strong> (under 18 vid kalenderårets slut) och
 					<strong>nya spelare</strong> med färre än 30 ratade partier. Möjliggör snabb ratingjustering.
 				</p>
-			</div>
-			<div class="rounded-lg border border-line p-4">
+			</Card>
+			<Card>
 				<div class="mb-1 text-2xl font-bold text-fg">K = 20</div>
 				<p class="text-sm text-fg">
 					För spelare vars rating <strong>aldrig nått 2400</strong>. Standard-K-faktorn för de
 					flesta vuxna spelare.
 				</p>
-			</div>
-			<div class="rounded-lg border border-line p-4">
+			</Card>
+			<Card>
 				<div class="mb-1 text-2xl font-bold text-fg">K = 10</div>
 				<p class="text-sm text-fg">
 					För spelare vars rating <strong>någonsin nått 2400</strong>, även om den senare sjunkit
 					under. Ger stabilitet i toppen.
 				</p>
-			</div>
+			</Card>
 		</div>
 	</section>
 

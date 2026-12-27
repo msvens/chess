@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { Card } from '@msvens/mellow-ui';
+</script>
+
 <!--
 	English text of the Elo "Basics" page. Ports `app/elo/basics/page.tsx`.
 	Prose with markup, so a component per language rather than translation keys;
@@ -23,30 +27,30 @@
 		</p>
 
 		<div class="grid gap-4 sm:grid-cols-3">
-			<div class="rounded-lg border border-line p-4">
+			<Card>
 				<h3 class="mb-1 font-semibold text-fg">Standard</h3>
 				<p class="mb-2 text-sm text-fg-muted">&gt; 60 min per player</p>
 				<p class="text-sm text-fg">
 					The classical time control. Most prestigious and historically the only rated format.
 					Typical controls are 90 min + 30 sec/move.
 				</p>
-			</div>
-			<div class="rounded-lg border border-line p-4">
+			</Card>
+			<Card>
 				<h3 class="mb-1 font-semibold text-fg">Rapid</h3>
 				<p class="mb-2 text-sm text-fg-muted">10&ndash;60 min per player</p>
 				<p class="text-sm text-fg">
 					A faster format that became FIDE-rated in 2012. Common controls include 15 min + 10
 					sec/move or 25 min + 5 sec/move.
 				</p>
-			</div>
-			<div class="rounded-lg border border-line p-4">
+			</Card>
+			<Card>
 				<h3 class="mb-1 font-semibold text-fg">Blixt</h3>
 				<p class="mb-2 text-sm text-fg-muted">3&ndash;10 min per player</p>
 				<p class="text-sm text-fg">
 					The fastest rated format. Popular online and in over-the-board events. Typical controls
 					are 3 min + 2 sec/move or 5 min + 0.
 				</p>
-			</div>
+			</Card>
 		</div>
 	</section>
 

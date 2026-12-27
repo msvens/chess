@@ -13,7 +13,7 @@
 	import { page } from '$app/state';
 	import NotFound from '$lib/components/layout/NotFound.svelte';
 	import PageLayout from '$lib/components/layout/PageLayout.svelte';
-	import { Link } from '@msvens/mellow-ui';
+	import { Card, Link } from '@msvens/mellow-ui';
 	import TeamDetailMatches from '$lib/components/results/TeamDetailMatches.svelte';
 	import { getOpponentKind, normalizeEloLookupDate } from '$lib/api';
 	import { parseDateToTimestamp } from '$lib/results/roundGrouping';
@@ -162,11 +162,11 @@
 		<NotFound title={t.notFound.tournament} />
 	{:else if results.error}
 		<div class="text-center">
-			<div class="rounded-lg border border-line bg-surface p-8">
+			<Card class="bg-surface p-8">
 				<h1 class="mb-4 text-2xl font-semibold text-fg">{tr.error}</h1>
 				<p class="mb-6 text-lg text-fg-muted">{results.error}</p>
 				<Link href={standingsUrl}>{labels.backToStandings}</Link>
-			</div>
+			</Card>
 		</div>
 	{:else if !team || (!results.loading && !teamInfo)}
 		<NotFound title={labels.teamNotFound} href={standingsUrl} linkLabel={labels.backToStandings} />
@@ -202,11 +202,11 @@
 		</div>
 
 		{#if teamMatches.length === 0}
-			<div class="overflow-hidden rounded-lg border border-line bg-surface">
+			<Card class="overflow-hidden bg-surface p-0">
 				<div class="p-8 text-center">
 					<div class="text-fg-muted">{labels.noMatches}</div>
 				</div>
-			</div>
+			</Card>
 		{:else}
 			<TeamDetailMatches
 				matches={teamMatches}

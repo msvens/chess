@@ -3,7 +3,7 @@
 	 * Two ratings in, two expected scores out — the formula on the page, live.
 	 * Ports `ExpectedScoreWidget` from `app/elo/calculation/page.tsx`.
 	 */
-	import { TextField } from '@msvens/mellow-ui';
+	import { Card, TextField } from '@msvens/mellow-ui';
 	import { RATING_DIFFERENCE_CAP, calculateExpectedScore } from '$lib/api';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
@@ -22,7 +22,7 @@
 	const percent = (score: number) => `${Math.round(score * 100)}%`;
 </script>
 
-<div class="space-y-4 rounded-lg border border-line p-4">
+<Card class="space-y-4">
 	<h3 class="font-semibold text-fg">{t.title}</h3>
 	<div class="flex flex-col gap-4 sm:flex-row">
 		<TextField
@@ -60,4 +60,4 @@
 			</p>
 		</div>
 	{/if}
-</div>
+</Card>

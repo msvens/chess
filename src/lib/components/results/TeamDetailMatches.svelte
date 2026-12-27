@@ -14,7 +14,7 @@
 	 * players for its own averages and two components racing for one cache key
 	 * would fetch it twice.
 	 */
-	import { Link, Table } from '@msvens/mellow-ui';
+	import { Card, Link, Table } from '@msvens/mellow-ui';
 	import type { TableColumn } from '@msvens/mellow-ui';
 	import { getOpponentKind, normalizeEloLookupDate, type TournamentRoundResultDto } from '$lib/api';
 	import { formatBoardResult, getResultLabels } from '$lib/results/formatResult';
@@ -230,7 +230,7 @@
 {:else}
 	<div class="space-y-6">
 		{#each cards as card (card.key)}
-			<div class="overflow-hidden rounded-lg border border-line bg-surface">
+			<Card class="overflow-hidden bg-surface p-0">
 				<div class="border-b border-line px-4 py-2">
 					<div class="text-sm text-fg">
 						<span class="font-medium">
@@ -253,7 +253,7 @@
 						phoneDensity="micro"
 					/>
 				</div>
-			</div>
+			</Card>
 		{/each}
 	</div>
 {/if}

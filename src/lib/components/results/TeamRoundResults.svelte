@@ -9,7 +9,7 @@
 	 */
 	import { untrack } from 'svelte';
 	import RoundTabs from './RoundTabs.svelte';
-	import { Collapsible, Link, Table } from '@msvens/mellow-ui';
+	import { Card, Collapsible, Link, Table } from '@msvens/mellow-ui';
 	import type { TableColumn } from '@msvens/mellow-ui';
 	import { getOpponentKind, normalizeEloLookupDate, type TournamentRoundResultDto } from '$lib/api';
 	import {
@@ -213,7 +213,7 @@
 		<div class="text-fg-muted">{tr.roundByRound.noResults}</div>
 	</div>
 {:else}
-	<div class="overflow-hidden rounded-lg border border-line bg-surface">
+	<Card class="overflow-hidden bg-surface p-0">
 		<div class="border-b border-line p-4 md:p-6">
 			<h3 class="text-lg font-semibold text-fg">
 				{tr.roundByRound.title}
@@ -257,5 +257,5 @@
 				{/each}
 			</div>
 		</div>
-	</div>
+	</Card>
 {/if}

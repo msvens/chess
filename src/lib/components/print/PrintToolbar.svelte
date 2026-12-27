@@ -7,7 +7,7 @@
 	 * to print it and the action itself.
 	 */
 	import { goto } from '$app/navigation';
-	import { Button, Link, SegmentedControl, Select, Toggle } from '@msvens/mellow-ui';
+	import { Button, Card, Link, SegmentedControl, Select, Toggle } from '@msvens/mellow-ui';
 	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import type { FontMode } from '$lib/print/printStyle';
 	import { language } from '$lib/stores/language.svelte';
@@ -76,7 +76,7 @@
 	}
 </script>
 
-<div class="mb-6 space-y-2.5 rounded-lg border border-line bg-surface-hover/40 p-3 print:hidden">
+<Card class="mb-6 space-y-2.5 bg-surface-hover/40 p-3 print:hidden">
 	<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
 		<Link href="/results/{tournamentId}/{groupId}" color="muted" class="text-sm">
 			{print.back}
@@ -169,4 +169,4 @@
 			{print.printAction}
 		</Button>
 	</div>
-</div>
+</Card>

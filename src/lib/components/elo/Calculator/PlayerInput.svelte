@@ -8,7 +8,7 @@
 	 * shown for the chosen Elo type is derived here and in the parent from the
 	 * same `selectedRating`, so switching type never has to refetch or re-sync.
 	 */
-	import { Button, Notice, SegmentedControl, Select, TextField } from '@msvens/mellow-ui';
+	import { Button, Card, Notice, SegmentedControl, Select, TextField } from '@msvens/mellow-ui';
 	import PlayerSearchInput from '$lib/components/player/PlayerSearchInput.svelte';
 	import FidePlayerSearchInput from '$lib/components/player/FidePlayerSearchInput.svelte';
 	import { PlayerService, fideService, type MfideTopEntry } from '$lib/api';
@@ -156,7 +156,7 @@
 	{/if}
 {/snippet}
 
-<div class="space-y-3 rounded-lg border border-line p-4">
+<Card class="space-y-3">
 	<h3 class="font-semibold text-fg">{label}</h3>
 
 	{#if selection.lookedUp}
@@ -292,4 +292,4 @@
 			{lookupError}
 		</Notice>
 	{/if}
-</div>
+</Card>

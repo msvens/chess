@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { Card } from '@msvens/mellow-ui';
+</script>
+
 <!--
 	English text of the Elo "FinePrint" page. Ports `app/elo/fine-print/page.tsx`.
 	Prose with markup, so a component per language rather than translation keys;
@@ -36,27 +40,27 @@
 		</p>
 
 		<div class="grid gap-4 sm:grid-cols-3">
-			<div class="rounded-lg border border-line p-4">
+			<Card>
 				<div class="mb-1 text-2xl font-bold text-fg">K = 40</div>
 				<p class="text-sm text-fg">
 					For <strong>juniors</strong> (under 18 by end of calendar year) and
 					<strong>new players</strong> with fewer than 30 rated games. Allows rapid rating adjustment.
 				</p>
-			</div>
-			<div class="rounded-lg border border-line p-4">
+			</Card>
+			<Card>
 				<div class="mb-1 text-2xl font-bold text-fg">K = 20</div>
 				<p class="text-sm text-fg">
 					For players whose rating has <strong>never reached 2400</strong>. The standard K-factor
 					for most adult players.
 				</p>
-			</div>
-			<div class="rounded-lg border border-line p-4">
+			</Card>
+			<Card>
 				<div class="mb-1 text-2xl font-bold text-fg">K = 10</div>
 				<p class="text-sm text-fg">
 					For players whose rating has <strong>ever reached 2400</strong>, even if it later dropped
 					below. Provides stability at the top.
 				</p>
-			</div>
+			</Card>
 		</div>
 	</section>
 
