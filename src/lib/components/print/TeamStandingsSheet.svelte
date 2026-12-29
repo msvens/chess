@@ -27,6 +27,7 @@
 	let title = $derived(groupSuffix ? `${print.standings} – ${groupSuffix}` : print.standings);
 </script>
 
+<!-- Paper: black on white, the same in every theme. -->
 {#snippet columnHeader()}
 	<tr class="border-b-2 border-black text-left">
 		<th class="w-8 py-1 pr-2 text-right">{print.rank}</th>

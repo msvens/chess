@@ -51,7 +51,7 @@
 </script>
 
 <Card class="p-0">
-	<div class="grid grid-cols-7 rounded-t-lg border-b border-line bg-surface-hover/50">
+	<div class="grid grid-cols-7 rounded-t-box border-b border-line bg-surface-hover/50">
 		{#each row.cells as cell, index (cell.dayNumber)}
 			<div class="px-1 py-2 text-center {index === 6 ? '' : 'border-r border-line'}">
 				<div class="text-[10px] font-medium tracking-wide text-fg-muted uppercase sm:text-xs">
@@ -95,7 +95,7 @@
 						1} / span {segment.colSpan}; grid-row: {segment.laneIndex + 1}; {isOpen
 						? 'z-index: 20;'
 						: ''}"
-					class="relative self-start rounded-md border px-1.5 py-1 transition-opacity hover:opacity-90 {barClasses(
+					class="relative self-start rounded-field border px-1.5 py-1 transition-opacity hover:opacity-90 {barClasses(
 						tournament.type
 					)}"
 				>
@@ -107,14 +107,14 @@
 						<a
 							href="/results/{tournament.id}/{segment.groups[0].id}"
 							aria-label={tournament.name}
-							class="absolute inset-0 z-0 cursor-pointer rounded-md"
+							class="absolute inset-0 z-0 cursor-pointer rounded-field"
 						></a>
 					{:else}
 						<button
 							type="button"
 							onclick={() => (open = { tournamentId: tournament.id, colOffset: segment.colOffset })}
 							aria-label={tournament.name}
-							class="absolute inset-0 z-0 cursor-pointer rounded-md"
+							class="absolute inset-0 z-0 cursor-pointer rounded-field"
 						></button>
 					{/if}
 

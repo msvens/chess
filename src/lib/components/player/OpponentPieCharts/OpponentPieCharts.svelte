@@ -32,7 +32,10 @@
 
 	let t = $derived(getTranslation(language.current).pages.playerDetail.opponentsTab);
 
-	/** Bound to position, as the original bound them to the array index. */
+	/**
+	 * Win, draw, loss, bound to position as the original bound them to the array
+	 * index. Data colours: fixed, so a chart means the same in every theme.
+	 */
 	const COLOURS = ['#22c55e', '#6b7280', '#ef4444'] as const;
 
 	const slicesOf = (

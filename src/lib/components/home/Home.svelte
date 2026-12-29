@@ -38,7 +38,7 @@
 	);
 
 	const partnerLinkClass =
-		'rounded-(--ui-radius-box) border-(length:--ui-border-width) border-line p-5 transition-colors hover:border-fg-muted';
+		'rounded-box border-(length:--ui-border-width) border-line p-5 transition-colors hover:border-fg-muted';
 	const partnerHeadingClass = 'mb-3 text-xs tracking-wide text-fg-muted uppercase';
 </script>
 

@@ -82,7 +82,7 @@
 					onclick={() => onSelect(cell.date)}
 					aria-label={label(cell)}
 					aria-pressed={selected}
-					class="flex flex-col items-center rounded-lg py-1 transition-colors hover:bg-surface-hover
+					class="flex flex-col items-center rounded-field py-1 transition-colors hover:bg-surface-hover
 						{selected ? 'ring-2 ring-accent ring-inset' : ''}"
 				>
 					{#if isWeek}

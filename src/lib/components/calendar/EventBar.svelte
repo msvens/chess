@@ -60,7 +60,7 @@
 		`position: absolute; top: ${top}px; height: ${height}px; left: calc(${left}% + 2px); width: calc(${width}% - 4px)`
 	);
 	let classes = $derived(
-		`flex items-center gap-0.5 overflow-hidden rounded border px-1 text-left text-[10px] leading-none transition-opacity hover:opacity-80 sm:text-xs ${barClasses(segment.tournament.type)}`
+		`flex items-center gap-0.5 overflow-hidden rounded-field border px-1 text-left text-[10px] leading-none transition-opacity hover:opacity-80 sm:text-xs ${barClasses(segment.tournament.type)}`
 	);
 </script>
 

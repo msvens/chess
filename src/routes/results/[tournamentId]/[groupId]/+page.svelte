@@ -711,6 +711,7 @@
 										{#if selectedPrize && prizeIds}
 											<!-- Name the prize, so a shortened table is never read as
 											     the full standings. -->
+											<!-- Purple: a category, not a status, so the same in every theme. -->
 											<Badge
 												class="ml-2 bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400"
 											>
@@ -914,6 +915,7 @@
 											<Badge tone="info" class="ml-2">{tr.womenFilter.toggleLabel}</Badge>
 										{/if}
 										{#if selectedPrize && prizeIds}
+											<!-- Purple: a category, not a status, so the same in every theme. -->
 											<Badge
 												class="ml-2 bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400"
 											>

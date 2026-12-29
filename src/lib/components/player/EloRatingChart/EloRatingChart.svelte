@@ -430,7 +430,7 @@
 
 		{#if hovered}
 			<div
-				class="pointer-events-none absolute rounded border border-line bg-surface px-2 py-1.5 shadow-lg"
+				class="pointer-events-none absolute rounded-box border-(length:--ui-border-width) border-panel bg-surface-raised px-2 py-1.5 shadow-menu"
 				style="left: {tooltipLeft}px; top: {tooltipTop}px"
 				bind:clientWidth={measuredTipWidth}
 				bind:clientHeight={measuredTipHeight}

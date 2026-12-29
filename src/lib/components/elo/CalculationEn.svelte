@@ -10,7 +10,7 @@
 			The foundation of the Elo system is the <em>expected score</em> &mdash; a prediction of how likely
 			you are to score points against a given opponent. The formula is:
 		</p>
-		<div class="rounded-lg bg-surface-hover/50 p-4 text-center font-mono text-sm text-fg">
+		<div class="rounded-box bg-surface-hover/50 p-4 text-center font-mono text-sm text-fg">
 			E = 1 / (1 + 10<sup>(R<sub>opponent</sub> - R<sub>player</sub>) / 400</sup>)
 		</div>
 		<p class="mt-3 leading-relaxed text-fg">
@@ -31,7 +31,7 @@
 			After a game, your rating changes based on how your actual result compares to the expected
 			score:
 		</p>
-		<div class="rounded-lg bg-surface-hover/50 p-4 text-center font-mono text-sm text-fg">
+		<div class="rounded-box bg-surface-hover/50 p-4 text-center font-mono text-sm text-fg">
 			&Delta;R = K &times; (S - E)
 		</div>
 		<p class="mt-3 leading-relaxed text-fg">Where:</p>

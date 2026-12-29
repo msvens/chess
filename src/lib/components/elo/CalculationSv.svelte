@@ -10,7 +10,7 @@
 			Grunden i Elo-systemet är det <em>förväntade resultatet</em> &mdash; en förutsägelse av hur sannolikt
 			det är att du tar poäng mot en given motståndare. Formeln är:
 		</p>
-		<div class="rounded-lg bg-surface-hover/50 p-4 text-center font-mono text-sm text-fg">
+		<div class="rounded-box bg-surface-hover/50 p-4 text-center font-mono text-sm text-fg">
 			E = 1 / (1 + 10<sup>(R<sub>motståndare</sub> - R<sub>spelare</sub>) / 400</sup>)
 		</div>
 		<p class="mt-3 leading-relaxed text-fg">
@@ -31,7 +31,7 @@
 			Efter ett parti ändras din rating baserat på hur ditt faktiska resultat jämförs med det
 			förväntade:
 		</p>
-		<div class="rounded-lg bg-surface-hover/50 p-4 text-center font-mono text-sm text-fg">
+		<div class="rounded-box bg-surface-hover/50 p-4 text-center font-mono text-sm text-fg">
 			&Delta;R = K &times; (S - E)
 		</div>
 		<p class="mt-3 leading-relaxed text-fg">Där:</p>

@@ -30,7 +30,7 @@
 		aria-selected={selected}
 		onclick={() => onSelect(item.id)}
 		title={item.tooltip}
-		class="w-full rounded text-left text-sm transition-colors hover:bg-surface-hover {padding} {selected
+		class="w-full rounded-field text-left text-sm transition-colors hover:bg-surface-hover {padding} {selected
 			? 'bg-surface-hover font-medium text-fg'
 			: 'text-fg-muted'}"
 	>

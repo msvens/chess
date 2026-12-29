@@ -59,6 +59,7 @@
 		{#snippet sheetHeader()}
 			<header class="mb-3">
 				<h1 class="text-lg font-bold">{sheetTitle(group)}</h1>
+				<!-- Paper: black on white, the same in every theme. -->
 				<div class="text-xs text-gray-700">
 					{data.tournament.start} – {data.tournament.end}{data.tournament.city
 						? ` · ${data.tournament.city}`

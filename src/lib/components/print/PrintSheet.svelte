@@ -43,6 +43,7 @@
 {/snippet}
 
 {#if rows.length === 0}
+	<!-- Paper: black on white, the same in every theme. -->
 	<div class="print-page text-black" style="font-size: {fontPx}px">
 		{@render sheetHeader()}
 		{@render heading()}

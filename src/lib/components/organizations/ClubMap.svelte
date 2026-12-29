@@ -118,5 +118,5 @@
 
 <div
 	bind:this={container}
-	class="h-[70vh] min-h-[420px] w-full overflow-hidden rounded-(--ui-radius-box) border-(length:--ui-border-width) border-line"
+	class="h-[70vh] min-h-[420px] w-full overflow-hidden rounded-box border-(length:--ui-border-width) border-line"
 ></div>

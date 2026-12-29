@@ -60,7 +60,7 @@
 	<Notice tone="error">{message}</Notice>
 {:else if busy}
 	<div
-		class="flex h-[70vh] min-h-[420px] w-full items-center justify-center rounded-(--ui-radius-box) border-(length:--ui-border-width) border-line text-sm text-fg-muted"
+		class="flex h-[70vh] min-h-[420px] w-full items-center justify-center rounded-box border-(length:--ui-border-width) border-line text-sm text-fg-muted"
 	>
 		{t.loading}
 	</div>
