@@ -110,6 +110,7 @@
 				     recharts in taking `Math.abs`, so an unmeasured card would draw a
 				     4.5px pie rather than none. -->
 				{#if width > 0}
+					<!-- Slice colours and their white edges are data, the same in every theme. -->
 					<svg {width} height={CHART_HEIGHT} aria-hidden="true">
 						{#each laid as arc (arc.label)}
 							{#if arc.kind === 'whole'}
@@ -145,7 +146,7 @@
 
 					{#if hovered && pointer}
 						<div
-							class="pointer-events-none absolute rounded border border-line bg-surface px-2 py-1.5 shadow-lg"
+							class="pointer-events-none absolute rounded-box border-(length:--ui-border-width) border-panel bg-surface-raised px-2 py-1.5 shadow-menu"
 							style="left: {pointer.x + 10}px; top: {pointer.y}px"
 						>
 							<p class="text-xs font-medium text-fg">

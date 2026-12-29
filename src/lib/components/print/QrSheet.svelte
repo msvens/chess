@@ -25,6 +25,7 @@
 	let shown = $derived(`${SITE_URL}${path}`.replace(/^https?:\/\//, ''));
 </script>
 
+<!-- Paper: black on white, the same in every theme. -->
 <div class="print-page text-black">
 	{@render sheetHeader()}
 	{#if groupSuffix}<h2 class="text-base font-bold">{groupSuffix}</h2>{/if}

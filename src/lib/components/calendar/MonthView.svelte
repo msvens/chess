@@ -101,7 +101,7 @@
 </script>
 
 <Card class="p-0">
-	<div class="grid grid-cols-7 rounded-t-lg border-b border-line bg-surface-hover/50">
+	<div class="grid grid-cols-7 rounded-t-box border-b border-line bg-surface-hover/50">
 		{#each weekdayLabels as label (label)}
 			<div
 				class="px-1 py-1.5 text-center text-[10px] font-medium tracking-wide text-fg-muted uppercase sm:text-xs"

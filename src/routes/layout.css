@@ -2,29 +2,28 @@
 @import '@msvens/mellow-ui/theme.css';
 
 /*
- * Geist, self-hosted. The Next app pulled these through next/font/google, which
- * exposed them as the two CSS variables below; keeping the same variable names
- * means no component has to know the font source changed.
+ * Geist, self-hosted: chess's own fonts, used unless a mellow-ui theme names one.
+ * Opting in like this makes `font-sans` and `font-mono` follow the theme too.
  */
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 
-:root {
-	--font-geist-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-	--font-geist-mono: 'Geist Mono Variable', ui-monospace, monospace;
+@theme inline {
+	--font-sans: var(--ui-font, 'Geist Variable', ui-sans-serif, system-ui, sans-serif);
+	--font-mono: var(--ui-font-mono, 'Geist Mono Variable', ui-monospace, monospace);
 }
 
 /* Class-based dark mode comes from mellow-ui's theme.css: the pre-paint script in
    app.html and the theme store toggle `.dark` on <html>. */
 
-:root {
-	/* Keeps the shadow chess has always had on dropdown buttons. */
+:root:not([data-ui-theme]) {
+	/* Keeps the shadow chess has always had on dropdown buttons, in the default
+	   theme only: another theme decides its own. */
 	--ui-dropdown-shadow: var(--shadow-lg);
 }
 
 body {
 	@apply bg-surface text-fg antialiased;
-	font-family: var(--font-geist-sans);
 }
 
 @layer utilities {
@@ -33,7 +32,8 @@ body {
 	}
 }
 
-/* --- Print: A4 tournament sheets (pairing lists + standings) --- */
+/* --- Print: A4 tournament sheets (pairing lists + standings) ---
+   Paper, so its colours are fixed: the same in every theme. */
 @page {
 	size: A4;
 	margin: 14mm;

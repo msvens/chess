@@ -1,6 +1,7 @@
 /**
  * One colour per rating, shared by the rating chart's lines and the monthly
- * estimate's dots, so a time control reads the same in both.
+ * estimate's dots, so a time control reads the same in both. Data colours:
+ * fixed in every theme.
  */
 export const RATING_COLOURS = {
 	lask: '#d97706',

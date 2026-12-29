@@ -38,8 +38,9 @@
 				type="button"
 				{...props}
 				aria-label={cal.colors}
-				class="flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-line px-2 text-xs font-medium text-fg-muted transition-colors hover:bg-surface-hover md:text-sm"
+				class="flex h-8 shrink-0 items-center gap-1.5 rounded-button border-(length:--ui-border-width) border-line px-2 text-xs font-medium text-fg-muted transition-colors hover:bg-surface-hover md:text-sm"
 			>
+				<!-- Tournament-type colours: data, the same in every theme. -->
 				<span aria-hidden="true" class="flex gap-0.5">
 					<span class="h-2 w-2 rounded-full bg-rose-500"></span>
 					<span class="h-2 w-2 rounded-full bg-emerald-500"></span>

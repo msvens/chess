@@ -25,6 +25,7 @@
 	);
 </script>
 
+<!-- Black on white in every theme: a scanner needs the contrast. -->
 <svg
 	role="img"
 	aria-label={label}
