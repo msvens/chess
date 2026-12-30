@@ -28,6 +28,12 @@ export interface PlayerDateRequest {
 }
 
 const cache = new PlayerDateCache();
+/**
+ * Pairs a `fetchManyByDate` is still fetching, to the promise that settles
+ * them. A second call while the first runs waits for it rather than asking
+ * the API again for the same players.
+ */
+const inFlight: Record<string, Promise<void>> = {};
 let service: PlayerService | undefined;
 
 function api(): PlayerService {
@@ -81,7 +87,8 @@ export const playerCache = {
 	 * pages reading the cache fill in progressively; `onProgress` counts them,
 	 * starting at `(0, total)` once the size is known. Anything not found —
 	 * missing or failed — is negative-cached; otherwise a player the API cannot
-	 * answer for is retried on every render forever.
+	 * answer for is retried on every render forever. Pairs another call is
+	 * already fetching are waited for, not asked for again.
 	 */
 	async fetchManyByDate(
 		requests: PlayerDateRequest[],
@@ -89,44 +96,64 @@ export const playerCache = {
 	): Promise<void> {
 		// Keyed by cache key, so a pair asked for twice in one call is fetched once.
 		const missing: Record<string, PlayerDateRequest> = {};
+		const pending: Promise<void>[] = [];
 		for (const request of requests) {
 			const date = normalizeEloLookupDate(request.date);
 			const key = getPlayerDateCacheKey(request.playerId, date);
-			if (!cache.has(key)) missing[key] = { playerId: request.playerId, date };
+			if (cache.has(key)) continue;
+			const fetching = inFlight[key];
+			if (fetching) {
+				if (!pending.includes(fetching)) pending.push(fetching);
+			} else missing[key] = { playerId: request.playerId, date };
 		}
 		const keys = Object.keys(missing);
-		if (keys.length === 0) return;
-
-		let done = 0;
-		onProgress?.(0, keys.length);
-
-		const results = await api()
-			.getPlayerInfoBatch(
-				keys.map((key) => ({
-					id: missing[key].playerId,
-					date: getMonthStartString(missing[key].date)
-				})),
-				{
-					onItem: (result, i) => {
-						cache.setFromResult(keys[i], result.status === 200 ? result.data : null);
-						onProgress?.(++done, keys.length);
-					}
-				}
-			)
-			.catch(() => []);
-
-		// The returned array is the complete answer; `onItem` only gets results in
-		// earlier. Store whatever it did not deliver, and record a pair a failed
-		// batch left unanswered as a miss like any other failure.
-		keys.forEach((key, i) => {
-			if (cache.has(key)) return;
-			const result = results[i];
-			cache.setFromResult(key, result?.status === 200 ? result.data : null);
-		});
+		if (keys.length > 0) {
+			const fetched = fetchMissing(keys, missing, onProgress).finally(() => {
+				for (const key of keys) delete inFlight[key];
+			});
+			for (const key of keys) inFlight[key] = fetched;
+			pending.push(fetched);
+		}
+		await Promise.all(pending);
 	},
 
 	/** Test seam — the cache is a module singleton and tests need a clean one. */
 	_reset(): void {
 		cache.clear();
+		for (const key of Object.keys(inFlight)) delete inFlight[key];
 	}
 };
+
+/** One batch for `fetchManyByDate`: fetches `keys`, none of them cached or in flight. */
+async function fetchMissing(
+	keys: string[],
+	missing: Record<string, PlayerDateRequest>,
+	onProgress?: (done: number, total: number) => void
+): Promise<void> {
+	let done = 0;
+	onProgress?.(0, keys.length);
+
+	const results = await api()
+		.getPlayerInfoBatch(
+			keys.map((key) => ({
+				id: missing[key].playerId,
+				date: getMonthStartString(missing[key].date)
+			})),
+			{
+				onItem: (result, i) => {
+					cache.setFromResult(keys[i], result.status === 200 ? result.data : null);
+					onProgress?.(++done, keys.length);
+				}
+			}
+		)
+		.catch(() => []);
+
+	// The returned array is the complete answer; `onItem` only gets results in
+	// earlier. Store whatever it did not deliver, and record a pair a failed
+	// batch left unanswered as a miss like any other failure.
+	keys.forEach((key, i) => {
+		if (cache.has(key)) return;
+		const result = results[i];
+		cache.setFromResult(key, result?.status === 200 ? result.data : null);
+	});
+}
