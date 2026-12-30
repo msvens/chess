@@ -115,18 +115,30 @@ describe('JgpStandings', () => {
 		expect(screen.queryByRole('link', { name: 'Äldre spelare' })).toBeNull();
 	});
 
-	it('fetches every player’s rating in the division in one batch, and explains the Elo column', async () => {
+	it('fetches ratings for the age class on screen only, and explains the Elo column', async () => {
 		respond([
 			table('2013', [row({ memberId: 11 })]),
 			table('2014', [row({ memberId: 12 }), row({ memberId: 13, placement: 2 })])
 		]);
-		setup();
+		const user = setup();
 		await screen.findByRole('link', { name: 'Anna Svensson' });
 
-		expect(fetchManyByDate).toHaveBeenCalledTimes(1);
-		const requested = fetchManyByDate.mock.calls[0][0] as { playerId: number }[];
-		expect(requested.map((request) => request.playerId)).toEqual([11, 12, 13]);
+		const requested = () =>
+			fetchManyByDate.mock.calls.map((call) =>
+				(call[0] as { playerId: number }[]).map((request) => request.playerId)
+			);
+		expect(requested()).toEqual([[11]]);
 		expect(screen.getByText(/Vi visar Snabb Elo eftersom/)).toBeInTheDocument();
+
+		await user.click(tab('2014'));
+		expect(requested()).toEqual([[11], [12, 13]]);
+	});
+
+	it('fetches no ratings while the birth year shows instead', async () => {
+		localStorage.setItem('junior-jgp-info-column', 'born');
+		setup();
+		await screen.findByRole('link', { name: 'Anna Svensson' });
+		expect(fetchManyByDate).not.toHaveBeenCalled();
 	});
 
 	it('switches between Elo and birth year, and remembers it', async () => {

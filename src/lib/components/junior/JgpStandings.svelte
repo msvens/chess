@@ -8,8 +8,9 @@
 	 * class; girls is one combined ranking, which arrives as a single unlabelled
 	 * table.
 	 *
-	 * The table's Elo column reads the player cache; one batch fills it for every
-	 * player in the division.
+	 * The table's Elo column reads the player cache, filled for the table on
+	 * screen only, and only while that column shows. A division has hundreds of
+	 * players, and asking for all of them at once once overwhelmed SSF.
 	 */
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
@@ -60,18 +61,19 @@
 	});
 
 	let tables = $derived(standings.tables);
+	let active = $derived(
+		tables?.find((table) => table.label === selectedAge) ?? tables?.[0] ?? null
+	);
 
 	$effect(() => {
-		const memberIds = tables?.flatMap((table) => table.rows.map((row) => row.memberId)) ?? [];
+		if (infoColumn !== 'elo') return;
+		const memberIds = active?.rows.map((row) => row.memberId) ?? [];
 		if (memberIds.length === 0) return;
 		const now = Date.now();
 		untrack(() =>
 			playerCache.fetchManyByDate(memberIds.map((playerId) => ({ playerId, date: now })))
 		);
 	});
-	let active = $derived(
-		tables?.find((table) => table.label === selectedAge) ?? tables?.[0] ?? null
-	);
 	let lastUpdated = $derived(
 		standings.lastUpdated ? formatDay(new Date(standings.lastUpdated), language.current) : null
 	);

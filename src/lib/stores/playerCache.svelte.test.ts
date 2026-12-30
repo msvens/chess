@@ -115,6 +115,31 @@ describe('playerCache', () => {
 		expect(playerCache.status(2, AUG)).toBe('found');
 	});
 
+	// A second call while the first is still fetching used to ask for every
+	// player again; with hundreds of them that doubles the load on SSF.
+	it('waits for pairs another call is already fetching, instead of asking twice', async () => {
+		let answer!: () => void;
+		getPlayerInfo.mockImplementation(
+			(id: number) =>
+				new Promise((resolve) => {
+					answer = () => resolve({ status: 200, data: player(id) });
+				})
+		);
+
+		const first = playerCache.fetchManyByDate([{ playerId: 1, date: AUG }]);
+		let secondDone = false;
+		const second = playerCache
+			.fetchManyByDate([{ playerId: 1, date: AUG }])
+			.then(() => (secondDone = true));
+		await Promise.resolve();
+		expect(secondDone).toBe(false);
+
+		answer();
+		await Promise.all([first, second]);
+		expect(getPlayerInfo).toHaveBeenCalledTimes(1);
+		expect(playerCache.status(1, AUG)).toBe('found');
+	});
+
 	it('stores each player as it arrives, before the whole batch is done', async () => {
 		// Player 2 answers at once, player 1 only when released.
 		let release: () => void = () => {};
