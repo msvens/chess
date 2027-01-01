@@ -74,8 +74,9 @@ The Next app stays runnable for side-by-side diffing until cutover; its
 
 # The `/api` proxy is mandatory
 
-SSF answers a CORS preflight with **403**, and the SDK sets `Content-Type: application/json` on
-every request (including bodyless GETs), which forces one. Calling SSF directly from the browser
+SSF grants no CORS access (its preflight answer has no `Access-Control-Allow-Origin`), and the
+SDK sets `Content-Type: application/json` on every request (including bodyless GETs), which forces
+a preflight. Calling SSF directly from the browser
 cannot work. Dev: the Vite proxy in `vite.config.ts`. Prod: nginx.
 
 **Never normalise trailing slashes in either proxy.** The SSF API is inconsistent: GET endpoints

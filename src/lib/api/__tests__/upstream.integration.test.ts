@@ -13,8 +13,8 @@
  * duplicating it would just mean maintaining the same assertions twice.
  *
  * What remains is what the SDK has no reason to check: that a trailing slash still
- * changes the outcome (it only matters because we rewrite paths), and that the CORS
- * preflight still fails (a browser concern; the SDK is node-only).
+ * changes the outcome (it only matters because we rewrite paths), and that SSF still
+ * grants no CORS access (a browser concern; the SDK is node-only).
  *
  * Excluded from `pnpm test` and run by `pnpm test:integration` (see
  * .github/workflows/integration.yml), so a flaky upstream cannot block a merge.
@@ -51,10 +51,12 @@ describe.skipIf(await ssfUnreachable())('SSF upstream contract', () => {
 		expect(res.status).toBe(404);
 	});
 
-	// Why the proxy exists at all: SSF rejects the CORS preflight, and the SDK
-	// forces one by sending Content-Type on every request. If this ever stops
-	// being a 403, a direct-from-browser build becomes possible — worth knowing.
-	it('still rejects the CORS preflight that makes a proxy mandatory', async () => {
+	// Why the proxy exists at all: the SDK forces a CORS preflight by sending
+	// Content-Type on every request, and SSF's answer grants no access. The status
+	// doesn't matter (403 until 2026-12-29, 200 since): a browser blocks the request
+	// whenever Access-Control-Allow-Origin is missing. If SSF ever sends it, a
+	// direct-from-browser build becomes possible — worth knowing.
+	it('still grants no CORS access, so a proxy stays mandatory', async () => {
 		const res = await fetch(`${SSF_BASE}/organisation/districts`, {
 			method: 'OPTIONS',
 			headers: {
@@ -63,7 +65,7 @@ describe.skipIf(await ssfUnreachable())('SSF upstream contract', () => {
 				'Access-Control-Request-Headers': 'content-type'
 			}
 		});
-		expect(res.status).toBe(403);
+		expect(res.headers.get('access-control-allow-origin')).toBeNull();
 	});
 });
 
