@@ -10,7 +10,12 @@
 	 */
 	import type { Snippet } from 'svelte';
 	import PrintSheet from './PrintSheet.svelte';
-	import { formatPlayerName, hasStandings, type TournamentEndResultDto } from '$lib/api';
+	import {
+		formatPlayerName,
+		hasStandings,
+		sortTournamentEndResultsByPlace,
+		type TournamentEndResultDto
+	} from '$lib/api';
 	import { formatQualityPoints } from '$lib/results/formatResult';
 	import { seedOrder } from '$lib/results/seeding';
 	import { language } from '$lib/stores/language.svelte';
@@ -31,9 +36,7 @@
 	let print = $derived(getTranslation(language.current).pages.tournamentResults.print);
 	let placed = $derived(hasStandings(standings));
 	let rows = $derived(
-		placed
-			? [...standings].sort((a, b) => a.place - b.place)
-			: seedOrder(standings, rankingAlgorithm)
+		placed ? sortTournamentEndResultsByPlace(standings) : seedOrder(standings, rankingAlgorithm)
 	);
 	// Seed numbers come from the row's position, since no field carries them.
 	let seedNumber = $derived(new Map(rows.map((row, i) => [row.contenderId, i + 1])));

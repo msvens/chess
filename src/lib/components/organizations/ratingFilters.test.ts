@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { PlayerCategory, RatingType } from '$lib/api';
+import { parseLocalDate, PlayerCategory, RatingType } from '$lib/api';
 import { getTranslation } from '$lib/translations';
 import {
 	dateItems,
 	formatDateLocal,
 	getDefaultRatingFilters,
 	memberTypeItems,
-	parseDateLocal,
 	ratingTypeItems
 } from './ratingFilters';
 
@@ -18,10 +17,11 @@ describe('date round-trip', () => {
 
 	// The React version formatted locally but parsed with `new Date(str)`, which the
 	// spec treats as UTC. Harmless at UTC+1/+2, wrong in any negative offset — and
-	// asymmetric either way. These two must be exact inverses.
+	// asymmetric either way. The dropdown parses with the SDK's `parseLocalDate`, which
+	// must be the exact inverse of `formatDateLocal`.
 	it('parses back to the same local date it formatted', () => {
 		for (const d of [new Date(2026, 0, 1), new Date(2026, 7, 1), new Date(2026, 11, 31)]) {
-			const round = parseDateLocal(formatDateLocal(d));
+			const round = parseLocalDate(formatDateLocal(d));
 			expect(round.getFullYear()).toBe(d.getFullYear());
 			expect(round.getMonth()).toBe(d.getMonth());
 			expect(round.getDate()).toBe(d.getDate());
@@ -29,7 +29,7 @@ describe('date round-trip', () => {
 	});
 
 	it('parses to local midnight, not UTC midnight', () => {
-		const parsed = parseDateLocal('2026-08-01');
+		const parsed = parseLocalDate('2026-08-01');
 		expect(parsed.getHours()).toBe(0);
 		expect(parsed.getDate()).toBe(1);
 	});

@@ -7,12 +7,11 @@
 	import { toSelectOptions } from '$lib/components/ui/listItems';
 	import { language } from '$lib/stores/language.svelte';
 	import { getTranslation } from '$lib/translations';
-	import { PlayerCategory, RatingType } from '$lib/api';
+	import { parseLocalDate, PlayerCategory, RatingType } from '$lib/api';
 	import {
 		dateItems,
 		formatDateLocal,
 		memberTypeItems,
-		parseDateLocal,
 		ratingTypeItems,
 		type RatingFiltersValue
 	} from './ratingFilters';
@@ -37,7 +36,7 @@
 	<Select
 		options={toSelectOptions(dates)}
 		value={formatDateLocal(value.ratingDate)}
-		onchange={(id) => onChange({ ...value, ratingDate: parseDateLocal(String(id)) })}
+		onchange={(id) => onChange({ ...value, ratingDate: parseLocalDate(String(id)) })}
 		label={labels.dateLabel}
 		placeholder={t.components.selectableList.selectPlaceholder}
 		compact
