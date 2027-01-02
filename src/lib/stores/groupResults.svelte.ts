@@ -22,6 +22,7 @@ import {
 	getOpponentKind,
 	getPlayerRatingStrict,
 	isGrandPrix,
+	isSchackfyran,
 	isTeamPairing,
 	isTeamTournament,
 	type PlayerInfoDto,
@@ -78,13 +79,13 @@ export class GroupResultsState {
 	}
 
 	/**
-	 * True for Schackfyran and friends: a team competition whose pairings are
+	 * True for Schackfyran: a team competition whose pairings are
 	 * individual. No team-standings endpoint exists upstream for this shape, so
 	 * the page shows a notice instead of results.
 	 */
 	get isIndividuallyPairedTeam(): boolean {
 		const type = this.tournament?.type;
-		return type != null && isTeamTournament(type) && !isTeamPairing(type);
+		return type != null && isSchackfyran(type);
 	}
 
 	/**
@@ -199,10 +200,7 @@ export class GroupResultsState {
 	): Promise<void> {
 		// Schackfyran: nothing to fetch, and asking would 404. A series: the API
 		// answers, but with nothing in it.
-		if (
-			(isTeamTournament(tournamentType) && !isTeamPairing(tournamentType)) ||
-			isGrandPrix(tournamentType)
-		) {
+		if (isSchackfyran(tournamentType) || isGrandPrix(tournamentType)) {
 			this.#clearResults();
 			this.lastUpdated = Date.now();
 			return;
