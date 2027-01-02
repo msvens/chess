@@ -45,6 +45,7 @@
 	import TeamRoundResults from '$lib/components/results/TeamRoundResults.svelte';
 	import TeamRoundStandingsTable from '$lib/components/results/TeamRoundStandingsTable.svelte';
 	import {
+		findTournamentGroup,
 		getOpponentKind,
 		getTournamentStatus,
 		hasIndividualPerformance,
@@ -53,7 +54,7 @@
 		resolvePrizeMembers,
 		type TournamentRoundResultDto
 	} from '$lib/api';
-	import { findClassForGroup, firstGroupOf, flattenClasses } from '$lib/results/classTree';
+	import { firstGroupOf, flattenClasses } from '$lib/results/classTree';
 	import { formatTeamId } from '$lib/results/teamId';
 	import { teamNameOrId } from '$lib/results/teamNames';
 	import { formatIndividualRowResult, getResultLabels } from '$lib/results/formatResult';
@@ -173,7 +174,13 @@
 	// --- Class and group selectors ---
 
 	let allClasses = $derived(flattenClasses(results.tournament));
-	let selectedClass = $derived(findClassForGroup(allClasses, groupId));
+	let selectedClass = $derived(
+		results.tournament
+			? (findTournamentGroup(results.tournament, groupId)?.parentClass ?? null)
+			: null
+	);
+	// Not the SDK's `hasMultipleClasses`: that is only there when the group is found,
+	// and the class picker must still show for a group id the tournament lacks.
 	let hasMultipleClasses = $derived(allClasses.length > 1);
 	let hasMultipleGroups = $derived((selectedClass?.groups?.length ?? 0) > 1);
 	/** Every class is a single group (Lag-DM's divisions): the classes are the list to pick from. */

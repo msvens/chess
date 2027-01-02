@@ -8,19 +8,20 @@
  * results detail layout does not — that page only ever has one group.
  */
 import {
+	allGroups,
 	ResultsService,
 	TournamentService,
 	findTournamentGroup,
+	isSchackfyran,
 	isTeamPairing,
-	isTeamTournament,
 	type PlayerInfoDto,
 	type TeamTournamentEndResultDto,
-	type TournamentClassDto,
 	type TournamentClassGroupDto,
 	type TournamentDto,
 	type TournamentEndResultDto,
 	type TournamentRoundResultDto
 } from '$lib/api';
+import { flattenClasses } from '$lib/results/classTree';
 
 /**
  * Which endpoints a tournament's results live behind.
@@ -38,16 +39,15 @@ import {
  * printing them works against that. The notice, and a link to the official
  * site, is the whole sheet.
  *
- * The predicate pair is the store's rather than `isSchackfyran` so the two
- * classifications provably agree; today they are the same set, since
- * `isTeamTournament` minus `isTeamPairing` is exactly Schackfyran.
+ * The results store uses the same `isSchackfyran`, so the two classifications
+ * agree.
  */
 export type GroupKind = 'individual' | 'team' | 'individuallyPairedTeam';
 
 export function groupKindOf(tournamentType: number | null | undefined): GroupKind {
 	if (tournamentType == null) return 'individual';
 	if (isTeamPairing(tournamentType)) return 'team';
-	if (isTeamTournament(tournamentType)) return 'individuallyPairedTeam';
+	if (isSchackfyran(tournamentType)) return 'individuallyPairedTeam';
 	return 'individual';
 }
 
@@ -76,23 +76,9 @@ export interface PrintData {
 	groups: PrintGroupData[];
 }
 
-/** The class tree flattened, root classes and their subclasses, in order. */
-function flattenClasses(tournament: TournamentDto): TournamentClassDto[] {
-	const out: TournamentClassDto[] = [];
-	const walk = (c: TournamentClassDto) => {
-		out.push(c);
-		c.subClasses?.forEach(walk);
-	};
-	tournament.rootClasses?.forEach(walk);
-	return out;
-}
-
 /** The first group in document order, which `/print/[tournamentId]` redirects to. */
 export function firstGroupId(tournament: TournamentDto): number | undefined {
-	for (const c of flattenClasses(tournament)) {
-		if (c.groups?.[0]) return c.groups[0].id;
-	}
-	return undefined;
+	return allGroups(tournament.rootClasses)[0]?.id;
 }
 
 export interface PrintGroupNav {

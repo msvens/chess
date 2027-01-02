@@ -11,11 +11,11 @@
  *   calendar showed it before game days. Presentation, so it stays here.
  */
 import {
+	allGroups,
 	getTournamentPlayDays,
 	isGrandPrix,
 	LONG_TOURNAMENT_DAYS,
 	parseLocalDate,
-	type TournamentClassDto,
 	type TournamentClassGroupDto,
 	type TournamentDto
 } from '$lib/api';
@@ -43,10 +43,6 @@ export interface PlayedEntry {
 	starts?: boolean;
 	/** The day is only the tournament's end. */
 	ends?: boolean;
-}
-
-function allGroups(classes: TournamentClassDto[] | null | undefined): Group[] {
-	return (classes ?? []).flatMap((c) => [...(c.groups ?? []), ...allGroups(c.subClasses)]);
 }
 
 /** Game days, by the SDK's rule. */

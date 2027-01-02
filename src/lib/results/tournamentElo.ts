@@ -20,6 +20,7 @@ import {
 	getKFactorForRating,
 	getPlayerPoints,
 	getPlayerRatingForRound,
+	isRatingDifferenceCapped,
 	isTouristBye,
 	MIN_RATED_GAMES_FOR_PERFORMANCE,
 	PointSystem,
@@ -146,9 +147,11 @@ export function ratedGame(
 		match.roundDate
 	);
 
+	// FIDE's 400-point rule holds everywhere except standard at 2650+.
+	const capped = isRatingDifferenceCapped(playerRating, ratingType);
 	return {
 		ratingType,
-		change: calculateRatingChange(playerRating, opponentRating, score, kFactor)
+		change: calculateRatingChange(playerRating, opponentRating, score, kFactor, { capped })
 	};
 }
 

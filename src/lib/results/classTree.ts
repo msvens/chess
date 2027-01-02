@@ -3,14 +3,14 @@
  *
  * A tournament holds `rootClasses`, each of which can nest `subClasses` to any
  * depth, and the groups a visitor can pick between hang off those classes. The
- * results page needs the tree flattened (for the class selector) and the class
- * that owns a given group (to know which selector entry is active).
+ * results page needs the tree flattened (for the class selector). The class
+ * that owns a given group is the SDK's `findTournamentGroup`.
  *
  * A plain module rather than part of the results store: this is a pure function
  * of the tournament DTO, and keeping it here means it can be tested against odd
- * shapes — deep nesting, empty classes, an unknown group id — without a store.
+ * shapes — deep nesting, empty classes — without a store.
  */
-import type { TournamentClassDto, TournamentClassGroupDto, TournamentDto } from '$lib/api';
+import type { TournamentClassDto, TournamentDto } from '$lib/api';
 
 /**
  * Every class in the tree, parents before their children (pre-order).
@@ -28,24 +28,6 @@ export function flattenClasses(tournament: TournamentDto | null | undefined): To
 
 	for (const root of tournament?.rootClasses ?? []) visit(root);
 	return classes;
-}
-
-/** The class holding `groupId`, or null when no class claims it. */
-export function findClassForGroup(
-	classes: readonly TournamentClassDto[],
-	groupId: number | null
-): TournamentClassDto | null {
-	if (groupId == null) return null;
-	return classes.find((cls) => cls.groups?.some((group) => group.id === groupId)) ?? null;
-}
-
-/** The group itself within its class. */
-export function findGroup(
-	cls: TournamentClassDto | null,
-	groupId: number | null
-): TournamentClassGroupDto | null {
-	if (!cls || groupId == null) return null;
-	return cls.groups?.find((group) => group.id === groupId) ?? null;
 }
 
 /**

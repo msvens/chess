@@ -1,10 +1,19 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { TournamentDto } from '$lib/api';
 import { formatDate, formatTimestamp, toTournamentRows } from './tournamentRows';
 
 describe('formatDate', () => {
 	it('formats to YYYY-MM-DD', () => {
 		expect(formatDate('2026-08-21')).toBe('2026-08-21');
+	});
+
+	it('keeps the date west of UTC, where a bare date parsed as UTC is the day before', () => {
+		vi.stubEnv('TZ', 'America/New_York');
+		try {
+			expect(formatDate('2026-08-21')).toBe('2026-08-21');
+		} finally {
+			vi.unstubAllEnvs();
+		}
 	});
 
 	it('renders a missing or unparseable date as a dash', () => {

@@ -20,17 +20,6 @@ export function formatDateLocal(date: Date): string {
 	return `${year}-${month}-${day}`;
 }
 
-/**
- * Parse a YYYY-MM-DD id back to local midnight.
- *
- * Not `new Date(str)`, which the spec parses as UTC — harmless at UTC+1/+2 but
- * asymmetric with `formatDateLocal` above, and wrong in any negative offset.
- */
-export function parseDateLocal(value: string): Date {
-	const [year, month, day] = value.split('-').map(Number);
-	return new Date(year, month - 1, day);
-}
-
 export function getDefaultRatingFilters(): RatingFiltersValue {
 	const now = new Date();
 	return {

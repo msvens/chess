@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+	calculateRatingChange,
 	getIndividualPerformance,
 	PointSystem,
 	ResultCode,
@@ -115,6 +116,18 @@ describe('ratedGame — the arithmetic', () => {
 		const junior = rate(match(), player({ rating: 1700 }, born), player({ rating: 1650 }))!;
 		const adult = rate(match(), player({ rating: 1700 }), player({ rating: 1650 }))!;
 		expect(Math.abs(junior.change)).toBeGreaterThan(Math.abs(adult.change));
+	});
+
+	it('drops the 400-point cap for a player rated 2650+ in standard only', () => {
+		// K is 10 at 2400+, in every time control. Beating someone 500 below is worth less uncapped.
+		const strong = player({ rating: 2700, rapidRating: 2700 });
+		const weak = player({ rating: 2200, rapidRating: 2200 });
+		const standard = rate(match(), strong, weak)!;
+		const rapid = rate(match({ roundRatedType: RoundRatedType.RAPID }), strong, weak)!;
+		const uncapped = calculateRatingChange(2700, 2200, 1, 10, { capped: false });
+		expect(standard.change).toBe(uncapped);
+		expect(standard.change).toBeLessThan(calculateRatingChange(2700, 2200, 1, 10));
+		expect(rapid.change).toBe(calculateRatingChange(2700, 2200, 1, 10));
 	});
 });
 
