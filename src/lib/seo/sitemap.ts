@@ -11,8 +11,8 @@
  * ongoing, upcoming and recently updated — and players are left out entirely;
  * Google reaches the rest through links.
  */
-import { isGrandPrix } from '@msvens/schack-se-sdk';
-import type { ClubDTO, DistrictDTO, TournamentClassDto, TournamentDto } from '$lib/api';
+import { allGroups, isGrandPrix } from '@msvens/schack-se-sdk';
+import type { ClubDTO, DistrictDTO, TournamentDto } from '$lib/api';
 import { filterClubs } from '../organizations/clubFilter';
 
 export const SITE_URL = 'https://chess.msvens.com';
@@ -50,13 +50,6 @@ export interface SitemapSources {
 	tournaments?: TournamentDto[];
 }
 
-function groupIds(classes: TournamentClassDto[] | null | undefined): number[] {
-	return (classes ?? []).flatMap((c) => [
-		...(c.groups ?? []).map((g) => g.id),
-		...groupIds(c.subClasses)
-	]);
-}
-
 /** `2026-11-15 19:20:06.000` → `2026-11-15`; anything else is left out. */
 function dateOf(value: string | null | undefined): string | undefined {
 	const day = value?.slice(0, 10);
@@ -92,8 +85,8 @@ export function sitemapEntries({
 			.filter((tournament) => !isGrandPrix(tournament.type))
 			.flatMap((tournament) => {
 				const lastmod = dateOf(tournament.latestUpdated);
-				return groupIds(tournament.rootClasses).map((groupId) => ({
-					path: `/results/${tournament.id}/${groupId}`,
+				return allGroups(tournament.rootClasses).map((group) => ({
+					path: `/results/${tournament.id}/${group.id}`,
 					...(lastmod ? { lastmod } : {})
 				}));
 			})

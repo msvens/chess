@@ -7,20 +7,18 @@
  *   lone group is usually named like it and Lag-DM would read `Div 2, Div 2`;
  * - several classes, several groups in this class: both (`Elit, Grupp 1`).
  */
-import { findTournamentGroup, type TournamentClassGroupDto, type TournamentDto } from '$lib/api';
+import {
+	allGroups,
+	findTournamentGroup,
+	type TournamentClassGroupDto,
+	type TournamentDto
+} from '$lib/api';
 
 export function groupLabel(tournament: TournamentDto, group: TournamentClassGroupDto): string {
 	const found = findTournamentGroup(tournament, group.id);
 	const className = found?.hasMultipleClasses ? found.parentClass.className : '';
 	if (!className) return group.name;
 	return (found?.parentClass.groups?.length ?? 0) > 1 ? `${className}, ${group.name}` : className;
-}
-
-function countGroups(classes: TournamentDto['rootClasses'] | null | undefined): number {
-	return (classes ?? []).reduce(
-		(sum, c) => sum + (c.groups?.length ?? 0) + countGroups(c.subClasses),
-		0
-	);
 }
 
 /**
@@ -33,6 +31,7 @@ export function titleGroupLabel(
 	group: TournamentClassGroupDto
 ): string | null {
 	const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
-	if (countGroups(tournament.rootClasses) <= 1 || same(group.name, tournament.name)) return null;
+	if (allGroups(tournament.rootClasses).length <= 1 || same(group.name, tournament.name))
+		return null;
 	return groupLabel(tournament, group);
 }
