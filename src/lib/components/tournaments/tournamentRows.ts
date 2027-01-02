@@ -7,7 +7,7 @@
  * midnight and 02:00 Swedish time those disagree and the row shows the previous
  * day's date beside this morning's time.
  */
-import type { TournamentDto } from '$lib/api';
+import { parseLocalDate, type TournamentDto } from '$lib/api';
 
 export interface TournamentRow {
 	tournamentId: number;
@@ -31,10 +31,14 @@ function toLocalTimeString(d: Date): string {
 	return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
-/** YYYY-MM-DD in local time, or "-" for an empty or unparseable value. */
+/**
+ * A tournament's YYYY-MM-DD date as is, or "-" for an empty or unparseable value.
+ * Not `new Date(value)`, which reads a bare date as UTC midnight: west of UTC
+ * that is the previous evening, so the row showed the day before.
+ */
 export function formatDate(value: string | null | undefined): string {
 	if (!value) return '-';
-	const date = new Date(value);
+	const date = parseLocalDate(value);
 	if (Number.isNaN(date.getTime())) return '-';
 	return toLocalDateString(date);
 }
